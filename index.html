@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
   
-<title>APEX Cricket Hub v49 V17 • Pro Cricket Tournament Hub</title>
+<title>HuBix Play • V19</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
 :root{
@@ -2912,26 +2912,996 @@ body.theme-light .qi-wait-block {
 }
 </style>
 
+
+<style id="hubix-v18-upgrade">
+/* === 1. SLEEK TOP-LEFT BRAND + COMPACT VISIBLE TOP-RIGHT HEADER === */
+header#hbMainHeader {
+  padding: 8px 12px 6px !important;
+  text-align: left !important;
+  position: sticky;
+  top: 0;
+  z-index: 110;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.hb-brand-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+.hb-topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+}
+.hb-brand-left.brand-name {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  width: auto !important;
+  text-align: left !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: inherit !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+  cursor: pointer;
+}
+.hb-logo-badge {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 3px 10px rgba(56, 189, 248, 0.36));
+}
+.hb-logo-badge svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+.hb-brand-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.1;
+}
+.hb-brand-title {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.hb-w-hubix {
+  background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 55%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hb-w-play {
+  background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+body.theme-light .hb-w-hubix {
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 60%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+body.theme-light .hb-w-play {
+  background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hb-tiny-tagline {
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+  text-align: left !important;
+  margin-top: 2px !important;
+  color: var(--muted) !important;
+}
+
+/* Compact, Crisp, High-Visibility Top-Right Controls */
+.hb-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  flex-shrink: 0;
+}
+#cloudBadgeRow, .hb-sync-dot {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  width: 18px !important;
+  height: 18px !important;
+  font-size: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: rgba(15, 23, 42, 0.55) !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+}
+body.theme-light .hb-sync-dot {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+.hb-mini-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1.5px solid rgba(148, 163, 184, 0.34);
+  background: rgba(30, 41, 59, 0.82);
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  font-size: 13px;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s;
+}
+body.theme-light .hb-mini-btn {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.32);
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(30, 64, 175, 0.08);
+}
+.hb-mini-btn:hover { border-color: var(--accent); }
+.hb-mini-btn:active { transform: scale(0.92); }
+.hb-mini-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hb-home-btn { display: none !important; }
+body.in-app .hb-home-btn,
+body.setup-new-mode .hb-home-btn {
+  display: inline-flex !important;
+}
+.hb-lock-btn {
+  display: none !important;
+  border-color: rgba(244, 63, 94, 0.45) !important;
+  background: rgba(244, 63, 94, 0.16) !important;
+  color: #fb7185 !important;
+}
+body.in-app.is-admin-unlocked .hb-lock-btn {
+  display: inline-flex !important;
+}
+.hb-notif-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: #f43f5e;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px #0f172a;
+}
+body.theme-light .hb-notif-badge { box-shadow: 0 0 0 2px #ffffff; }
+.hb-notif-popover {
+  display: none;
+  position: absolute;
+  top: 38px;
+  right: 0;
+  width: min(290px, 86vw);
+  background: #0f172a;
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  z-index: 300;
+}
+body.theme-light .hb-notif-popover {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.32);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+}
+.hb-notif-popover.open { display: block; animation: apexBouncyPop 0.18s ease both; }
+.hb-notif-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 11px;
+  font-weight: 900;
+}
+.hb-notif-clear {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.hb-notif-row {
+  font-size: 11.5px;
+  line-height: 1.38;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+.hb-notif-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+/* === 2. HOME HUB: NO BIG BLUE BOX, COMPACT FILTERS & 2x2 GRID === */
+body.home-hub {
+  padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+}
+.hb-home-shell {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 6px 10px 26px;
+}
+.hb-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.hb-search-row input {
+  flex: 1;
+  padding: 9px 13px !important;
+  border-radius: 13px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+.hb-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 7px 9px;
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+}
+body.theme-light .hb-filter-bar {
+  background: linear-gradient(145deg, #eff6ff, #ffffff);
+  border-color: rgba(37, 99, 235, 0.24);
+}
+.hb-filter-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.hb-filter-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(148, 163, 184, 0.28);
+  margin: 0 2px;
+}
+.hb-fchip {
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s, color 0.15s;
+}
+.hb-fchip:active { transform: scale(0.94); }
+body.theme-light .hb-fchip {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.22);
+  color: #334155;
+}
+.hb-fchip.active {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #ffffff !important;
+  border-color: rgba(186, 230, 253, 0.6);
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.34);
+}
+
+/* Compact 2x2 Main Grid (Side-by-side Live & Completed on top, Communities & Groups below) */
+.hb-grid-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+@media(max-width: 480px) {
+  .hb-grid-2x2 { gap: 8px; }
+}
+.hb-quad {
+  background: linear-gradient(155deg, rgba(19, 34, 66, 0.92) 0%, rgba(11, 20, 40, 0.95) 100%);
+  border: 1px solid rgba(96, 165, 250, 0.30);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+body.theme-light .hb-quad {
+  background: linear-gradient(155deg, #eaf3ff 0%, #f8fbff 100%);
+  border: 1.5px solid rgba(37, 99, 235, 0.26);
+  box-shadow: 0 6px 16px rgba(30, 64, 175, 0.08), inset 0 1px 0 #ffffff;
+}
+.hb-quad-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+.hb-quad-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media(max-width: 480px) {
+  .hb-quad { padding: 8px; border-radius: 14px; }
+  .hb-quad-title { font-size: 11.5px; }
+}
+.hb-quad-count {
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+body.theme-light .hb-quad-count { background: #dbeafe; color: #0369a1; }
+.hb-quad-more {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 2px 0;
+  text-align: right;
+  margin-top: auto;
+}
+.hb-mini-card {
+  padding: 7px 8px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  cursor: pointer;
+  transition: transform 0.16s, border-color 0.15s;
+}
+body.theme-light .hb-mini-card {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.18);
+}
+.hb-mini-card:hover { border-color: var(--accent); }
+.hb-mini-card:active { transform: scale(0.97); }
+.hb-mini-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hb-mini-meta {
+  font-size: 9.5px;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hb-empty-mini {
+  font-size: 10.5px;
+  color: var(--muted);
+  padding: 8px 2px;
+  text-align: center;
+}
+
+/* Compact Quick Action Strip on Home */
+.hb-quick-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(96, 165, 250, 0.24);
+}
+body.theme-light .hb-quick-bar {
+  background: linear-gradient(145deg, #eff6ff, #ffffff);
+  border-color: rgba(37, 99, 235, 0.24);
+}
+
+/* Sub-panel compact header (replaces big blue hero box on sub-views) */
+.hb-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 2px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--card-border);
+}
+.hb-page-head h2 {
+  font-size: 17px;
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.hb-page-head p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+.hb-subtabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+.hb-subtabs::-webkit-scrollbar { display: none; }
+.hb-subtab {
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+body.theme-light .hb-subtab { background: #ffffff; color: #334155; }
+.hb-subtab.active {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #ffffff !important;
+  border-color: rgba(186, 230, 253, 0.6);
+}
+
+/* === 3. FLIPKART-STYLE FLOATING LIQUID GLASS HOME DOCK (ONLY ON HOME HUB) === */
+#hubixHomeDockShell {
+  display: none;
+  position: fixed;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94vw, 430px);
+  z-index: 940;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body.home-hub #hubixHomeDockShell {
+  display: block !important;
+}
+body.in-app #hubixHomeDockShell,
+body.create-tournament-mode #hubixHomeDockShell,
+body.setup-new-mode #hubixHomeDockShell {
+  display: none !important;
+}
+.hb-home-dock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  padding: 6px;
+  border-radius: 24px;
+  background: var(--lg-dock-bg);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1.5px solid var(--lg-dock-border);
+  outline: 1px solid var(--lg-dock-outer);
+  box-shadow: var(--lg-dock-shadow);
+}
+.hb-hdock-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s, color 0.15s;
+}
+.hb-hdock-btn .ico { font-size: 18px; line-height: 1; }
+.hb-hdock-btn .lbl { font-size: 10px; font-weight: 800; }
+.hb-hdock-btn.active {
+  background: var(--lg-lens-bg);
+  color: #ffffff !important;
+  box-shadow: var(--lg-lens-shadow);
+  transform: translateY(-2px);
+}
+.hb-hdock-btn:active { transform: scale(0.94); }
+
+/* Tournament Dock Back Pill (sits cleanly to the left of the 5-slot glass dock!) */
+.apex-dock-flex-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+}
+.apex-dock-back-pill {
+  flex: 0 0 46px;
+  height: 54px;
+  border-radius: 22px;
+  border: 1.5px solid var(--lg-dock-border);
+  outline: 1px solid var(--lg-dock-outer);
+  background: var(--lg-dock-bg);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  box-shadow: var(--lg-dock-shadow);
+  color: var(--text);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 900;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.apex-dock-back-pill:active { transform: scale(0.92); }
+.apex-dock-flex-wrap .apex-glass-dock { flex: 1; min-width: 0; }
+
+/* Group Chat Modal */
+.hb-chat-box {
+  width: min(460px, 100%) !important;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  overflow: hidden;
+}
+.hb-chat-head {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hb-chat-body {
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 220px;
+  max-height: 52vh;
+}
+.hb-chat-msg {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--card-border);
+  font-size: 12.5px;
+  line-height: 1.4;
+  max-width: 88%;
+}
+body.theme-light .hb-chat-msg { background: #f1f5f9; }
+.hb-chat-msg.me {
+  align-self: flex-end;
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+.hb-chat-sender {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--accent);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+.hb-chat-foot {
+  padding: 10px 12px;
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  gap: 6px;
+}
+/* Developer Reminders Checklist */
+.hb-dev-rem-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+body.theme-light .hb-dev-rem-row { background: #f8fafc; }
+.hb-dev-rem-row.done { opacity: 0.58; text-decoration: line-through; }
+</style>
+
+
+<style id="hubix-v19-fixes">
+/* === 1. FIX VACANT SPACE AT BOTTOM OF HOME PAGE === */
+body.home-hub .wrap {
+  display: none !important;
+  min-height: 0 !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+body.home-hub {
+  min-height: 100vh !important;
+  padding-bottom: calc(86px + env(safe-area-inset-bottom)) !important;
+}
+#homeHubRoot {
+  padding: 6px 12px 18px !important;
+}
+.hb-home-shell {
+  padding: 2px 2px 12px !important;
+}
+
+/* === 2. FIX TOP-LEFT LOGO & TOP-RIGHT CONTROLS ORDER + FULL VIEWPORT NOTIFICATION POPOVER === */
+.hb-topbar-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+.hb-topbar-row .hb-brand-left,
+.hb-topbar-row .brand-name {
+  order: 0 !important;
+  margin-right: auto !important;
+  text-align: left !important;
+  width: auto !important;
+}
+.hb-topbar-row .hb-topbar-right {
+  order: 1 !important;
+  margin-left: auto !important;
+}
+.hb-notif-popover {
+  position: fixed !important;
+  top: 52px !important;
+  right: 12px !important;
+  left: auto !important;
+  width: min(320px, calc(100vw - 24px)) !important;
+  max-height: 70vh !important;
+  overflow-y: auto !important;
+  z-index: 9999 !important;
+}
+.hb-top-prof-btn {
+  font-size: 11px !important;
+  font-weight: 900 !important;
+}
+.hb-top-prof-btn.logged-in {
+  background: linear-gradient(135deg, #38bdf8, #6366f1) !important;
+  color: #ffffff !important;
+  border-color: rgba(186, 230, 253, 0.7) !important;
+}
+
+/* === 3. FIX WHITE-ON-WHITE ACTIVE PILLS IN DARK & LIGHT THEMES (GROUPS TABLE + SUBTABS + CHIPS) === */
+.group-view-seg {
+  background: rgba(148, 163, 184, 0.16) !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+}
+.group-view-seg button {
+  color: var(--muted) !important;
+}
+.group-view-seg button.active {
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.35) !important;
+}
+body.theme-light .group-view-seg {
+  background: #dbeafe !important;
+  border-color: rgba(37, 99, 235, 0.28) !important;
+}
+body.theme-light .group-view-seg button {
+  color: #1e3a8a !important;
+}
+body.theme-light .group-view-seg button.active {
+  background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.32) !important;
+}
+body.theme-light .group-view-chip {
+  background: #eff6ff !important;
+  color: #1e3a8a !important;
+  border-color: rgba(37, 99, 235, 0.32) !important;
+}
+body.theme-light .group-view-chip.active,
+body.theme-light .hb-fchip.active,
+body.theme-light .hb-subtab.active,
+body.theme-light .stage-btn.active {
+  background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.30) !important;
+}
+
+/* === 4. INCREASE LIGHT THEME BLUE COLOR INTENSITY IN BLOCKS === */
+body.theme-light header#hbMainHeader {
+  background: linear-gradient(180deg, #dbeafe 0%, #c7e0ff 100%) !important;
+  border-bottom: 1.5px solid rgba(37, 99, 235, 0.38) !important;
+}
+body.theme-light .card,
+body.theme-light .qualification-intelligence-card,
+body.theme-light .setup-section,
+body.theme-light .admin-unlock-box,
+body.theme-light .setup-mode-box {
+  background: linear-gradient(155deg, #c7dfff 0%, #dbeafe 48%, #eef6ff 100%) !important;
+  border: 1.5px solid rgba(37, 99, 235, 0.44) !important;
+  box-shadow: 0 10px 26px rgba(29, 78, 216, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+body.theme-light .hs-item,
+body.theme-light .hs-card,
+body.theme-light .hb-compact-block,
+body.theme-light .hb-live-strip,
+body.theme-light .match-item,
+body.theme-light .cric-scorecard,
+body.theme-light .fixture-card,
+body.theme-light .stat,
+body.theme-light .podium-card,
+body.theme-light .reward-item,
+body.theme-light .standings-info-compact,
+body.theme-light .qi-pro-card,
+body.theme-light .qi-live-calc-box {
+  background: linear-gradient(145deg, #bedbff 0%, #d4e8ff 52%, #e9f3ff 100%) !important;
+  border: 1.5px solid rgba(37, 99, 235, 0.42) !important;
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.82) !important;
+  color: #0f172a !important;
+}
+body.theme-light .hb-compact-block .hb-cb-sub,
+body.theme-light .hb-live-strip .muted {
+  color: #1e3a8a !important;
+  opacity: 0.82;
+}
+
+/* === 5. HOME PAGE: RESERVED LIVE SCORES STRIP + COMPACT SINGLE-COLUMN TOURNAMENT BLOCKS === */
+.hb-live-strip {
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: linear-gradient(145deg, rgba(19, 34, 66, 0.92), rgba(11, 20, 40, 0.95));
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.35);
+}
+.hb-live-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.hb-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #38bdf8;
+}
+body.theme-light .hb-live-pill { color: #0369a1; }
+.hb-live-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  display: inline-block;
+}
+.hb-live-rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.hb-live-rail::-webkit-scrollbar { display: none; }
+.hb-live-slot {
+  flex: 0 0 auto;
+  min-width: 210px;
+  max-width: 260px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(2, 6, 23, 0.42);
+  border: 1px dashed rgba(56, 189, 248, 0.34);
+  font-size: 11px;
+  line-height: 1.35;
+}
+body.theme-light .hb-live-slot {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(37, 99, 235, 0.35);
+  color: #0f172a;
+}
+
+/* Decreased-Size Single-Column Tournament Blocks */
+.hb-single-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.hb-compact-block {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(96, 165, 250, 0.30);
+  background: linear-gradient(155deg, rgba(19, 34, 66, 0.92), rgba(11, 20, 40, 0.96));
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s;
+}
+.hb-compact-block:hover { border-color: var(--accent); }
+.hb-compact-block:active { transform: scale(0.98); }
+.hb-cb-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+.hb-cb-ico.live-ico { background: linear-gradient(135deg, rgba(249, 115, 22, 0.28), rgba(239, 68, 68, 0.16)); }
+.hb-cb-ico.done-ico { background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(16, 185, 129, 0.16)); }
+.hb-cb-body { flex: 1; min-width: 0; }
+.hb-cb-title { font-size: 14.5px; font-weight: 900; letter-spacing: -0.01em; }
+.hb-cb-sub { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+.hb-cb-count {
+  font-size: 11px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+body.theme-light .hb-cb-count { background: #2563eb; color: #ffffff; }
+.hb-cb-chev { font-size: 18px; color: var(--muted); font-weight: 700; }
+
+/* My Space Comprehensive Cards */
+.hb-record-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.hb-rec-pill {
+  padding: 8px 4px;
+  border-radius: 11px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--card-border);
+}
+body.theme-light .hb-rec-pill { background: rgba(255, 255, 255, 0.72); border-color: rgba(37, 99, 235, 0.26); }
+.hb-rec-pill span { display: block; font-size: 9px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+.hb-rec-pill b { font-size: 15px; font-weight: 900; }
+.hb-award-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+}
+body.theme-light .hb-award-chip { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+</style>
+
 </head>
 
  <body>
-  <header>
-   <div class="brand-shell">
-    <div class="corner-status header-controls-legacy">
+  <header id="hbMainHeader">
+   <div class="brand-shell hb-brand-shell">
+    <!-- Legacy hidden state nodes preserved for zero regression -->
+    <div class="corner-status header-controls-legacy" style="display:none!important">
      <span id="cloudBadge" class="header-admin-state" title="Cloud synced" aria-label="Cloud synced">🟢 Synced</span>
      <span id="roleBadge" class="status-dot status-public" title="Public view" aria-label="Public view">◉</span>
-     <button id="logoutBtn" class="btn btn-danger btn-sm hidden" onclick="logoutAdmin()" style="font-size:9px;padding:3px 6px">Lock</button>
+     <span id="roleBadgeRow" class="status-dot status-public header-status-copy" aria-hidden="true">◉</span>
+     <span id="adminStateLabel" class="header-admin-state" aria-hidden="true">🔒 Admin</span>
+     <button id="logoutBtn" class="btn btn-danger btn-sm hidden" onclick="logoutAdmin()">Lock</button>
+     <select id="themeSelect" aria-label="Website theme" onchange="setSiteTheme(this.value)"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select>
     </div>
-    <div id="brandTapTarget" class="brand-name" title="Triple-tap for Organizer Access">⚡ <span class="site-brand-text">APEX CRICKET HUB</span> ⚡</div>
-    <div class="brand-tagline">Everything Your Tournament Needs</div>
-    <div class="header-controls-row">
-      <span id="cloudBadgeRow" class="header-admin-state" title="Cloud synced" aria-hidden="true">🟢</span>
-      <span id="roleBadgeRow" class="status-dot status-public header-status-copy" title="Public view" aria-hidden="true">◉</span>
-      <span id="adminStateLabel" class="header-admin-state" aria-hidden="true">🔒 Admin</span>
-      <div class="theme-control" title="Website theme"><span>🎨</span><select id="themeSelect" aria-label="Website theme" onchange="setSiteTheme(this.value)"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></div>
-      <button type="button" class="btn btn-secondary btn-sm home-header-btn" onclick="goHome()">🏡 Home</button>
-      <button type="button" id="headerLockAdminBtn" class="btn btn-danger btn-sm" onclick="logoutAdmin()">🔓 Lock</button>
+
+    <!-- Sleek Single-Row Top Bar: Stylish Colorful Top-Left Brand + Compact Visible Top-Right Controls -->
+    <div class="hb-topbar-row">
+     <div id="brandTapTarget" class="hb-brand-left brand-name" title="Triple-tap for Organizer Access">
+      <div class="hb-logo-badge" aria-hidden="true">
+       <svg viewBox="0 0 28 28" fill="none">
+        <defs>
+         <linearGradient id="hbHexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="52%" stop-color="#8b5cf6"/>
+          <stop offset="100%" stop-color="#f59e0b"/>
+         </linearGradient>
+        </defs>
+        <polygon points="14,1.5 25,7.8 25,20.2 14,26.5 3,20.2 3,7.8" fill="url(#hbHexGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+        <path d="M8.5 9.2v9.6M13.5 9.2v9.6M8.5 14h5M16.2 9.2v9.6M16.2 9.2h2.6a2.3 2.3 0 0 1 0 4.6h-2.6M16.2 13.8h3a2.5 2.5 0 0 1 0 5h-3" stroke="#ffffff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+       </svg>
+      </div>
+      <div class="hb-brand-copy">
+       <div class="hb-brand-title site-brand-text hb-brand-split"><span class="hb-w-hubix">HuBix</span> <span class="hb-w-play">Play</span></div>
+       <div class="brand-tagline hb-tiny-tagline" style="display:none"></div>
+      </div>
+     </div>
+
+     <div class="hb-topbar-right">
+      <span id="cloudBadgeRow" class="hb-sync-dot" title="Cloud synced" aria-hidden="true">🟢</span>
+      <button type="button" class="hb-mini-btn hb-home-btn home-header-btn" title="Back to Home" aria-label="Back to Home" onclick="goHome()">
+       <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" id="headerLockAdminBtn" class="hb-mini-btn hb-lock-btn" title="Exit Admin Mode" aria-label="Exit Admin Mode" onclick="logoutAdmin()">🔓</button>
+      <button type="button" id="hbNotifBtn" class="hb-mini-btn" title="Notifications" aria-label="Notifications" onclick="toggleHbNotif(event)">
+       <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+       <span id="hbNotifBadge" class="hb-notif-badge" style="display:none">0</span>
+      </button>
+      <button type="button" id="hbThemeToggleBtn" class="hb-mini-btn" title="Switch Light / Dark Theme" aria-label="Toggle Light or Dark Theme" onclick="toggleSiteThemeQuick()">
+       <svg id="hbSunIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+       <svg id="hbMoonIcon" viewBox="0 0 24 24" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" id="hbTopProfileBtn" class="hb-mini-btn hb-top-prof-btn" title="Account &amp; Quick Profile" aria-label="Account Profile" onclick="onTopProfileClick()">
+       <span id="hbTopProfileBadge">👤</span>
+      </button>
+      <div id="hbNotifPopover" class="hb-notif-popover">
+       <div class="hb-notif-head">
+        <span>🔔 Notifications</span>
+        <button type="button" class="hb-notif-clear" onclick="markHbNotifsRead()">Mark Read</button>
+       </div>
+       <div id="hbNotifList"></div>
+      </div>
+     </div>
     </div>
+
     <div class="header-tournament">
      <span class="header-tournament-label">🏆 Tournament</span>
      <select id="tournamentSelect" onchange="switchTournament(this.value)"></select>
@@ -3493,7 +4463,7 @@ Group B: Player C, Player D"></textarea></div>
         <li><b>Tournament access PIN 🔐:</b> create your own private PIN. <b>This is mandatory.</b> You will need it to manage this tournament later.</li>
         <li><b>Review &amp; create:</b> check your settings, then launch the tournament.</li>
        </ol>
-       <div class="guide-note"><b>How to manage it later:</b> long-press the <b>APEX CRICKET HUB</b> header to open Organiser Access, select your tournament and enter its PIN. Keep your PIN private and safe.</div>
+       <div class="guide-note"><b>How to manage it later:</b> triple-tap or long-press the <b>HuBix Play</b> logo to open Organiser Access, select your tournament and enter its PIN. Keep your PIN private and safe.</div>
       </div>
      </details>
      <div id="setupCreateBanner" class="setup-create-banner">🆕 <b>New Tournament Mode</b><br><span style="color:var(--muted)">Clean setup mode. No previous tournament player names, fixtures or settings are being edited.</span></div>
@@ -3804,15 +4774,24 @@ const TEAM_COMPETITION_FORMATS = [
   { id: 'full', title: '3 · Full scorecard', desc: 'International-style 10/11-a-side full batting & bowling card.' }
 ];
 
-const SITE_BRAND_NAME = 'APEX CRICKET HUB';
-const SITE_TAGLINE = 'Everything Your Tournament Needs';
+const SITE_BRAND_NAME = 'HuBix Play';
+const SITE_TAGLINE = '';
 
 function applyBrandIdentity(){
   try{
-    document.querySelectorAll('.site-brand-text').forEach(el => { el.textContent = SITE_BRAND_NAME; });
+    document.querySelectorAll('.site-brand-text').forEach(el => {
+      if(el.classList.contains('hb-brand-split')){
+        el.innerHTML = '<span class="hb-w-hubix">HuBix</span> <span class="hb-w-play">Play</span>';
+      } else {
+        el.textContent = SITE_BRAND_NAME;
+      }
+    });
     const tag = document.querySelector('.brand-tagline');
-    if(tag) tag.textContent = SITE_TAGLINE;
-    document.title = SITE_BRAND_NAME + ' • ' + SITE_TAGLINE;
+    if(tag){
+      tag.textContent = SITE_TAGLINE || '';
+      tag.style.display = (SITE_TAGLINE && SITE_TAGLINE.trim()) ? 'block' : 'none';
+    }
+    document.title = SITE_TAGLINE ? (SITE_BRAND_NAME + ' • ' + SITE_TAGLINE) : SITE_BRAND_NAME;
   }catch(e){}
 }
 
@@ -4519,6 +5498,9 @@ function ensureRecoveryStores(){
   if(!db.accounts || typeof db.accounts!=='object') db.accounts={};
   if(!db.session || typeof db.session!=='object') db.session={accountId:null};
   if(!db.userDirectory || typeof db.userDirectory!=='object') db.userDirectory={};
+  if(!db.groups || typeof db.groups!=='object') db.groups={};
+  if(!Array.isArray(db.devReminders)) db.devReminders=null;
+  if(!db.friends || typeof db.friends!=='object') db.friends={};
 }
 function isTournamentComplete(t){
   if(!t) return false;
@@ -4615,11 +5597,11 @@ function propagateDisplayNameToLinkedTournaments(userId, newDisplayName){
   });
 }
 function computeUserCareerRecord(acc, envFilter){
-  const empty = { tournamentsPlayed:0, matches:0, runs:0, balls:0, wickets:0, runsConceded:0, ballsBowled:0, fours:0, sixes:0, mvp:0, bestBat:null, bestBowl:null, titles:0, history:[] };
+  const empty = { tournamentsPlayed:0, matches:0, wins:0, losses:0, ties:0, nr:0, runs:0, balls:0, wickets:0, runsConceded:0, ballsBowled:0, fours:0, sixes:0, mvp:0, bestBat:null, bestBowl:null, titles:0, awardsWon:[], history:[] };
   if(!acc) return empty;
   const uidKey = canonicalUserIdKey(acc.userId);
   if(!uidKey) return empty;
-  const res = { ...empty, history:[] };
+  const res = { ...empty, awardsWon:[], history:[] };
   Object.values(db.tournaments || {}).forEach(t => {
     if(!t || (!developerMode && isTestTournament(t))) return;
     const tEnv = String(t.playEnvironment || 'mobile');
@@ -4627,18 +5609,23 @@ function computeUserCareerRecord(acc, envFilter){
     const links = t.playerLinks || {};
     const matchedSlots = Object.entries(links).filter(([, linked]) => canonicalUserIdKey(linked) === uidKey).map(([slot]) => slot);
     if(!matchedSlots.length) return;
-    let tMatches=0, tRuns=0, tWkts=0, tFours=0, tSixes=0, tMvp=0;
+    let tMatches=0, tWins=0, tLosses=0, tTies=0, tNR=0, tRuns=0, tWkts=0, tFours=0, tSixes=0, tMvp=0;
     const slotSet = new Set(matchedSlots.map(s=>s.toLowerCase()));
     const pTeamMap = {};
     if(Array.isArray(t.teams)) t.teams.forEach(tm=>(tm.players||[]).forEach(p=>{ pTeamMap[String(p).toLowerCase()] = tm.name; }));
     (t.stages || []).forEach(st => (st.fixtures || []).forEach(f => {
       if(!f) return;
-      const addLine = (name, r, bb, wTaken, rConc, bBowl, s4, s6, won, isNRFlag) => {
+      const addLine = (name, r, bb, wTaken, rConc, bBowl, s4, s6, outcome) => {
         if(!name || !slotSet.has(String(name).toLowerCase())) return;
         const rr=Number(r)||0, bl=Number(bb)||0, wt=Number(wTaken)||0, rc=Number(rConc)||0, bbl=Number(bBowl)||0, f4=Number(s4)||0, sx=Number(s6)||0;
-        if(isNRFlag && !hasRecordedCricketActivity(rr,bl,wt,rc,bbl,f4,sx)) return;
+        const isNRFlag = outcome === 'nr';
+        if(isNRFlag && !hasRecordedCricketActivity(rr,bl,wt,rc,bbl,f4,sx)){ tNR++; return; }
         tMatches++; tRuns += rr; tWkts += wt; tFours += f4; tSixes += sx;
-        const mvpAdd = computeTournamentMvpPoints(rr, wt, sx, !!won && !isNRFlag);
+        if(outcome==='win') tWins++;
+        else if(outcome==='loss') tLosses++;
+        else if(outcome==='tie') tTies++;
+        else if(outcome==='nr') tNR++;
+        const mvpAdd = computeTournamentMvpPoints(rr, wt, sx, outcome==='win');
         tMvp += mvpAdd;
         res.balls += bl; res.runsConceded += rc; res.ballsBowled += bbl;
         if(rr > 0 && (!res.bestBat || rr > res.bestBat.runs)) res.bestBat = { runs:rr, tourney:t.name };
@@ -4646,32 +5633,52 @@ function computeUserCareerRecord(acc, envFilter){
           res.bestBowl = { wkts:wt, runs:rc, tourney:t.name };
         }
       };
+      const getOutcome = (sideName, winner, isNR, isTie) => {
+        if(isNR) return 'nr';
+        if(isTie || (!winner)) return 'tie';
+        return String(winner) === String(sideName) ? 'win' : 'loss';
+      };
       if(Array.isArray(f.legs) && f.legs.length){
         f.legs.filter(l=>l&&l.completed&&!l.isForfeit).forEach(l=>{
-          // Team Legs convention: l.w1 = wickets taken by l.p1, l.w2 = wickets taken by l.p2
-          addLine(l.p1, l.r1, l.o1, l.w1, l.r2, l.o2, l.s4_1, l.s6_1, l.winner===l.p1, !!l.isNR);
-          addLine(l.p2, l.r2, l.o2, l.w2, l.r1, l.o1, l.s4_2, l.s6_2, l.winner===l.p2, !!l.isNR);
+          const isTie = !l.isNR && !l.winner;
+          addLine(l.p1, l.r1, l.o1, l.w1, l.r2, l.o2, l.s4_1, l.s6_1, getOutcome(l.p1, l.winner, !!l.isNR, isTie));
+          addLine(l.p2, l.r2, l.o2, l.w2, l.r1, l.o1, l.s4_2, l.s6_2, getOutcome(l.p2, l.winner, !!l.isNR, isTie));
         });
       } else if(f.completed && !f.isForfeit && Array.isArray(f.playerCard) && f.playerCard.length){
         f.playerCard.forEach(pc=>{
           const nm = pc.name || pc.playerName;
           const pTeam = pc.teamName || pTeamMap[String(nm||'').toLowerCase()] || '';
-          const won = !f.isNR && !f.teamResultTie && !!f.winner && String(pTeam)===String(f.winner);
-          addLine(nm, pc.runs, pc.balls||pc.ballsFaced, pc.wickets, pc.runsConceded, pc.ballsBowled, pc.fours||pc.s4, pc.sixes||pc.s6, won, !!f.isNR);
+          const out = getOutcome(pTeam, f.winner, !!f.isNR, !!f.teamResultTie);
+          addLine(nm, pc.runs, pc.balls||pc.ballsFaced, pc.wickets, pc.runsConceded, pc.ballsBowled, pc.fours||pc.s4, pc.sixes||pc.s6, out);
         });
       } else if(f.completed && !f.isForfeit){
-        // 1v1 convention: f.w2 = wickets taken by f.p1, f.w1 = wickets taken by f.p2
-        addLine(f.p1, f.r1, f.o1, f.w2, f.r2, f.o2, f.s4_1, f.s6_1, f.winner===f.p1, !!f.isNR);
-        addLine(f.p2, f.r2, f.o2, f.w1, f.r1, f.o1, f.s4_2, f.s6_2, f.winner===f.p2, !!f.isNR);
+        const isTie = !f.isNR && !f.winner && Number(f.r1)===Number(f.r2);
+        addLine(f.p1, f.r1, f.o1, f.w2, f.r2, f.o2, f.s4_1, f.s6_1, getOutcome(f.p1, f.winner, !!f.isNR, isTie));
+        addLine(f.p2, f.r2, f.o2, f.w1, f.r1, f.o1, f.s4_2, f.s6_2, getOutcome(f.p2, f.winner, !!f.isNR, isTie));
       }
     }));
     res.tournamentsPlayed++;
-    res.matches += tMatches; res.runs += tRuns; res.wickets += tWkts; res.fours += tFours; res.sixes += tSixes; res.mvp += tMvp;
+    res.matches += tMatches; res.wins += tWins; res.losses += tLosses; res.ties += tTies; res.nr += tNR;
+    res.runs += tRuns; res.wickets += tWkts; res.fours += tFours; res.sixes += tSixes; res.mvp += tMvp;
     const comp = typeof getTournamentCompletion === 'function' ? getTournamentCompletion(t) : { complete:false };
     const champName = comp.complete && comp.champion ? String(comp.champion).toLowerCase() : '';
     const isChamp = !!champName && (slotSet.has(champName) || matchedSlots.some(sl => String(pTeamMap[sl.toLowerCase()]||'').toLowerCase() === champName));
-    if(isChamp) res.titles++;
-    res.history.push({ id:t.id, name:t.name, playEnvironment:tEnv, slot:matchedSlots[0], matches:tMatches, runs:tRuns, wickets:tWkts, mvp:tMvp, champion:isChamp });
+    if(isChamp){
+      res.titles++;
+      res.awardsWon.push({ badge:'🏆 Champion', tourney:t.name });
+    }
+    try{
+      if(comp.complete && typeof computeTournamentAwards === 'function'){
+        const aw = computeTournamentAwards(t);
+        if(aw){
+          if(aw.mvp?.name && slotSet.has(String(aw.mvp.name).toLowerCase())) res.awardsWon.push({ badge:'⭐ Tournament MVP', tourney:t.name });
+          if(aw.orange?.name && slotSet.has(String(aw.orange.name).toLowerCase())) res.awardsWon.push({ badge:'🧢 Orange Cap', tourney:t.name });
+          if(aw.purple?.name && slotSet.has(String(aw.purple.name).toLowerCase())) res.awardsWon.push({ badge:'🧢 Purple Cap', tourney:t.name });
+          if(aw.sixes?.name && slotSet.has(String(aw.sixes.name).toLowerCase())) res.awardsWon.push({ badge:'6️⃣ Max Sixes', tourney:t.name });
+        }
+      }
+    }catch(_awErr){}
+    res.history.push({ id:t.id, name:t.name, playEnvironment:tEnv, slot:matchedSlots[0], matches:tMatches, wins:tWins, losses:tLosses, ties:tTies, nr:tNR, runs:tRuns, wickets:tWkts, mvp:tMvp, champion:isChamp });
   });
   return res;
 }
@@ -5008,6 +6015,8 @@ async function fetchCloudData(forceFresh){
           if(localBeforeFetch.session && localBeforeFetch.session.accountId) targetObj.session = { ...localBeforeFetch.session };
           if(localBeforeFetch.communities && Object.keys(localBeforeFetch.communities).length) targetObj.communities = { ...(targetObj.communities||{}), ...localBeforeFetch.communities };
           targetObj.userDirectory = { ...(localBeforeFetch.userDirectory||{}), ...(targetObj.userDirectory||{}) };
+          targetObj.groups = { ...(localBeforeFetch.groups||{}), ...(targetObj.groups||{}) };
+          if(Array.isArray(localBeforeFetch.devReminders) && !Array.isArray(targetObj.devReminders)) targetObj.devReminders = localBeforeFetch.devReminders;
         }
       }catch(e){}
     };
@@ -5216,7 +6225,7 @@ function syncHeaderControls(){
     const txt = String(c.textContent||'');
     cr.textContent = txt.includes('Syncing') ? '🔄' : txt.includes('Offline') ? '🟠' : '🟢';
     cr.title = txt || 'Cloud synced';
-    cr.className = 'header-status-copy';
+    cr.className = 'hb-sync-dot header-status-copy';
   }
   if(r&&rr){rr.textContent=r.textContent;rr.title=r.title;rr.className=r.className+' header-status-copy';}
   if(a){a.textContent=isAdmin?'🔓 Admin':'🔒 Admin'; a.className='header-admin-state '+(isAdmin?'is-admin':'');}
@@ -6141,8 +7150,21 @@ function loginAdminFromModal(){ loginAdmin(); }
 function applySiteTheme(mode){
   const chosen=['dark','light','system'].includes(mode)?mode:'system';
   document.documentElement.dataset.theme=chosen;
-  document.body.classList.toggle('theme-light', chosen==='light' || (chosen==='system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches));
+  const isLight = chosen==='light' || (chosen==='system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+  document.body.classList.toggle('theme-light', isLight);
+  document.body.classList.toggle('theme-dark', !isLight);
   const sel=document.getElementById('themeSelect'); if(sel) sel.value=chosen;
+  const pSel=document.getElementById('hbProfileThemeSelect'); if(pSel) pSel.value=chosen;
+  const sun=document.getElementById('hbSunIcon'), moon=document.getElementById('hbMoonIcon');
+  if(sun && moon){
+    sun.style.display = isLight ? 'none' : 'block';
+    moon.style.display = isLight ? 'block' : 'none';
+  }
+}
+function toggleSiteThemeQuick(){
+  const isLight = document.body.classList.contains('theme-light');
+  setSiteTheme(isLight ? 'dark' : 'light');
+  try{ if(navigator.vibrate) navigator.vibrate(15); }catch(e){}
 }
 function setSiteTheme(mode){ window.__safeStorage.setItem('apex_site_theme',mode); applySiteTheme(mode); }
 function initSiteTheme(){
@@ -6750,6 +7772,7 @@ function renderAll(){
     if(curV === 'view_results') renderResults();
     if(curV === 'view_awards') renderAwardsAndLeaderboards(t);
     renderTournamentCompletion(t);
+    try{ if(typeof refreshTopProfileButton === 'function') refreshTopProfileButton(); }catch(_p){}
     if(typeof window.syncLiquidGlassDock === 'function'){
       requestAnimationFrame(()=>window.syncLiquidGlassDock(curV));
     }
@@ -8979,7 +10002,7 @@ function getQualificationPools(t, stage){
     const gFixtures=isCrossFmt
       ? stageFixtures.filter(f=>f&&(gSet.has(String(f.p1))||gSet.has(String(f.p2))))
       : stageFixtures.filter(f=>f&&gSet.has(String(f.p1))&&gSet.has(String(f.p2)));
-    return {key:k,label:`GROUP ${k}`,players:gp,fixtures:gFixtures,allowCrossGroup:isCrossFmt,qualify:Math.max(0,Math.min(counts[k],gp.length))};
+    const cleanLbl = /^group\b/i.test(String(k).trim()) ? String(k).trim() : `Group ${k}`; return {key:k,label:cleanLbl,players:gp,fixtures:gFixtures,allowCrossGroup:isCrossFmt,qualify:Math.max(0,Math.min(counts[k],gp.length))};
   });
 }
 function bracketFixtureHtml(f){
@@ -13055,6 +14078,22 @@ function launchNewTournament(){
     });
     st.fixtures=(st.fixtures||[]).concat(second);
   }
+  try{
+    ensureRecoveryStores();
+    const gId = 'grp_t_' + newId;
+    db.groups[gId] = {
+      id: gId,
+      name: name + ' • Players Room',
+      type: 'tournament',
+      playEnvironment: db.tournaments[newId].playEnvironment || 'mobile',
+      linkedTournamentId: newId,
+      ownerId: _creatorAcc ? _creatorAcc.id : null,
+      participants: players.slice(),
+      createdAt: Date.now(),
+      messages: [{ id:'m_'+Date.now(), sender: _creatorAcc ? (_creatorAcc.name || 'Organiser') : 'System', handle: _creatorAcc && _creatorAcc.userId ? '@'+_creatorAcc.userId : '', text: 'Welcome to ' + name + '! Match updates, toss calls & score links appear here.', ts: Date.now() }]
+    };
+    db.tournaments[newId].linkedGroupId = gId;
+  }catch(_ge){}
   saveDB();
   setupMode='existing';
   document.body.classList.remove('setup-new-mode');
@@ -13976,7 +15015,7 @@ function createTestTournamentFromDev() {
     const s = String(id || '');
     let h = 0;
     for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) % 900;
-    return 'ACH-' + (100 + h);
+    return 'HBP-' + (100 + h);
   }
   function openAuthPopup(mode){
     window.__authMode = mode || 'login';
@@ -14107,7 +15146,8 @@ function createTestTournamentFromDev() {
       const b = getTournamentHomeBucket(tt);
       if(b === 'archive') return false;
       const code = getTourneyShortCode(id).toLowerCase();
-      return String(tt.name||'').toLowerCase().includes(q) || code.includes(q) || String(id).toLowerCase().includes(q);
+      const legacyCode = code.replace('hbp-', 'ach-');
+      return String(tt.name||'').toLowerCase().includes(q) || code.includes(q) || legacyCode.includes(q) || String(id).toLowerCase().includes(q);
     });
     if(!hits.length){
       box.innerHTML = '<div class="hs-empty" style="padding:8px 0">No matching tournaments found.</div>';
@@ -14123,15 +15163,331 @@ function createTestTournamentFromDev() {
     }).join('') + '</div>';
   }
 
+  /* ================= V19 NOTIFICATIONS, TOP PROFILE, GROUPS CHAT, FRIENDS & MY SPACE ================= */
+  window.__hbActiveChatGroupId = null;
+  window.__hbMySpaceTab = 'overview';
+
+  function onTopProfileClick(){
+    const acc = hsGetSession();
+    if(acc) openProfilePopup();
+    else openAuthPopup('login');
+  }
+  function refreshTopProfileButton(){
+    const btn = document.getElementById('hbTopProfileBtn');
+    const badge = document.getElementById('hbTopProfileBadge');
+    if(!btn || !badge) return;
+    const acc = hsGetSession();
+    if(acc){
+      const ini = String(acc.name || 'U').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+      badge.textContent = ini;
+      btn.classList.add('logged-in');
+      btn.title = `${acc.name || 'Profile'} (${acc.userId ? '@'+acc.userId : acc.contact || ''})`;
+    } else {
+      badge.textContent = '👤';
+      btn.classList.remove('logged-in');
+      btn.title = 'Sign In / Profile';
+    }
+  }
+
+  function getDefaultDevReminders(){
+    return [
+      { id:'rem_tagline', text:'Add final HuBix Play tagline under the top-left logo when finalized.', done:false },
+      { id:'rem_live_api', text:'Connect Real-Life 11v11 live scoring feed & licensed Cricket API (CricAPI/Sportmonks) into the Home Live Match Center strip.', done:false },
+      { id:'rem_filters_later', text:'Design & place collapsible Filters cleanly when ready (currently hidden on Home by request).', done:false },
+      { id:'rem_fb_chat', text:'Verify Firebase RTDB rules allow authenticated text-only read/write on tournament_hub/groups (last 40 msgs, free Spark tier).', done:false },
+      { id:'rem_mvp_vis', text:'Use "👁️ Hide/Show Stats" inside any tournament MVP tab to hide unused columns for public viewers.', done:false }
+    ];
+  }
+  function getDevReminders(){
+    ensureRecoveryStores();
+    if(!Array.isArray(db.devReminders)){
+      try{
+        const raw = window.__safeStorage.getItem('hubix_dev_reminders_v1');
+        db.devReminders = raw ? JSON.parse(raw) : getDefaultDevReminders();
+      }catch(e){ db.devReminders = getDefaultDevReminders(); }
+    }
+    return db.devReminders;
+  }
+  function saveDevReminders(){
+    try{
+      window.__safeStorage.setItem('hubix_dev_reminders_v1', JSON.stringify(db.devReminders||[]));
+      window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db));
+    }catch(e){}
+  }
+  function addDevReminder(){
+    const inp = document.getElementById('hbDevRemInput');
+    const txt = (inp?.value || '').trim();
+    if(!txt) return;
+    const list = getDevReminders();
+    list.unshift({ id:'rem_'+Date.now(), text:txt, done:false });
+    saveDevReminders();
+    if(inp) inp.value = '';
+    hsNav('devtools');
+    showToast('📌 Reminder saved in Dev Mode', 'success');
+  }
+  function toggleDevReminder(id){
+    const list = getDevReminders();
+    const item = list.find(r=>r.id===id);
+    if(item){ item.done = !item.done; saveDevReminders(); hsNav('devtools'); }
+  }
+  function deleteDevReminder(id){
+    db.devReminders = getDevReminders().filter(r=>r.id!==id);
+    saveDevReminders();
+    hsNav('devtools');
+  }
+
+  /* Friends helpers (stored per account by @UserID) */
+  function getMyFriends(acc){
+    ensureRecoveryStores();
+    if(!acc) return [];
+    const list = db.friends[acc.id];
+    return Array.isArray(list) ? list : [];
+  }
+  async function addFriendByUserId(){
+    const acc = hsGetSession();
+    if(!acc){ showToast('Please Sign In to add friends.', 'error'); openAuthPopup('login'); return; }
+    const raw = (prompt('Enter your friend\'s @UserID (e.g. Hareesh75):') || '').trim();
+    const clean = normalizeUserId(raw);
+    if(clean.length < 3){ showToast('Enter a valid @UserID (3–12 characters).', 'error'); return; }
+    if(canonicalUserIdKey(clean) === canonicalUserIdKey(acc.userId)){ showToast('That is your own @UserID.', 'info'); return; }
+    ensureRecoveryStores();
+    db.friends[acc.id] = Array.isArray(db.friends[acc.id]) ? db.friends[acc.id] : [];
+    if(db.friends[acc.id].some(f => canonicalUserIdKey(f.userId) === canonicalUserIdKey(clean))){
+      showToast('@' + clean + ' is already in your friends list.', 'info'); return;
+    }
+    const dir = await fetchUserDirectoryCloud();
+    const hit = dir[clean.toLowerCase()];
+    db.friends[acc.id].push({ userId: hit?.userId || clean, name: hit?.displayName || clean, addedAt: Date.now() });
+    try{ window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
+    showToast('🤝 Added @' + (hit?.userId || clean) + ' to Friends!', 'success');
+    window.__hbMySpaceTab = 'social';
+    hsNav('myspace');
+  }
+  function removeFriendByUserId(uid){
+    const acc = hsGetSession(); if(!acc) return;
+    ensureRecoveryStores();
+    db.friends[acc.id] = getMyFriends(acc).filter(f => canonicalUserIdKey(f.userId) !== canonicalUserIdKey(uid));
+    try{ window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
+    showToast('Removed @' + uid + ' from Friends', 'info');
+    hsNav('myspace');
+  }
+
+  function buildHbNotifications(){
+    ensureRecoveryStores();
+    const items = [];
+    const acc = hsGetSession();
+    const liveCount = Object.values(db.tournaments||{}).filter(t=>t && (!isTestTournament(t)||developerMode) && getTournamentHomeBucket(t)==='live').length;
+    if(liveCount) items.push({ id:'live', html:`<strong>🔥 Live Tournaments:</strong> ${liveCount} tournament(s) active right now.` });
+    if(acc){
+      Object.values(db.tournaments||{}).forEach(t=>{
+        if(t && Array.isArray(t.pendingClaims) && t.pendingClaims.length && (developerMode || isUserTournamentOwnerOrCoOwner(t, acc))){
+          items.push({ id:'claim_'+t.id, html:`<strong>🙋 Player Claim:</strong> ${t.pendingClaims.length} pending @UserID claim(s) in <b>${esc(t.name)}</b>.` });
+        }
+      });
+    }
+    const groups = Object.values(db.groups||{});
+    if(groups.length){
+      const latestGrp = groups.slice().sort((a,b)=>((b.messages?.slice(-1)[0]?.ts||0)-(a.messages?.slice(-1)[0]?.ts||0)))[0];
+      const lastMsg = latestGrp?.messages?.slice(-1)[0];
+      if(lastMsg) items.push({ id:'grp_'+latestGrp.id, html:`<strong>💬 ${esc(latestGrp.name)}:</strong> ${esc(lastMsg.sender)}: "${esc(String(lastMsg.text||'').slice(0,55))}"` });
+    }
+    if(developerMode){
+      const pendingRems = getDevReminders().filter(r=>!r.done).length;
+      if(pendingRems) items.push({ id:'devrem', html:`<strong>👨‍💻 Dev Reminders:</strong> ${pendingRems} item(s) waiting in Developer Mode.` });
+    }
+    if(!items.length) items.push({ id:'welcome', html:`<strong>⚡ HuBix Play:</strong> All caught up! No new alerts.` });
+    return items;
+  }
+  function refreshHbNotifBadge(){
+    const items = buildHbNotifications();
+    const readKey = window.__safeStorage.getItem('hubix_notifs_read_sig') || '';
+    const sig = items.map(i=>i.id).join('|');
+    const badge = document.getElementById('hbNotifBadge');
+    const list = document.getElementById('hbNotifList');
+    if(list) list.innerHTML = items.map(i=>`<div class="hb-notif-row">${i.html}</div>`).join('');
+    if(badge){
+      const unread = (sig && sig !== readKey && items[0].id !== 'welcome') ? items.length : 0;
+      badge.textContent = String(unread);
+      badge.style.display = unread > 0 ? 'inline-flex' : 'none';
+    }
+  }
+  function toggleHbNotif(ev){
+    if(ev) ev.stopPropagation();
+    refreshHbNotifBadge();
+    document.getElementById('hbNotifPopover')?.classList.toggle('open');
+  }
+  function markHbNotifsRead(){
+    const sig = buildHbNotifications().map(i=>i.id).join('|');
+    window.__safeStorage.setItem('hubix_notifs_read_sig', sig);
+    refreshHbNotifBadge();
+    document.getElementById('hbNotifPopover')?.classList.remove('open');
+    showToast('Notifications marked read', 'success');
+  }
+  document.addEventListener('click', function(e){
+    const pop = document.getElementById('hbNotifPopover');
+    const btn = document.getElementById('hbNotifBtn');
+    if(pop && pop.classList.contains('open') && !pop.contains(e.target) && (!btn || !btn.contains(e.target))){
+      pop.classList.remove('open');
+    }
+  });
+
+  function ensureStarterGroups(){
+    ensureRecoveryStores();
+    const list = Object.values(db.tournaments||{}).filter(t=>t && (!isTestTournament(t)||developerMode) && getTournamentHomeBucket(t)==='live');
+    list.forEach(t=>{
+      const gId = t.linkedGroupId || ('grp_t_' + t.id);
+      if(!db.groups[gId]){
+        db.groups[gId] = {
+          id: gId,
+          name: (t.name || 'Tournament') + ' • Players',
+          type: 'tournament',
+          playEnvironment: t.playEnvironment || 'mobile',
+          linkedTournamentId: t.id,
+          ownerId: t.ownerAccountId || null,
+          participants: (t.players || []).slice(),
+          createdAt: Date.now(),
+          messages: [{ id:'m_init_'+t.id, sender:'System', handle:'', text:'Tournament group active for registered players & captains.', ts:Date.now() }]
+        };
+        t.linkedGroupId = gId;
+      }
+    });
+  }
+  function createSquadGroupHome(){
+    const acc = hsGetSession();
+    if(!acc){ showToast('Please Sign In first to create a Group.', 'error'); openAuthPopup('login'); return; }
+    const name = (prompt('Squad / Clan Group Name (e.g. Hydra Clan, Sunday XI):') || '').trim();
+    if(!name) return;
+    ensureRecoveryStores();
+    const gId = 'grp_c_' + Date.now().toString(36);
+    db.groups[gId] = {
+      id: gId,
+      name,
+      type: 'clan',
+      playEnvironment: 'mobile',
+      linkedTournamentId: null,
+      ownerId: acc.id,
+      participants: [acc.name || 'Owner'],
+      createdAt: Date.now(),
+      messages: [{ id:'m_'+Date.now(), sender: acc.name || 'Owner', handle: acc.userId ? '@'+acc.userId : '', text: 'Group created! Text & scorecard links sync across devices.', ts: Date.now() }]
+    };
+    syncGroupToFirebase(gId);
+    try{ window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
+    showToast('💬 Group "' + name + '" created!', 'success');
+    hsNav('groups');
+  }
+  async function syncGroupToFirebase(groupId){
+    const g = db.groups && db.groups[groupId];
+    if(!g) return;
+    try{
+      if(Array.isArray(g.messages) && g.messages.length > 40) g.messages = g.messages.slice(-40);
+      await fetch(await getAuthedFirebaseUrl('groups/' + encodeURIComponent(groupId)), {
+        method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(g)
+      });
+    }catch(e){}
+  }
+  async function fetchGroupFromFirebase(groupId){
+    try{
+      const res = await fetch(await getAuthedFirebaseUrl('groups/' + encodeURIComponent(groupId)), { cache:'no-store' });
+      if(res.ok){
+        const cloudG = await res.json();
+        if(cloudG && cloudG.id){
+          ensureRecoveryStores();
+          db.groups[groupId] = cloudG;
+          window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db));
+        }
+      }
+    }catch(e){}
+  }
+  async function openHbGroupChat(groupId){
+    ensureRecoveryStores();
+    ensureStarterGroups();
+    const g = db.groups[groupId];
+    if(!g){ showToast('Group not found.', 'error'); return; }
+    window.__hbActiveChatGroupId = groupId;
+    const modal = document.getElementById('hbGroupChatModal');
+    if(!modal) return;
+    document.getElementById('hbChatTitle').textContent = g.name;
+    const typeLbl = g.type === 'tournament' ? 'Tournament Players Room' : 'Squad / Clan Group';
+    document.getElementById('hbChatMeta').textContent = `${typeLbl} • Text & Score Links Only (Free Sync)`;
+    renderHbChatMessages();
+    modal.classList.add('show');
+    await fetchGroupFromFirebase(groupId);
+    renderHbChatMessages();
+  }
+  function closeHbGroupChat(){
+    document.getElementById('hbGroupChatModal')?.classList.remove('show');
+    window.__hbActiveChatGroupId = null;
+  }
+  function renderHbChatMessages(){
+    const g = db.groups && db.groups[window.__hbActiveChatGroupId];
+    const body = document.getElementById('hbChatBody');
+    if(!g || !body) return;
+    const acc = hsGetSession();
+    const myName = acc ? (acc.name || 'You') : '';
+    const msgs = Array.isArray(g.messages) ? g.messages.slice(-40) : [];
+    body.innerHTML = msgs.length ? msgs.map(m=>{
+      const isMe = acc && (m.senderId === acc.id || (myName && m.sender === myName));
+      const tStr = m.ts ? new Date(m.ts).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : '';
+      return `<div class="hb-chat-msg ${isMe?'me':''}">
+        <div class="hb-chat-sender"><span>${esc(m.sender||'Member')} ${m.handle?esc(m.handle):''}</span><span>${esc(tStr)}</span></div>
+        <div>${esc(m.text||'')}</div>
+      </div>`;
+    }).join('') : '<div class="hs-empty">No messages yet. Say hello!</div>';
+    body.scrollTop = body.scrollHeight;
+  }
+  async function sendHbGroupMsg(){
+    const inp = document.getElementById('hbChatInput');
+    const txt = (inp?.value || '').trim();
+    if(!txt || !window.__hbActiveChatGroupId) return;
+    const acc = hsGetSession();
+    if(!acc){ showToast('Please Sign In to chat in groups.', 'error'); closeHbGroupChat(); openAuthPopup('login'); return; }
+    const g = db.groups[window.__hbActiveChatGroupId];
+    if(!g) return;
+    g.messages = Array.isArray(g.messages) ? g.messages : [];
+    g.messages.push({
+      id: 'm_' + Date.now(),
+      senderId: acc.id,
+      sender: acc.name || 'Player',
+      handle: acc.userId ? '@' + acc.userId : '',
+      text: txt.slice(0, 320),
+      ts: Date.now()
+    });
+    if(g.messages.length > 40) g.messages = g.messages.slice(-40);
+    if(inp) inp.value = '';
+    try{ window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
+    renderHbChatMessages();
+    await syncGroupToFirebase(g.id);
+    refreshHbNotifBadge();
+    if(document.body.classList.contains('home-hub')) renderHomeHub();
+  }
+
+  function syncHomeBottomDock(panel){
+    const dock = document.getElementById('hubixHomeDock');
+    if(!dock) return;
+    let activeKey = 'menu';
+    if(panel === 'community') activeKey = 'community';
+    else if(panel === 'groups') activeKey = 'groups';
+    else if(panel === 'myspace' || panel === 'my_tournaments' || panel === 'career' || panel === 'devtools' || panel === 'vault' || panel === 'recovery') activeKey = 'myspace';
+    dock.querySelectorAll('.hb-hdock-btn').forEach(b=>{
+      b.classList.toggle('active', b.getAttribute('data-hpanel') === activeKey);
+    });
+  }
+
   function renderHomeHub() {
     ensureRecoveryStores();
+    ensureStarterGroups();
+    refreshHbNotifBadge();
+    refreshTopProfileButton();
     const vh = document.getElementById('view_home');
     if (vh) { vh.innerHTML = ''; vh.style.setProperty('display', 'none', 'important'); }
 
-    const panel = window.__hsPanel || 'menu';
+    let panel = window.__hsPanel || 'menu';
+    if(panel === 'profile' || panel === 'career') panel = 'myspace';
+    if(panel === 'community_hub') panel = 'community';
+    if(panel === 'tournaments') panel = 'live';
     const acc = hsGetSession();
+    syncHomeBottomDock(panel);
 
-    
     const L = [], C = [], A = [];
     Object.entries(db.tournaments || {}).forEach(([id, tt]) => {
       if (!developerMode && isTestTournament(tt)) return;
@@ -14140,21 +15496,20 @@ function createTestTournamentFromDev() {
       else if (b === 'completed') C.push([id, tt]);
       else L.push([id, tt]);
     });
-    
+
     const sortMyTours = (a, b) => {
-      const isMyA = acc && (a[1].ownerAccountId === acc.id || (a[1].communityId && db.communities && db.communities[a[1].communityId] && (db.communities[a[1].communityId].ownerId === acc.id || (db.communities[a[1].communityId].coOwnerIds||[]).includes(acc.id))));
-      const isMyB = acc && (b[1].ownerAccountId === acc.id || (b[1].communityId && db.communities && db.communities[b[1].communityId] && (db.communities[b[1].communityId].ownerId === acc.id || (db.communities[b[1].communityId].coOwnerIds||[]).includes(acc.id))));
+      const isMyA = acc && isUserTournamentOwnerOrCoOwner(a[1], acc);
+      const isMyB = acc && isUserTournamentOwnerOrCoOwner(b[1], acc);
       if (isMyA && !isMyB) return -1;
       if (!isMyA && isMyB) return 1;
       return String(a[1].name||'').localeCompare(String(b[1].name||''));
     };
-    L.sort(sortMyTours);
-    C.sort(sortMyTours);
-    A.sort(sortMyTours);
+    L.sort(sortMyTours); C.sort(sortMyTours); A.sort(sortMyTours);
 
     const delEntries = Object.entries(db.deletedTournaments || {});
     const allComms = Object.values(db.communities || {});
     const myComms = acc ? allComms.filter(c => c.ownerId === acc.id || (c.coOwnerIds || []).includes(acc.id)) : [];
+    const allGroups = Object.values(db.groups || {});
 
     const listHtml = (arr, bucket) => arr.length
       ? '<div class="hs-list">' + arr.map(([id, tt]) => homeCard(id, tt, bucket)).join('') + '</div>'
@@ -14178,211 +15533,348 @@ function createTestTournamentFromDev() {
 
     let body = '';
 
+    /* -------- TAB 1: HOME (TOURNAMENTS HUB • NO FILTERS • FUTURE LIVE SCORES SPACE • 2 COMPACT SINGLE BLOCKS) -------- */
     if (panel === 'menu') {
-      const topBarHtml = acc
-        ? `<div class="hs-topbar">
-             <span class="muted" style="font-size:11px;font-weight:700">Welcome back</span>
-             <button type="button" class="hs-profile-pill" onclick="openProfilePopup()">
-               <span class="hs-profile-av">${esc(String(acc.name||'U').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</span>
-               <span>${esc(acc.name||'Profile')}</span>
-             </button>
-           </div>`
-        : `<div class="hs-topbar">
-             <div class="hs-topbar-auth">
-               <button type="button" class="btn btn-primary btn-sm" onclick="openAuthPopup('login')">Sign In</button>
-               <button type="button" class="btn btn-secondary btn-sm" onclick="openAuthPopup('register')">Sign Up</button>
-             </div>
-             <span class="muted" style="font-size:11px">Organiser Access</span>
-           </div>`;
-
-      body += topBarHtml;
       body += `
-        <div class="hs-hero-v9">
-          <div class="hs-kicker site-brand-text">APEX CRICKET HUB</div>
-          <h1>Tournament Hub</h1>
-          <p>Live Leagues • Scorecards • Communities</p>
+        <div class="hb-search-row">
+          <input type="search" placeholder="🔍 Search tournament by name or code (HBP-...)..." value="${esc(window.__hsSearchQuery||'')}" oninput="onHomeSearchInput(this.value)">
+          ${acc
+            ? `<button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;border-radius:12px" onclick="openCreateTournamentFromHome()">＋ New</button>`
+            : `<button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;border-radius:12px" onclick="openAuthPopup('login')">Sign In</button>`}
         </div>
-        <div class="hs-search-wrap">
-          <input type="search" class="hs-search-input" placeholder="🔍 Search tournament by name or code (e.g. ACH-101)..." value="${esc(window.__hsSearchQuery||'')}" oninput="onHomeSearchInput(this.value)">
-        </div>
-        <div id="hsSearchResults"></div>`;
+        <div id="hsSearchResults"></div>
 
-      body += `
-        <div class="hs-menu">
-          <button type="button" class="hs-item" onclick="hsNav('live')">
-            <div class="hs-ico live">🔴</div>
-            <div class="hs-item-body">
-              <div class="hs-item-title">Live Tournaments</div>
-              <div class="hs-item-sub">${L.length} active now</div>
+        <!-- Dedicated Space Below Search Bar for Live Scores (Real-Life 11v11, International & Domestic Matches) -->
+        <div class="hb-live-strip">
+          <div class="hb-live-strip-head">
+            <span class="hb-live-pill"><span class="hb-live-pulse"></span> Live Match Center</span>
+            <span class="muted" style="font-size:10px;font-weight:700">11v11 • Intl &amp; Domestic</span>
+          </div>
+          <div class="hb-live-rail">
+            <div class="hb-live-slot">
+              <div style="font-weight:800;font-size:11.5px">🏏 Real-Life 11v11 Live Scores</div>
+              <div class="muted" style="font-size:10px;margin-top:2px">Live ground scorecards from HuBix Play will stream right here.</div>
             </div>
-            <div class="hs-chev">›</div>
+            <div class="hb-live-slot">
+              <div style="font-weight:800;font-size:11.5px">🌍 International &amp; Domestic</div>
+              <div class="muted" style="font-size:10px;margin-top:2px">API-ready slot for live international &amp; domestic cricket scores.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Single-Column Compact Tournament Blocks (No preview clutter, updated emojis) -->
+        <div class="hb-single-stack">
+          <button type="button" class="hb-compact-block" onclick="hsNav('live')">
+            <div class="hb-cb-ico live-ico">🔥</div>
+            <div class="hb-cb-body">
+              <div class="hb-cb-title">Live Tournaments</div>
+              <div class="hb-cb-sub">${L.length} active tournament${L.length===1?'':'s'} running now</div>
+            </div>
+            <span class="hb-cb-count">${L.length}</span>
+            <span class="hb-cb-chev">›</span>
           </button>
 
-          <button type="button" class="hs-item" onclick="hsNav('completed')">
-            <div class="hs-ico done">✅</div>
-            <div class="hs-item-body">
-              <div class="hs-item-title">Completed Tournaments</div>
-              <div class="hs-item-sub">${C.length} finished results</div>
+          <button type="button" class="hb-compact-block" onclick="hsNav('completed')">
+            <div class="hb-cb-ico done-ico">🏅</div>
+            <div class="hb-cb-body">
+              <div class="hb-cb-title">Completed Tournaments</div>
+              <div class="hb-cb-sub">${C.length} finished cup${C.length===1?'':'s'} &amp; champions</div>
             </div>
-            <div class="hs-chev">›</div>
-          </button>
-
-          <button type="button" class="hs-item" onclick="hsNav('groups')">
-            <div class="hs-ico comm">👥</div>
-            <div class="hs-item-body">
-              <div class="hs-item-title">Communities & Groups</div>
-              <div class="hs-item-sub">${allComms.length} groups available</div>
-            </div>
-            <div class="hs-chev">›</div>
+            <span class="hb-cb-count">${C.length}</span>
+            <span class="hb-cb-chev">›</span>
           </button>
         </div>`;
+    }
 
-      if (acc) {
-        const myOwnedTours = Object.entries(db.tournaments || {}).filter(([id, tt]) => {
-          if (!developerMode && isTestTournament(tt)) return false;
-          if (getTournamentHomeBucket(tt) === 'archive') return false;
-          return isUserTournamentOwnerOrCoOwner(tt, acc);
-        });
-        const myCareer = computeUserCareerRecord(acc);
-        const uidTag = acc.userId ? '@' + acc.userId : 'Set @UserID in Profile';
-        body += `
-          <div style="display:flex;align-items:center;justify-content:space-between;margin:16px 4px 8px">
-            <div class="hs-section-label" style="margin:0">My Space · ${esc(uidTag)}</div>
-            <button type="button" class="btn btn-primary btn-sm" style="padding:3px 9px;font-size:10.5px;border-radius:999px" onclick="openCreateTournamentFromHome()">＋ New</button>
+    /* -------- LIVE TOURNAMENTS FULL LIST -------- */
+    else if (panel === 'live') {
+      body += `
+        <button type="button" class="hs-back" onclick="hsNav('menu')">‹ Back to Home</button>
+        <div class="hb-page-head">
+          <div><h2>🔥 Live Tournaments</h2><p>Tap any tournament to open standings, fixtures &amp; NRR</p></div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openCreateTournamentFromHome()">＋ New</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openManageTournamentFromHome()">🔑 PIN</button>
           </div>
-          <div class="hs-menu">
-            <div class="hs-item" onclick="hsNav('my_tournaments')" role="button" tabindex="0">
-              <div class="hs-ico mine">🏆</div>
-              <div class="hs-item-body">
-                <div class="hs-item-title">My Tournaments</div>
-                <div class="hs-item-sub">${myOwnedTours.length ? myOwnedTours.length + ' tournament(s) managed by you' : '0 created yet · Tap ＋ New to host'}</div>
-              </div>
-              <div class="hs-chev">›</div>
+        </div>
+        ${listHtml(L, 'live')}`;
+    }
+
+    /* -------- COMPLETED TOURNAMENTS FULL LIST -------- */
+    else if (panel === 'completed') {
+      body += `
+        <button type="button" class="hs-back" onclick="hsNav('menu')">‹ Back to Home</button>
+        <div class="hb-page-head">
+          <div><h2>🏅 Completed Tournaments</h2><p>Final standings, champions &amp; MVP leaderboards</p></div>
+        </div>
+        ${listHtml(C, 'completed')}`;
+    }
+
+    /* -------- TAB 2: COMMUNITY (BOTTOM DOCK) -------- */
+    else if (panel === 'community') {
+      const allTourneys = Object.entries(db.tournaments || {}).filter(([, tt]) => developerMode || !isTestTournament(tt));
+      const opts = allTourneys.map(([tid, tt]) => `<option value="${esc(tid)}">${esc(tt.name || tid)}</option>`).join('');
+      body += `
+        <div class="hb-page-head">
+          <div><h2>🌐 Communities</h2><p>Admin-led hubs controlled by Owners, Co-Owners &amp; Admins</p></div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="createCommunityHome()">＋ Create</button>
+        </div>`;
+      if(!allComms.length){
+        body += '<div class="hs-empty">No communities created yet. Tap <b>＋ Create</b> to launch your community hub.</div>';
+      } else {
+        allComms.forEach(c=>{
+          const owner = db.accounts && db.accounts[c.ownerId];
+          const isMgr = acc && (c.ownerId === acc.id || (c.coOwnerIds || []).includes(acc.id));
+          const linked = (c.tournamentIds || []).map(id => [id, db.tournaments[id]]).filter(p => p[1]);
+          body += `<div class="hs-card" style="margin-bottom:10px;">
+            <div class="hs-card-title">${esc(c.name)} ${isMgr?'<span class="hs-badge">ADMIN</span>':''}</div>
+            <div class="hs-card-meta">Owner: ${esc(owner?.name || 'Organiser')} · ${linked.length} tournament(s) · ${(c.coOwnerIds||[]).length}/3 co-owners</div>
+            ${linked.length ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">` + linked.map(([tid, tt]) => `<button class="btn btn-secondary btn-sm" onclick="openTournamentFromHome('${esc(tid)}')">🏆 ${esc(tt.name)}</button>`).join('') + `</div>` : ''}
+            ${isMgr ? `<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center;">
+              <select id="hsLinkTourSel_${esc(c.id)}" style="flex:1;min-width:150px;padding:6px 10px;font-size:12px;"><option value="">Link tournament…</option>${opts}</select>
+              <button class="btn btn-primary btn-sm" onclick="linkTournamentToCommunity('${esc(c.id)}')">🔗 Link</button>
+              <button class="btn btn-secondary btn-sm" onclick="addCoOwnerHome('${esc(c.id)}')">👤 +Co-Owner</button>
+            </div>` : `<div class="hs-card-actions"><button class="btn btn-primary btn-sm" onclick="requestJoinCommunity()">Request to Join</button></div>`}
+          </div>`;
+        });
+      }
+    }
+
+    /* -------- TAB 3: GROUPS (BOTTOM DOCK) -------- */
+    else if (panel === 'groups') {
+      const clanGroups = allGroups.filter(g=>g.type !== 'tournament');
+      const tourGroups = allGroups.filter(g=>g.type === 'tournament');
+      body += `
+        <div class="hb-page-head">
+          <div><h2>💬 Groups</h2><p>Squad chats &amp; tournament player rooms</p></div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="createSquadGroupHome()">＋ New Group</button>
+        </div>
+        <div class="hs-section-label" style="margin-top:4px">🛡️ Squad &amp; Clan Groups (${clanGroups.length})</div>
+        ${clanGroups.length ? '<div class="hs-list" style="margin-bottom:14px">' + clanGroups.map(g=>{
+          const last = (g.messages||[]).slice(-1)[0];
+          return `<div class="hs-card" onclick="openHbGroupChat('${esc(g.id)}')" style="cursor:pointer">
+            <div class="hs-card-title">${esc(g.name)} <span class="hs-code-badge">SQUAD</span></div>
+            <div class="hs-card-meta">${last ? `${esc(last.sender)}: "${esc(String(last.text||'').slice(0,60))}"` : 'Tap to open chat'}</div>
+          </div>`;
+        }).join('') + '</div>' : '<div class="hs-empty">No squad groups yet. Tap <b>＋ New Group</b> to start a squad chat.</div>'}
+
+        <div class="hs-section-label">🏆 Tournament Players Rooms (${tourGroups.length})</div>
+        ${tourGroups.length ? '<div class="hs-list">' + tourGroups.map(g=>{
+          const last = (g.messages||[]).slice(-1)[0];
+          return `<div class="hs-card" onclick="openHbGroupChat('${esc(g.id)}')" style="cursor:pointer">
+            <div class="hs-card-title">${esc(g.name)} <span class="hs-code-badge">PLAYERS ROOM</span></div>
+            <div class="hs-card-meta">${(g.participants||[]).length} players · ${last ? `${esc(last.sender)}: "${esc(String(last.text||'').slice(0,55))}"` : 'Tap to chat'}</div>
+          </div>`;
+        }).join('') + '</div>' : '<div class="hs-empty">Tournament rooms are created automatically when hosting a tournament.</div>'}`;
+    }
+
+    /* -------- TAB 4: MY SPACE (BOTTOM DOCK — COMPLETE PLAYER DATA & CONTROLS) -------- */
+    else if (panel === 'myspace') {
+      const curTheme = window.__safeStorage.getItem('apex_site_theme') || 'system';
+      if (!acc) {
+        body += `
+          <div class="hb-page-head"><div><h2>✨ My Space</h2><p>All your tournaments, career stats, awards, friends &amp; groups</p></div></div>
+          <div class="hs-card" style="text-align:center;padding:22px 14px;margin-bottom:12px">
+            <div style="font-size:32px;margin-bottom:6px">🏏</div>
+            <div style="font-weight:900;font-size:16px;margin-bottom:4px">Sign in to unlock My Space</div>
+            <div class="muted" style="font-size:12px;margin-bottom:14px">Track your Wins/Losses, Awards Won, Runs &amp; Wickets, Friends, Communities &amp; Hosted Tournaments.</div>
+            <div style="display:flex;gap:8px;justify-content:center">
+              <button type="button" class="btn btn-primary" onclick="openAuthPopup('login')">Sign In</button>
+              <button type="button" class="btn btn-secondary" onclick="openAuthPopup('register')">Sign Up</button>
             </div>
+          </div>`;
+      } else {
+        const msTab = window.__hbMySpaceTab || 'overview';
+        const cEnv = window.__careerEnvFilter || 'all';
+        const cr = computeUserCareerRecord(acc, cEnv);
+        const sr = cr.balls ? ((cr.runs / cr.balls) * 100).toFixed(1) : '0.0';
+        const econ = cr.ballsBowled ? ((cr.runsConceded / cr.ballsBowled) * 6).toFixed(2) : '0.00';
+        const winPct = cr.matches ? Math.round((cr.wins / cr.matches) * 100) : 0;
+        const myOwned = Object.entries(db.tournaments || {}).filter(([id, tt]) => (!isTestTournament(tt)||developerMode) && getTournamentHomeBucket(tt)!=='archive' && isUserTournamentOwnerOrCoOwner(tt, acc));
+        const myFriends = getMyFriends(acc);
+        const myGroups = allGroups.filter(g => g.ownerId === acc.id || (g.participants||[]).some(p => String(p).toLowerCase() === String(acc.name||'').toLowerCase()));
 
-            <button type="button" class="hs-item" onclick="hsNav('community')">
-              <div class="hs-ico comm">🏠</div>
-              <div class="hs-item-body">
-                <div class="hs-item-title">My Communities</div>
-                <div class="hs-item-sub">${myComms.length ? myComms.length + ' community group(s)' : '0 communities yet'}</div>
-              </div>
-              <div class="hs-chev">›</div>
-            </button>
-
-            <button type="button" class="hs-item" onclick="hsNav('career')">
-              <div class="hs-ico done">🏏</div>
-              <div class="hs-item-body">
-                <div class="hs-item-title">Career Record</div>
-                <div class="hs-item-sub">${myCareer.tournamentsPlayed ? `${myCareer.tournamentsPlayed} cup(s) · ${myCareer.matches} M · ${myCareer.runs} runs · ${myCareer.wickets} wkts` : '0 linked tournaments yet'}</div>
-              </div>
-              <div class="hs-chev">›</div>
-            </button>
+        body += `
+          <div class="hb-page-head">
+            <div><h2>✨ My Space</h2><p>${esc(acc.name||'Player')} ${acc.userId ? '• @'+esc(acc.userId) : ''}</p></div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openCreateTournamentFromHome()">＋ Host Cup</button>
+          </div>
+          <div class="hb-subtabs">
+            <button type="button" class="hb-subtab ${msTab==='overview'?'active':''}" onclick="window.__hbMySpaceTab='overview';renderHomeHub()">📊 Stats &amp; Awards</button>
+            <button type="button" class="hb-subtab ${msTab==='tournaments'?'active':''}" onclick="window.__hbMySpaceTab='tournaments';renderHomeHub()">🏆 Tournaments (${myOwned.length + cr.history.length})</button>
+            <button type="button" class="hb-subtab ${msTab==='social'?'active':''}" onclick="window.__hbMySpaceTab='social';renderHomeHub()">🤝 Friends &amp; Clubs</button>
+            <button type="button" class="hb-subtab ${msTab==='settings'?'active':''}" onclick="window.__hbMySpaceTab='settings';renderHomeHub()">⚙️ Options</button>
           </div>`;
 
-        if (developerMode) {
-          body += `<button type="button" class="hs-corner hs-corner-l" onclick="hsNav('vault')">📦 Dev Vault (${A.length + delEntries.length})</button>`;
+        if(msTab === 'overview'){
+          body += `
+            <div style="display:flex;gap:6px;margin-bottom:10px">
+              <button type="button" class="hb-subtab ${cEnv==='all'?'active':''}" style="flex:1;text-align:center" onclick="window.__careerEnvFilter='all';renderHomeHub()">🌐 All</button>
+              <button type="button" class="hb-subtab ${cEnv==='mobile'?'active':''}" style="flex:1;text-align:center" onclick="window.__careerEnvFilter='mobile';renderHomeHub()">📱 Mobile</button>
+              <button type="button" class="hb-subtab ${cEnv==='real_life'?'active':''}" style="flex:1;text-align:center" onclick="window.__careerEnvFilter='real_life';renderHomeHub()">🏏 Real-Life</button>
+            </div>
+            <div class="hs-card" style="margin-bottom:10px">
+              <div class="hs-card-title" style="margin-bottom:8px">📈 Match Results Record</div>
+              <div class="hb-record-strip">
+                <div class="hb-rec-pill"><span>Matches</span><b>${cr.matches}</b></div>
+                <div class="hb-rec-pill"><span>Wins</span><b style="color:var(--green)">${cr.wins}</b></div>
+                <div class="hb-rec-pill"><span>Losses</span><b style="color:var(--red)">${cr.losses}</b></div>
+                <div class="hb-rec-pill"><span>Ties / NR</span><b>${cr.ties}/${cr.nr}</b></div>
+              </div>
+              <div class="statgrid" style="margin:0">
+                <div class="stat"><span>Win Rate</span><b>${winPct}%</b></div>
+                <div class="stat"><span>Cups Played</span><b>${cr.tournamentsPlayed}</b></div>
+                <div class="stat"><span>Titles Won</span><b>${cr.titles}</b></div>
+                <div class="stat"><span>Runs</span><b>${cr.runs}</b></div>
+                <div class="stat"><span>Wickets</span><b>${cr.wickets}</b></div>
+                <div class="stat"><span>4s / 6s</span><b>${cr.fours}/${cr.sixes}</b></div>
+                <div class="stat"><span>Strike Rate</span><b>${sr}</b></div>
+                <div class="stat"><span>Economy</span><b>${econ}</b></div>
+                <div class="stat"><span>MVP Pts</span><b>${cr.mvp}</b></div>
+              </div>
+            </div>
+            <div class="hs-card">
+              <div class="hs-card-title" style="margin-bottom:8px">🏅 Awards &amp; Titles Won (${cr.awardsWon.length})</div>
+              ${cr.awardsWon.length
+                ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${cr.awardsWon.map(a=>`<span class="hb-award-chip">${esc(a.badge)} · ${esc(a.tourney)}</span>`).join('')}</div>`
+                : '<div class="muted" style="font-size:11.5px">No awards recorded yet. Link your @UserID in tournaments to track Championships, MVP, Orange &amp; Purple Caps automatically.</div>'}
+            </div>`;
+        }
+        else if(msTab === 'tournaments'){
+          body += `
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCreateTournamentFromHome()">＋ Create New Tournament</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openManageTournamentFromHome()">🔑 Unlock Any by PIN</button>
+            </div>
+            <div class="hs-section-label">Hosted / Managed by You (${myOwned.length})</div>
+            ${myOwned.length ? listHtml(myOwned, 'live') : '<div class="hs-empty">0 hosted tournaments yet.</div>'}
+            <div class="hs-section-label">Participated Tournaments &amp; Results (${cr.history.length})</div>
+            ${cr.history.length ? '<div class="hs-list">' + cr.history.map(h => `
+              <div class="hs-card" onclick="openTournamentFromHome('${esc(h.id)}')" style="cursor:pointer">
+                <div class="hs-card-title">${esc(h.name)} ${h.champion ? '<span class="hs-badge">🏆 WON</span>' : ''}</div>
+                <div class="hs-card-meta">${h.wins}W · ${h.losses}L · ${h.ties}T · ${h.runs} runs · ${h.wickets} wkts · ${h.mvp} MVP pts</div>
+              </div>`).join('') + '</div>' : '<div class="hs-empty">No linked tournament history yet. Claim your @UserID inside any tournament\'s Qualification tab.</div>'}`;
+        }
+        else if(msTab === 'social'){
+          body += `
+            <div class="hs-card" style="margin-bottom:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <div class="hs-card-title">🤝 Friends (${myFriends.length})</div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="addFriendByUserId()">＋ Add @UserID</button>
+              </div>
+              ${myFriends.length ? myFriends.map(f=>`
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--card-border)">
+                  <div><b style="font-size:13px">${esc(f.name)}</b> <span style="font-size:11px;color:var(--accent)">@${esc(f.userId)}</span></div>
+                  <button type="button" class="btn btn-secondary btn-sm" style="padding:2px 7px;font-size:10px" onclick="removeFriendByUserId('${esc(f.userId)}')">Remove</button>
+                </div>`).join('') : '<div class="muted" style="font-size:11.5px">No friends added yet. Tap <b>＋ Add @UserID</b> to connect with players.</div>'}
+            </div>
+
+            <div class="hs-card" style="margin-bottom:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <div class="hs-card-title">🌐 Your Created &amp; Joined Communities (${myComms.length})</div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="createCommunityHome()">＋ New</button>
+              </div>
+              ${myComms.length ? myComms.map(c=>`
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--card-border)">
+                  <div><b style="font-size:13px">${esc(c.name)}</b> <span class="muted" style="font-size:10.5px">· ${(c.tournamentIds||[]).length} cups</span></div>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="hsNav('community')">Manage →</button>
+                </div>`).join('') : '<div class="muted" style="font-size:11.5px">No communities created or joined yet.</div>'}
+            </div>
+
+            <div class="hs-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <div class="hs-card-title">💬 Groups You Are In (${myGroups.length})</div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="createSquadGroupHome()">＋ New</button>
+              </div>
+              ${myGroups.length ? myGroups.map(g=>`
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--card-border)">
+                  <div><b style="font-size:13px">${esc(g.name)}</b> <span class="muted" style="font-size:10.5px">· ${(g.messages||[]).length} msgs</span></div>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="openHbGroupChat('${esc(g.id)}')">Chat</button>
+                </div>`).join('') : '<div class="muted" style="font-size:11.5px">No groups yet. Open the Groups tab to join or create one.</div>'}
+            </div>`;
+        }
+        else {
+          body += `
+            <div class="hs-card" style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <span style="font-size:13px;font-weight:800">🎨 Appearance Theme</span>
+                <select id="hbProfileThemeSelect" style="width:auto;padding:6px 10px;font-size:12px;font-weight:700" onchange="setSiteTheme(this.value)">
+                  <option value="dark" ${curTheme==='dark'?'selected':''}>Dark</option>
+                  <option value="light" ${curTheme==='light'?'selected':''}>Light</option>
+                  <option value="system" ${curTheme==='system'?'selected':''}>System</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--card-border)">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openProfilePopup()">✏️ Edit Name / @UserID</button>
+                ${developerMode
+                  ? `<button type="button" class="btn btn-primary btn-sm" onclick="hsNav('devtools')">👨‍💻 Developer Mode</button>
+                     <button type="button" class="btn btn-secondary btn-sm" onclick="hsNav('vault')">📦 Dev Vault (${A.length + delEntries.length})</button>`
+                  : `<button type="button" class="btn btn-secondary btn-sm" onclick="enableDeveloperMode()">👨‍💻 Developer Mode</button>`}
+                <button type="button" class="btn btn-danger btn-sm" style="margin-left:auto" onclick="logoutAccountHome()">Sign Out</button>
+              </div>
+            </div>`;
         }
       }
 
-      body += developerMode
-        ? `<button type="button" class="hs-corner hs-corner-r" onclick="hsNav('devtools')">👨‍💻 Dev Tools</button>`
-        : `<button type="button" class="hs-corner hs-corner-r" onclick="enableDeveloperMode()">👨‍💻 Dev</button>`;
-    }
-    else if (panel === 'my_tournaments') {
-      const myOwned = acc ? Object.entries(db.tournaments || {}).filter(([id, tt]) => {
-        if (!developerMode && isTestTournament(tt)) return false;
-        if (getTournamentHomeBucket(tt) === 'archive') return false;
-        return isUserTournamentOwnerOrCoOwner(tt, acc);
-      }) : [];
-      body += `<button type="button" class="hs-back" onclick="hsNav('menu')">‹ Back to Home</button>
-               <div class="hs-hero-v9"><h1>🏆 My Tournaments</h1><p>Tournaments created or co-managed by your account</p></div>
-               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-                 <button type="button" class="btn btn-primary btn-sm" onclick="openCreateTournamentFromHome()">＋ Create New Tournament</button>
-                 <button type="button" class="btn btn-secondary btn-sm" onclick="openManageTournamentFromHome()">🔑 Unlock Any by PIN</button>
-               </div>
-               ${myOwned.length ? listHtml(myOwned, 'live') : '<div class="hs-empty">You have 0 tournaments yet. Tap <b>＋ Create New Tournament</b> to launch one, or <b>Unlock Any by PIN</b> to manage an existing tournament.</div>'}`;
-    }
-    else if (panel === 'career') {
-      const cEnv = window.__careerEnvFilter || 'mobile';
-      const cr = computeUserCareerRecord(acc, cEnv);
-      const sr = cr.balls ? ((cr.runs / cr.balls) * 100).toFixed(1) : '0.0';
-      const econ = cr.ballsBowled ? ((cr.runsConceded / cr.ballsBowled) * 6).toFixed(2) : '0.00';
-      body += `<button type="button" class="hs-back" onclick="hsNav('menu')">‹ Back to Home</button>
-               <div class="hs-hero-v9">
-                 <div class="hs-kicker">${acc?.userId ? '@' + esc(acc.userId) : 'PLAYER PROFILE'}</div>
-                 <h1>🏏 Career Record</h1>
-                 <p>${esc(acc?.name || 'Player')} • ${cEnv==='real_life' ? 'Real-Life Cricket Stats' : 'Mobile Game (Real Cricket) Stats'}</p>
-               </div>
-               <div style="display:flex;gap:8px;margin-bottom:12px">
-                 <button type="button" class="btn btn-sm ${cEnv==='mobile'?'btn-primary':'btn-secondary'}" style="flex:1;justify-content:center" onclick="window.__careerEnvFilter='mobile';hsNav('career')">📱 Mobile Game</button>
-                 <button type="button" class="btn btn-sm ${cEnv==='real_life'?'btn-primary':'btn-secondary'}" style="flex:1;justify-content:center" onclick="window.__careerEnvFilter='real_life';hsNav('career')">🏏 Real-Life Cricket</button>
-               </div>
-               <div class="statgrid" style="margin-bottom:14px">
-                 <div class="stat"><span>Cups</span><b>${cr.tournamentsPlayed}</b></div>
-                 <div class="stat"><span>Titles</span><b>${cr.titles}</b></div>
-                 <div class="stat"><span>Matches</span><b>${cr.matches}</b></div>
-                 <div class="stat"><span>Runs</span><b>${cr.runs}</b></div>
-                 <div class="stat"><span>Wickets</span><b>${cr.wickets}</b></div>
-                 <div class="stat"><span>4s / 6s</span><b>${cr.fours} / ${cr.sixes}</b></div>
-                 <div class="stat"><span>Strike Rate</span><b>${sr}</b></div>
-                 <div class="stat"><span>Economy</span><b>${econ}</b></div>
-                 <div class="stat"><span>MVP Pts</span><b>${cr.mvp}</b></div>
-               </div>
-               <div class="hs-section-label">Linked Tournaments (${cr.history.length})</div>
-               ${cr.history.length ? '<div class="hs-list">' + cr.history.map(h => `
-                 <div class="hs-card" onclick="openTournamentFromHome('${esc(h.id)}')" style="cursor:pointer">
-                   <div class="hs-card-title">${esc(h.name)} ${h.champion ? '<span class="hs-badge">🏆 CHAMPION</span>' : ''}</div>
-                   <div class="hs-card-meta">${h.playEnvironment==='real_life'?'🏏 Real-Life':'📱 Mobile'} · Slot: ${esc(h.slot)} · ${h.matches} M · ${h.runs} runs · ${h.wickets} wkts · ${h.mvp} MVP pts</div>
-                 </div>`).join('') : '<div class="hs-empty">No linked '+(cEnv==='real_life'?'Real-Life Cricket':'Mobile Game')+' tournaments yet. Ask your tournament organiser to link your <b>@' + esc(acc?.userId || 'UserID') + '</b> in Manage, or tap <b>Claim Stats</b> inside any tournament&apos;s Qualification view.</div>'}`;
-    }
-    else if (panel === 'live') {
-      body += `<button type="button" class="hs-back" onclick="hsNav('menu')">‹ Back to Home</button>
-               <div class="hs-hero-v9"><h1>🔴 Live Tournaments</h1><p>Tap any tournament to view live standings & scores</p></div>
-               ${listHtml(L, 'live')}`;
-    }
-    else if (panel === 'completed') {
-      body += `<button type="button" class="hs-back" onclick="hsNav('menu')">‹ Back to Home</button>
-               <div class="hs-hero-v9"><h1>✅ Completed Tournaments</h1><p>Final standings, champions & leaderboards</p></div>
-               ${listHtml(C, 'completed')}`;
-    }
-    else if (panel === 'groups') {
-      body += `<button type="button" class="hs-back" onclick="hsNav('menu')">‹ Back to Home</button>
-               <div class="hs-hero-v9"><h1>👥 Communities & Groups</h1><p>Browse community groups & their tournaments</p></div>`;
-      if (acc) {
-        body += `<div style="margin-bottom:12px;"><button class="btn btn-primary btn-sm" onclick="createCommunityHome()">＋ Create New Community</button></div>`;
+      if (!acc) {
+        body += `
+          <div class="hs-section-label">Website Options</div>
+          <div class="hs-card" style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <span style="font-size:13px;font-weight:800">🎨 Appearance Theme</span>
+              <select id="hbProfileThemeSelect" style="width:auto;padding:6px 10px;font-size:12px;font-weight:700" onchange="setSiteTheme(this.value)">
+                <option value="dark" ${curTheme==='dark'?'selected':''}>Dark</option>
+                <option value="light" ${curTheme==='light'?'selected':''}>Light</option>
+                <option value="system" ${curTheme==='system'?'selected':''}>System</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--card-border)">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="enableDeveloperMode()">👨‍💻 Developer Mode</button>
+            </div>
+          </div>`;
       }
-      if (!allComms.length) body += `<div class="hs-empty">No communities created yet.</div>`;
-      allComms.forEach(c => {
-        const owner = db.accounts && db.accounts[c.ownerId];
-        const tnames = (c.tournamentIds || []).map(id => [id, db.tournaments[id]]).filter(p => p[1]);
-        body += `<div class="hs-card" style="margin-bottom:10px;">
-          <div class="hs-card-title">${esc(c.name)}</div>
-          <div class="hs-card-meta">Admin: ${esc(owner?.name || 'Organiser')} · ${tnames.length} tournaments</div>
-          ${tnames.length ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">` + tnames.map(([tid, tt]) => `<button class="btn btn-secondary btn-sm" onclick="openTournamentFromHome('${esc(tid)}')">🏆 ${esc(tt.name)}</button>`).join('') + `</div>` : ''}
-          <div class="hs-card-actions"><button class="btn btn-primary btn-sm" onclick="requestJoinCommunity()">Request to Join</button></div>
-        </div>`;
-      });
     }
+
     else if (panel === 'vault') {
-      body += `<button type="button" class="hs-back" onclick="hsNav('menu')">‹ Back to Home</button>
-               <div class="hs-hero-v9"><h1>📦 Archive & Trash</h1><p>Restore or permanently remove tournaments</p></div>
+      body += `<button type="button" class="hs-back" onclick="hsNav('devtools')">‹ Back to Dev Tools</button>
+               <div class="hb-page-head"><div><h2>📦 Archive &amp; Trash</h2><p>Restore or permanently remove tournaments</p></div></div>
                <div class="hs-section-label">Archived (${A.length})</div>${listHtml(A, 'archive')}
                <div class="hs-section-label">Deleted (${delEntries.length})</div>${delHtml()}`;
     }
     else if (panel === 'devtools') {
       const tests = Object.entries(db.tournaments || {}).filter(p => isTestTournament(p[1]));
-      body += `<button type="button" class="hs-back" onclick="hsNav('menu')">‹ Back to Home</button>
-               <div class="hs-hero-v9"><h1>👨‍💻 Developer Access</h1><p>Full control • PINs bypassed • Test tournaments • Recovery</p></div>
+      const rems = getDevReminders();
+      body += `<button type="button" class="hs-back" onclick="hsNav('myspace')">‹ Back to My Space</button>
+               <div class="hb-page-head"><div><h2>👨‍💻 Developer Mode</h2><p>Full control • PINs bypassed • Reminders • Test events • Recovery</p></div>
+               <button class="btn btn-danger btn-sm" onclick="disableDeveloperMode()">Lock Dev</button></div>
+
+               <div class="hs-card" style="margin-bottom:12px;">
+                 <div class="hs-card-title" style="margin-bottom:8px">📌 Developer Reminders &amp; Checklist</div>
+                 <div id="hbDevRemindersList">
+                   ${rems.map(r=>`
+                     <div class="hb-dev-rem-row ${r.done?'done':''}">
+                       <label style="display:flex;align-items:flex-start;gap:8px;margin:0;text-transform:none;font-weight:700;cursor:pointer;flex:1;color:var(--text)">
+                         <input type="checkbox" ${r.done?'checked':''} onchange="toggleDevReminder('${esc(r.id)}')" style="width:auto;margin-top:2px">
+                         <span>${esc(r.text)}</span>
+                       </label>
+                       <button type="button" class="btn btn-secondary btn-sm" style="padding:2px 6px;font-size:10px" onclick="deleteDevReminder('${esc(r.id)}')">✕</button>
+                     </div>`).join('')}
+                 </div>
+                 <div style="display:flex;gap:6px;margin-top:8px">
+                   <input id="hbDevRemInput" placeholder="Add a developer reminder..." style="flex:1;padding:7px 10px;font-size:12px" onkeydown="if(event.key==='Enter')addDevReminder()">
+                   <button type="button" class="btn btn-primary btn-sm" onclick="addDevReminder()">＋ Add</button>
+                 </div>
+               </div>
+
                <div class="hs-card" style="margin-bottom:14px;">
-                 <div class="hs-card-title">Quick Actions</div>
+                 <div class="hs-card-title">Quick Developer Actions</div>
                  <div class="hs-card-actions">
                    <button class="btn btn-primary btn-sm" onclick="createTestTournamentFromDev()">⚡ New Test Tournament (No PIN)</button>
                    <button class="btn btn-secondary btn-sm" onclick="openCreateTournamentFromHome()">＋ Create Official</button>
                    <button class="btn btn-secondary btn-sm" onclick="openManageTournamentFromHome()">⚙️ Manage Any (No PIN)</button>
-                   <button class="btn btn-secondary btn-sm" onclick="hsNav('vault')">📦 Vault</button>
+                   <button class="btn btn-secondary btn-sm" onclick="hsNav('vault')">📦 Vault (${A.length + delEntries.length})</button>
                    <button class="btn btn-secondary btn-sm" onclick="cleanTestEvents()">🧹 Clean Test Events</button>
                    <button class="btn btn-secondary btn-sm" onclick="hsNav('recovery')">🛠 Data Recovery</button>
-                   <button class="btn btn-danger btn-sm" onclick="disableDeveloperMode()">Lock Dev</button>
                  </div>
                </div>
                <div class="hs-section-label">Test Tournaments (${tests.length})</div>
@@ -14390,39 +15882,15 @@ function createTestTournamentFromDev() {
     }
     else if (panel === 'recovery') {
       body += `<button type="button" class="hs-back" onclick="hsNav('devtools')">‹ Back to Dev Tools</button>
-               <div class="hs-hero-v9"><h1>🛠 Data Recovery</h1><p>Inspect or cloud-delete any tournament</p></div>
+               <div class="hb-page-head"><div><h2>🛠 Data Recovery</h2><p>Inspect or cloud-delete any tournament</p></div></div>
                ${recoveryListHtml()}`;
-    }
-    else if (panel === 'community') {
-      const allTourneys = Object.entries(db.tournaments || {}).filter(([, tt]) => developerMode || !isTestTournament(tt));
-      body += `<button type="button" class="hs-back" onclick="hsNav('menu')">‹ Back to Home</button>
-               <div class="hs-hero-v9"><h1>🏠 My Communities</h1><p>Create groups, add co-owners, and link tournaments</p></div>
-               <button class="btn btn-primary btn-sm" style="margin-bottom:12px;" onclick="createCommunityHome()">＋ Create New Community</button>`;
-      if (!myComms.length) body += `<div class="hs-empty">You haven't created any communities yet.</div>`;
-      myComms.forEach(c => {
-        const linked = (c.tournamentIds || []).map(id => [id, db.tournaments[id]]).filter(p => p[1]);
-        const opts = allTourneys.map(([tid, tt]) => `<option value="${esc(tid)}">${esc(tt.name || tid)}</option>`).join('');
-        body += `<div class="hs-card" style="margin-bottom:12px;">
-          <div class="hs-card-title">${esc(c.name)}</div>
-          <div class="hs-card-meta">${linked.length} linked tournaments · ${(c.coOwnerIds || []).length}/3 co-owners</div>
-          ${linked.length ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">` + linked.map(([tid, tt]) => `<button class="btn btn-secondary btn-sm" onclick="openTournamentFromHome('${esc(tid)}')">🏆 ${esc(tt.name)}</button>`).join('') + `</div>` : ''}
-          <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center;">
-            <select id="hsLinkTourSel_${esc(c.id)}" style="flex:1;min-width:160px;padding:6px 10px;font-size:12px;">
-              <option value="">Select tournament to link…</option>
-              ${opts}
-            </select>
-            <button class="btn btn-primary btn-sm" onclick="linkTournamentToCommunity('${esc(c.id)}')">🔗 Link</button>
-            <button class="btn btn-secondary btn-sm" onclick="addCoOwnerHome('${esc(c.id)}')">👤 +Co-Owner</button>
-          </div>
-        </div>`;
-      });
     }
 
     const root = document.getElementById('homeHubRoot');
     if (root) {
-      root.innerHTML = '<div class="hs-shell">' + body + '</div>';
+      root.innerHTML = '<div class="hb-home-shell">' + body + '</div>';
       root.style.display = 'block';
-      if(window.__hsSearchQuery) renderHomeSearchResults();
+      if(window.__hsSearchQuery && panel === 'menu') renderHomeSearchResults();
     }
   }
 
@@ -14463,7 +15931,10 @@ function createTestTournamentFromDev() {
     return __origBeginCreate();
   };
 
-  setTimeout(() => { if (document.body.classList.contains('home-hub')) renderHomeHub(); }, 50);</script>
+  setTimeout(() => {
+    try{ applyBrandIdentity(); refreshHbNotifBadge(); refreshTopProfileButton(); }catch(e){}
+    if (document.body.classList.contains('home-hub')) renderHomeHub();
+  }, 50);</script>
 
   <!-- V14 Floating Liquid Glass Admin Capsule (Mobile) -->
   <div id="apexAdminCapsuleShell">
@@ -14474,16 +15945,49 @@ function createTestTournamentFromDev() {
       <button type="button" class="apex-admin-btn" data-idx="1" data-view="view_setup" data-nav="nav_setup">⚙️ Manage</button>
     </div>
   </div>
-  <!-- V14 Floating Liquid Glass Bottom Dock (Mobile) -->
+  <!-- V18 Lightweight Cross-Device Group Chat Modal -->
+  <div id="hbGroupChatModal" class="admin-unlock-modal" onclick="if(event.target===this)closeHbGroupChat()">
+    <div class="admin-unlock-box hb-chat-box">
+      <div class="hb-chat-head">
+        <div style="min-width:0">
+          <div id="hbChatTitle" style="font-size:14.5px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Group Chat</div>
+          <div id="hbChatMeta" class="muted" style="font-size:10px">Text &amp; Score Links Only</div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeHbGroupChat()">✕</button>
+      </div>
+      <div id="hbChatBody" class="hb-chat-body"></div>
+      <div class="hb-chat-foot">
+        <input id="hbChatInput" placeholder="Message group or paste score update..." style="flex:1;padding:8px 10px;font-size:12.5px" onkeydown="if(event.key==='Enter')sendHbGroupMsg()">
+        <button type="button" class="btn btn-primary btn-sm" onclick="sendHbGroupMsg()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- V19 Home Hub Floating Dock: Home (Tournaments) | Community | Groups | My Space -->
+  <div id="hubixHomeDockShell">
+    <nav class="hb-home-dock" id="hubixHomeDock" aria-label="Home Navigation">
+      <button type="button" class="hb-hdock-btn active" data-hpanel="menu" onclick="hsNav('menu')"><span class="ico">🏠</span><span class="lbl">Home</span></button>
+      <button type="button" class="hb-hdock-btn" data-hpanel="community" onclick="hsNav('community')"><span class="ico">🌐</span><span class="lbl">Community</span></button>
+      <button type="button" class="hb-hdock-btn" data-hpanel="groups" onclick="hsNav('groups')"><span class="ico">💬</span><span class="lbl">Groups</span></button>
+      <button type="button" class="hb-hdock-btn" data-hpanel="myspace" onclick="hsNav('myspace')"><span class="ico">✨</span><span class="lbl">My Space</span></button>
+    </nav>
+  </div>
+
+  <!-- V14/V18 Floating Liquid Glass Tournament Dock (Swaps in when a Tournament is opened, with Back to Home) -->
   <div id="apexLiquidDockShell">
     <div class="apex-scrub-toast" id="apexDockScrubToast">Table</div>
-    <div class="apex-glass-dock" id="apexGlassDock">
-      <div class="apex-glass-lens" id="apexGlassLens"></div>
-      <button type="button" class="apex-dock-btn active" data-idx="0" data-view="view_standings" data-nav="nav_standings"><span class="ico">🏆</span><span class="lbl">Table</span></button>
-      <button type="button" class="apex-dock-btn" data-idx="1" data-view="view_fixtures" data-nav="nav_fixtures"><span class="ico">🏏</span><span class="lbl">Fixtures</span></button>
-      <button type="button" class="apex-dock-btn" data-idx="2" data-view="view_results" data-nav="nav_results"><span class="ico">📋</span><span class="lbl">Scores</span></button>
-      <button type="button" class="apex-dock-btn" data-idx="3" data-view="view_awards" data-nav="nav_awards"><span class="ico">🎖️</span><span class="lbl">MVP</span></button>
-      <button type="button" class="apex-dock-btn" data-idx="4" data-view="view_query" data-nav="nav_query"><span class="ico">🔎</span><span class="lbl">QI</span></button>
+    <div class="apex-dock-flex-wrap">
+      <button type="button" class="apex-dock-back-pill" onclick="goHome()" title="Back to Home" aria-label="Back to Home">
+        <span style="font-size:15px;line-height:1">←</span><span>Home</span>
+      </button>
+      <div class="apex-glass-dock" id="apexGlassDock">
+        <div class="apex-glass-lens" id="apexGlassLens"></div>
+        <button type="button" class="apex-dock-btn active" data-idx="0" data-view="view_standings" data-nav="nav_standings"><span class="ico">🏆</span><span class="lbl">Table</span></button>
+        <button type="button" class="apex-dock-btn" data-idx="1" data-view="view_fixtures" data-nav="nav_fixtures"><span class="ico">🏏</span><span class="lbl">Fixtures</span></button>
+        <button type="button" class="apex-dock-btn" data-idx="2" data-view="view_results" data-nav="nav_results"><span class="ico">📋</span><span class="lbl">Scores</span></button>
+        <button type="button" class="apex-dock-btn" data-idx="3" data-view="view_awards" data-nav="nav_awards"><span class="ico">🎖️</span><span class="lbl">MVP</span></button>
+        <button type="button" class="apex-dock-btn" data-idx="4" data-view="view_query" data-nav="nav_query"><span class="ico">🔎</span><span class="lbl">QI</span></button>
+      </div>
     </div>
   </div>
 
