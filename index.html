@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
   
-<title>HuBix Play • V19</title>
+<title>HuBix Play • V20</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
 :root{
@@ -3838,6 +3838,418 @@ body.theme-light .hb-rec-pill { background: rgba(255, 255, 255, 0.72); border-co
 body.theme-light .hb-award-chip { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
 </style>
 
+
+<style id="hubix-v20-polish">
+/* === 1. COMPACT CUSTOM FIXTURE PICKER (REPLACES OVERSIZED ANDROID SELECT POPUP) === */
+#scoreFixtureSelect.hb-native-hidden {
+  position: absolute !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 1px !important;
+  height: 1px !important;
+}
+.hb-fx-picker {
+  position: relative;
+  width: 100%;
+}
+.hb-fx-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 2px solid rgba(56, 189, 248, 0.45);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+body.theme-light .hb-fx-trigger {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.48);
+  color: #0f172a;
+}
+.hb-fx-trigger-txt {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hb-fx-menu {
+  display: none;
+  margin-top: 6px;
+  max-height: 255px;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  background: #0b1428;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  padding: 6px;
+  z-index: 40;
+}
+body.theme-light .hb-fx-menu {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.38);
+  box-shadow: 0 10px 26px rgba(30, 64, 175, 0.14);
+}
+.hb-fx-menu.open { display: block; animation: apexFastFadeUp 0.14s ease both; }
+.hb-fx-group-hdr {
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 5px 7px 3px;
+}
+.hb-fx-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  margin-bottom: 3px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+body.theme-light .hb-fx-opt { background: #f1f5f9; color: #0f172a; }
+.hb-fx-opt:hover { border-color: rgba(56, 189, 248, 0.45); }
+.hb-fx-opt.selected {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(37, 99, 235, 0.22));
+  border-color: var(--accent);
+}
+.hb-fx-opt-tag {
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hb-fx-opt-teams {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hb-fx-opt-sc {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* === 2. KNOCKOUT & GRAND FINAL: LOGO CONTAINMENT, STYLISH TYPOGRAPHY, DISTINCT COLORS & SEPARATORS === */
+.ko3-block, .ko3-final {
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+.ko3-block {
+  border-radius: 18px !important;
+  padding: 14px 12px !important;
+  border: 1.5px solid rgba(96, 165, 250, 0.30) !important;
+  background: linear-gradient(155deg, rgba(19, 34, 66, 0.92), rgba(11, 20, 40, 0.96)) !important;
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.38) !important;
+}
+body.theme-light .ko3-block {
+  background: linear-gradient(155deg, #d8e9ff 0%, #edf5ff 100%) !important;
+  border-color: rgba(37, 99, 235, 0.36) !important;
+}
+.ko3-label {
+  display: inline-block;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.1em !important;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  color: #38bdf8 !important;
+  margin-bottom: 12px !important;
+}
+body.theme-light .ko3-label {
+  background: #dbeafe;
+  border-color: #60a5fa;
+  color: #1d4ed8 !important;
+}
+.ko3-name {
+  font-size: 13.5px !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.01em;
+}
+body.theme-light .ko3-name { color: #0f172a !important; }
+.ko3-vs {
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  color: #fbbf24 !important;
+  opacity: 0.95 !important;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+}
+.ko3-scoreline {
+  margin-top: 11px !important;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11.5px !important;
+}
+body.theme-light .ko3-scoreline {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(37, 99, 235, 0.22);
+}
+.ko-sc-a, .ko-sc-b {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: #e2e8f0;
+  font-weight: 700;
+}
+.ko-sc-a b, .ko-sc-b b { color: #ffffff; font-weight: 900; }
+.ko-sc-runs { color: #38bdf8; font-weight: 900; }
+.ko-sc-vs {
+  font-size: 9.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+body.theme-light .ko-sc-a, body.theme-light .ko-sc-b { color: #334155; }
+body.theme-light .ko-sc-a b, body.theme-light .ko-sc-b b { color: #0f172a; }
+body.theme-light .ko-sc-runs { color: #0284c7; }
+
+/* Final Card: Strictly Contained Logos, Score Underneath */
+.ko3-final {
+  padding: 18px 12px !important;
+}
+.ko3-final-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr) !important;
+  gap: 6px !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+.ko3-finalist {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 4px 2px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ko-logo-xl, .team-avatar.ko-logo-xl, .ko-logo-empty.ko-logo-xl {
+  width: clamp(58px, 17vw, 78px) !important;
+  height: clamp(58px, 17vw, 78px) !important;
+  max-width: 100% !important;
+}
+.ko3-final-name {
+  font-size: 14.5px !important;
+  font-weight: 900 !important;
+  margin-top: 7px !important;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  color: #ffffff;
+}
+body.theme-light .ko3-final-name { color: #0f172a; }
+.ko3-final-below {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.ko3-series-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.18));
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+body.theme-light .ko3-series-score {
+  background: linear-gradient(135deg, #dbeafe, #ede9fe);
+  border-color: #3b82f6;
+  color: #0f172a;
+}
+.ko3-series-sub {
+  font-size: 12px;
+  font-weight: 800;
+  color: #fbbf24;
+}
+body.theme-light .ko3-series-sub { color: #b45309; }
+
+/* Clean Section Separators & Cards for Series Games and Match List */
+.ko3-section-card {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  background: rgba(15, 23, 42, 0.62);
+}
+body.theme-light .ko3-section-card {
+  background: linear-gradient(145deg, #dbeafe, #eff6ff);
+  border-color: rgba(37, 99, 235, 0.30);
+}
+.ko3-mini {
+  padding: 9px 10px !important;
+  margin-top: 7px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  background: rgba(2, 6, 23, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+body.theme-light .ko3-mini {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(37, 99, 235, 0.20) !important;
+}
+.ko3-mini-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ko3-mini-t {
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #38bdf8 !important;
+}
+body.theme-light .ko3-mini-t { color: #1d4ed8 !important; }
+.ko3-mini-win {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+body.theme-light .ko3-mini-win { background: #dcfce7; color: #15803d; }
+
+/* === 3. DEVELOPER SANDBOX BANNER & LOCKED STAGE BANNER === */
+#hbSandboxBanner {
+  display: none;
+  position: sticky;
+  top: 48px;
+  z-index: 105;
+  padding: 8px 12px;
+  background: linear-gradient(90deg, #f59e0b, #ea580c);
+  color: #090d16;
+  font-size: 11.5px;
+  font-weight: 900;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
+}
+#hbSandboxBanner.show { display: block; }
+.hb-sandbox-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hb-stage-lock-banner {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(245, 158, 11, 0.42);
+  background: rgba(245, 158, 11, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gold);
+}
+body.theme-light .hb-stage-lock-banner {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #f59e0b;
+}
+
+/* === 4. CUSTOM THEMED DIALOG MODAL === */
+.hb-dialog-box {
+  width: min(400px, 100%) !important;
+  border-radius: 20px !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.45) !important;
+  background: linear-gradient(155deg, #132242 0%, #0b1428 100%) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
+  padding: 20px !important;
+}
+body.theme-light .hb-dialog-box {
+  background: linear-gradient(155deg, #dbeafe 0%, #ffffff 100%) !important;
+  border-color: rgba(37, 99, 235, 0.42) !important;
+  color: #0f172a !important;
+}
+.hb-dialog-title {
+  font-size: 16.5px;
+  font-weight: 900;
+  margin-bottom: 5px;
+  background: linear-gradient(135deg, #38bdf8, #fbbf24);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+body.theme-light .hb-dialog-title {
+  background: linear-gradient(135deg, #0284c7, #1d4ed8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hb-dialog-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.hb-dialog-input {
+  width: 100%;
+  padding: 11px 13px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  margin-bottom: 14px;
+}
+.hb-dialog-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+</style>
+
 </head>
 
  <body>
@@ -3914,6 +4326,12 @@ body.theme-light .hb-award-chip { background: #fef3c7; border-color: #f59e0b; co
    </div>
    <div id="pinBox" class="hidden"><input type="password" id="pinInput" placeholder="Admin PIN"><button onclick="loginAdmin()">Unlock</button></div>
   </header>
+  <div id="hbSandboxBanner">
+   <div class="hb-sandbox-inner">
+    <span>🧪 <b>DEVELOPER SANDBOX</b> · Reference duplicate copy — changes will NOT save to actual tournament</span>
+    <button type="button" class="btn btn-sm" style="background:#090d16;color:#fff;padding:4px 10px" onclick="exitDeveloperSandbox()">✕ Exit Sandbox</button>
+   </div>
+  </div>
   <div class="home-return"><button type="button" class="btn btn-secondary btn-sm" onclick="goHome()">🏡 Go to Home</button></div>
   <div id="adminUnlockModal" class="admin-unlock-modal" onclick="if(event.target===this)closeAdminUnlock()">
    <div class="admin-unlock-box">
@@ -4062,7 +4480,15 @@ Group B: Player C, Player D"></textarea></div>
        <div id="advancementPreviewBox" style="background:rgba(255,255,255,0.03);border:1px solid var(--card-border);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px">
         
        </div>
+       <div style="margin-bottom:10px;padding:9px 11px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);background:rgba(56,189,248,0.06)">
+        <label style="display:flex;align-items:center;gap:8px;margin:0;text-transform:none;font-size:12px;font-weight:800;cursor:pointer;color:var(--text)">
+         <input type="checkbox" id="advAutoAdvance" style="width:auto;margin:0">
+         <span>⚡ Auto-advance automatically when all matches in this stage are completed</span>
+        </label>
+        <div class="muted" style="font-size:10.5px;margin-top:3px">Save your next-stage settings now; the next stage launches automatically on the final match, or trigger manually anytime below.</div>
+       </div>
        <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-success" type="button" onclick="saveNextStageConfig()">💾 Save Next Stage Config</button>
         <button class="btn btn-primary" onclick="launchCustomNextStage()">🚀 Finalize Table &amp; Create Next Stage</button>
         <button class="btn btn-secondary" onclick="markAllRemainingAsNoResult()">🌧️ Mark Remaining Matches as No Result</button>
         <button class="btn btn-secondary" onclick="document.getElementById('qualifyActionContainer').classList.add('hidden')">Dismiss</button>
@@ -4293,7 +4719,14 @@ Group B: Player C, Player D"></textarea></div>
        </div>
       </div>
       <input type="text" id="scoreFixtureFilter" placeholder="🔍 Quick filter fixture (type name or match #)..." oninput="filterScoreFixtureDropdown()" style="margin-bottom:6px;font-size:12px;padding:7px 10px">
-      <select id="scoreFixtureSelect" onchange="loadFixtureIntoScorer()"></select>
+      <div class="hb-fx-picker" id="hbFxPicker">
+       <button type="button" class="hb-fx-trigger" id="hbFxTrigger" onclick="toggleHbFxMenu(event)">
+        <span class="hb-fx-trigger-txt" id="hbFxTriggerText">-- Choose Pending Fixture --</span>
+        <span style="font-size:11px;opacity:.75">▾</span>
+       </button>
+       <div class="hb-fx-menu" id="hbFxMenu"></div>
+       <select id="scoreFixtureSelect" class="hb-native-hidden" onchange="syncHbFxTriggerText();loadFixtureIntoScorer()"></select>
+      </div>
      </div>
      <div style="margin:10px 0;background:rgba(56,189,248,0.04);border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:10px 12px">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px">
@@ -5907,6 +6340,10 @@ function preserveUrlTournament(data){
 }
 
 function saveDB(opts){
+  if(isSandboxActive()){
+    invalidateQualificationCache();
+    return; // Sandbox never writes to localStorage or Firebase!
+  }
   ensureRecoveryStores();
   invalidateQualificationCache();
   const fKey = (opts && opts.fixtureKey) || window.__pendingFixtureEditKey || null;
@@ -6233,7 +6670,31 @@ function syncHeaderControls(){
 
 window.scoreEntryStageNum = null; window.qualificationStageNum = null;
 
+window.__hbSandboxTournament = null;
+function isSandboxActive(){ return !!(developerMode && window.__hbSandboxTournament); }
+function enterDeveloperSandbox(){
+  if(!developerMode || !isDeveloperAccount()){ showToast('🔒 Developer Mode required for What-If Sandbox.', 'error'); return; }
+  const realT = db?.tournaments?.[selectedTournamentId || db.activeId];
+  if(!realT){ showToast('Open a tournament first.', 'error'); return; }
+  window.__hbSandboxTournament = JSON.parse(JSON.stringify(realT));
+  document.getElementById('hbSandboxBanner')?.classList.add('show');
+  renderAll();
+  showToast('🧪 Sandbox active! Edit any stage freely — real tournament is 100% protected.', 'success');
+}
+function exitDeveloperSandbox(){
+  window.__hbSandboxTournament = null;
+  document.getElementById('hbSandboxBanner')?.classList.remove('show');
+  renderAll();
+  showToast('✅ Exited Sandbox — back to live tournament.', 'success');
+}
+function isStageLockedAfterAdvancement(t, stage){
+  if(!t || !stage) return false;
+  if(isSandboxActive()) return false;
+  const sNum = Number(stage.stageNum) || 0;
+  return (t.stages || []).some(s => Number(s.stageNum) > sNum);
+}
 function getActiveTournament(){
+  if(isSandboxActive()) return window.__hbSandboxTournament;
   if(!db || !db.tournaments || !Object.keys(db.tournaments).length){
     db = { activeId: 'tourney_1', tournaments: { 'tourney_1': { id: 'tourney_1', name: 'Season 62 eSports ranked 🔥', overs: 5, maxWickets: 5, winPts: 3, tiePts: 1, bonusPts: 1, nrPts: 1, format: 'single_league', qualifyCount: 4, playoffMethod: 'ipl', adminPins: ['7788'], players: ['Team 1', 'Team 2', 'Team 3', 'Team 4'], currentStage: 1, stages: [{ stageNum: 1, name: 'Stage 1', type: 'league', completed: false, fixtures: [] }] } } };
   }
@@ -7172,6 +7633,7 @@ function initSiteTheme(){
   try{ const mq=window.matchMedia('(prefers-color-scheme: light)'); mq.addEventListener?.('change',()=>{ if((window.__safeStorage.getItem('apex_site_theme')||'system')==='system') applySiteTheme('system'); }); }catch(e){}
 }
 function showHomeHub(){
+  if(window.__hbSandboxTournament){ window.__hbSandboxTournament = null; document.getElementById('hbSandboxBanner')?.classList.remove('show'); }
   isAdmin=false; accessLevel='public'; setupMode='existing'; setupModeChooserOpen=false;
   selectedTournamentId=null;
   try{
@@ -7292,38 +7754,130 @@ function getScoreEntryStage(t){
   return t.stages.find(s=>s.stageNum===preferred) || t.stages.find(s=>s.stageNum===t.currentStage) || t.stages[0];
 }
 
+function getFriendlyMatchLabel(stage, f, idxInStage){
+  const isKo = !!(stage && (['knockout','playoff','direct_final','three_team_final'].includes(String(stage.type||'').toLowerCase()) || stage.bracketFormat));
+  const rawMt = String(f?.matchType || '').trim();
+  const isSeries = Number(f?.seriesBestOf) > 1 || !!f?.seriesId || /game\s*\d+/i.test(rawMt);
+  if(isSeries || (Number(stage?.finalBestOf) > 1 && /final/i.test(rawMt) && !/semi|quarter/i.test(rawMt))){
+    const gNum = Number(f?.seriesGame) || (rawMt.match(/game\s*(\d+)/i) ? Number(rawMt.match(/game\s*(\d+)/i)[1]) : 1);
+    return 'Final ' + gNum;
+  }
+  if(isKo){
+    if(/qualifier\s*1/i.test(rawMt)) return 'Qualifier 1';
+    if(/qualifier\s*2/i.test(rawMt)) return 'Qualifier 2';
+    if(/eliminator/i.test(rawMt)) return 'Eliminator';
+    if(/grand\s*final|^final$/i.test(rawMt)) return 'Final';
+    if(rawMt) return rawMt;
+  }
+  const sNum = Number(stage?.stageNum || f?.stageNum || 1);
+  const pos = (typeof idxInStage === 'number' && idxInStage >= 0) ? (idxInStage + 1) : ((stage?.fixtures||[]).findIndex(x=>x && Number(x.id)===Number(f?.id)) + 1 || 1);
+  const grp = (f?.group && !/^(league|knockout|match)$/i.test(String(f.group))) ? ` [${f.group}]` : '';
+  return `Stage ${sNum} • Match ${pos}${grp}`;
+}
+function isRealPlayerName(name){
+  const s = String(name || '').trim();
+  return !!(s && !/^(tbd|bye|—|winner of|loser of)/i.test(s));
+}
+function toggleHbFxMenu(ev){
+  if(ev) ev.stopPropagation();
+  document.getElementById('hbFxMenu')?.classList.toggle('open');
+}
+function selectHbFxOption(fid){
+  const sel = document.getElementById('scoreFixtureSelect');
+  if(sel){
+    sel.value = String(fid);
+    syncHbFxTriggerText();
+    loadFixtureIntoScorer();
+  }
+  document.getElementById('hbFxMenu')?.classList.remove('open');
+}
+function syncHbFxTriggerText(){
+  const sel = document.getElementById('scoreFixtureSelect');
+  const txt = document.getElementById('hbFxTriggerText');
+  if(!sel || !txt) return;
+  const opt = sel.options[sel.selectedIndex];
+  txt.textContent = opt ? opt.textContent : '-- Choose Fixture --';
+  document.querySelectorAll('#hbFxMenu .hb-fx-opt').forEach(b=>{
+    b.classList.toggle('selected', String(b.getAttribute('data-fid')) === String(sel.value));
+  });
+}
+document.addEventListener('click', function(e){
+  const wrap = document.getElementById('hbFxPicker');
+  const menu = document.getElementById('hbFxMenu');
+  if(menu && menu.classList.contains('open') && (!wrap || !wrap.contains(e.target))){
+    menu.classList.remove('open');
+  }
+});
+
 function buildScoreFixtureOptionsHtml(stage, query, statusModeOverride){
-  const list = (stage?.fixtures || []).filter(f => f && f.p1 && f.p2);
+  const rawList = (stage?.fixtures || []);
+  const dec = (typeof seriesDecision === 'function') ? seriesDecision(stage) : null;
+  const seriesClinched = !!(dec && dec.champion);
+  const list = rawList.map((f, idx) => ({ f, idx })).filter(({f}) => {
+    if(!f || !isRealPlayerName(f.p1) || !isRealPlayerName(f.p2)) return false;
+    if(f.isBye) return false;
+    // Hide unplayed extra series games (e.g. Final 3) once the series is already won 2-0!
+    if(seriesClinched && !f.completed && (f.seriesId || Number(f.seriesBestOf) > 1)) return false;
+    return true;
+  });
   const statusMode = statusModeOverride || document.getElementById('scoreFixtureStatusFilter')?.value || 'pending';
-  const q = String(query || '').trim().toLowerCase().replace(/\bv\b/gi,'vs').replace(/\s+/g,' ').trim();
+  const q = String(query || '').trim().toLowerCase().replace(/v/gi,'vs').replace(/\s+/g,' ').trim();
   const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
-  const filtered = list.filter(f => {
+  const filtered = list.filter(({f, idx}) => {
+    const lbl = getFriendlyMatchLabel(stage, f, idx);
     if(!tokens.length) return true;
-    const hay = `m${f.id} match ${f.id} ${f.p1||''} ${f.p2||''} ${f.group||''} ${f.completed?'done completed':'pending'} vs`.toLowerCase();
+    const hay = `${lbl} m${f.id} ${f.p1||''} ${f.p2||''} ${f.group||''} ${f.completed?'done completed':'pending'} vs`.toLowerCase();
     return tokens.every(tok => hay.includes(tok));
   });
-  const pending = filtered.filter(f => !f.completed).sort((a,b)=>(Number(a.id)||0)-(Number(b.id)||0));
-  const done = filtered.filter(f => f.completed).sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0));
-  const fmt = (f) => {
-    const grp = (f.group && !/^league$/i.test(String(f.group))) ? ` [${f.group}]` : '';
-    if(!f.completed) return `<option value="${f.id}">⏳ M${f.id}${grp} • ${esc(f.p1)} vs ${esc(f.p2)}</option>`;
+  const pending = filtered.filter(x => !x.f.completed).sort((a,b)=>(Number(a.f.id)||0)-(Number(b.f.id)||0));
+  const done = filtered.filter(x => x.f.completed).sort((a,b)=>(Number(b.f.id)||0)-(Number(a.f.id)||0));
+
+  const fmtOpt = ({f, idx}) => {
+    const lbl = getFriendlyMatchLabel(stage, f, idx);
+    if(!f.completed) return `<option value="${f.id}">${esc(lbl)} • ${esc(f.p1)} vs ${esc(f.p2)}</option>`;
     const sc = (f.r1!=null && f.r2!=null) ? ` (${f.r1}/${f.w1??0} vs ${f.r2}/${f.w2??0})` : (f.isNR ? ' (NR)' : '');
-    return `<option value="${f.id}">✅ M${f.id}${grp} • ${esc(f.p1)} vs ${esc(f.p2)}${sc}</option>`;
+    return `<option value="${f.id}">✓ ${esc(lbl)} • ${esc(f.p1)} vs ${esc(f.p2)}${sc}</option>`;
   };
+
+  // Also populate our custom compact themed picker menu (#hbFxMenu)
+  setTimeout(()=>{
+    const menu = document.getElementById('hbFxMenu');
+    const curVal = document.getElementById('scoreFixtureSelect')?.value || '';
+    if(!menu) return;
+    const renderBtn = ({f, idx}) => {
+      const lbl = getFriendlyMatchLabel(stage, f, idx);
+      const sc = f.completed ? ((f.r1!=null && f.r2!=null) ? `${f.r1}/${f.w1??0}–${f.r2}/${f.w2??0}` : (f.isNR ? 'NR' : 'Done')) : '';
+      return `<button type="button" class="hb-fx-opt ${String(f.id)===String(curVal)?'selected':''}" data-fid="${f.id}" onclick="selectHbFxOption(${f.id})">
+        <span class="hb-fx-opt-tag">${f.completed?'✅':'⏳'} ${esc(lbl)}</span>
+        <span class="hb-fx-opt-teams">${esc(f.p1)} vs ${esc(f.p2)}</span>
+        ${sc ? `<span class="hb-fx-opt-sc">${esc(sc)}</span>` : ''}
+      </button>`;
+    };
+    let mHtml = '';
+    if((statusMode==='pending' || statusMode==='both') && pending.length){
+      mHtml += `<div class="hb-fx-group-hdr">⏳ Pending (${pending.length})</div>` + pending.map(renderBtn).join('');
+    }
+    if((statusMode==='completed' || statusMode==='both') && done.length){
+      mHtml += `<div class="hb-fx-group-hdr">✅ Completed (${done.length})</div>` + done.map(renderBtn).join('');
+    }
+    if(!mHtml) mHtml = `<div class="muted" style="font-size:11px;padding:10px;text-align:center">No fixtures available in this filter.</div>`;
+    menu.innerHTML = mHtml;
+    syncHbFxTriggerText();
+  }, 0);
+
   let html = '';
   if(statusMode === 'pending'){
     html = `<option value="">-- Choose Pending Fixture (${pending.length} left) --</option>`;
-    if(pending.length) html += `<optgroup label="⏳ PENDING MATCHES (${pending.length})">` + pending.map(fmt).join('') + `</optgroup>`;
-    else html += `<option value="" disabled>All matches in this stage are completed!</option>`;
+    if(pending.length) html += `<optgroup label="Pending (${pending.length})">` + pending.map(fmtOpt).join('') + `</optgroup>`;
+    else html += `<option value="" disabled>All matches completed!</option>`;
   } else if(statusMode === 'completed'){
     html = `<option value="">-- Choose Completed Fixture (${done.length} done) --</option>`;
-    if(done.length) html += `<optgroup label="✅ COMPLETED MATCHES (${done.length})">` + done.map(fmt).join('') + `</optgroup>`;
+    if(done.length) html += `<optgroup label="Completed (${done.length})">` + done.map(fmtOpt).join('') + `</optgroup>`;
     else html += `<option value="" disabled>No completed matches yet</option>`;
   } else {
     html = `<option value="">-- Choose Fixture (${pending.length} Pending · ${done.length} Done) --</option>`;
-    if(pending.length) html += `<optgroup label="⏳ PENDING MATCHES (${pending.length})">` + pending.map(fmt).join('') + `</optgroup>`;
-    if(pending.length && done.length) html += `<option value="" disabled>────────────────────────────</option>`;
-    if(done.length) html += `<optgroup label="✅ COMPLETED MATCHES (${done.length})">` + done.map(fmt).join('') + `</optgroup>`;
+    if(pending.length) html += `<optgroup label="Pending (${pending.length})">` + pending.map(fmtOpt).join('') + `</optgroup>`;
+    if(done.length) html += `<optgroup label="Completed (${done.length})">` + done.map(fmtOpt).join('') + `</optgroup>`;
   }
   return html;
 }
@@ -10038,7 +10592,7 @@ function renderKnockoutAttractive(t, stage){
   const bf = String(stage.bracketFormat||'');
   const avatar = (name, size)=>{
     const sc = size || 'ko-logo';
-    if(!name || name==='TBD' || name==='—'){
+    if(!isRealPlayerName(name)){
       return '<div class="ko-logo-empty '+sc+'"><span>?</span><small>TBD</small></div>';
     }
     if(typeof getAvatarHtml==='function') return getAvatarHtml(String(name), sc);
@@ -10047,8 +10601,8 @@ function renderKnockoutAttractive(t, stage){
   const done = (f)=> !!(f && (f.completed || f.winner || f.isNR || f.isBye));
   const scorePretty = (f)=>{
     if(!f) return '<span class="muted">TBD</span>';
-    if(f.isBye && f.winner) return '<span class="muted">Bye · '+esc(String(f.winner))+' advances</span>';
-    if(!done(f)) return '<span class="muted">Not played yet</span>';
+    if(f.isBye && f.winner) return '<span class="muted">Bye · '+esc(String(f.winner))+'</span>';
+    if(!done(f)) return '<span class="muted">Pending</span>';
     if(f.isNR) return '<span class="muted">No Result</span>';
     const ov = (o)=>{
       if(o==null) return '';
@@ -10057,13 +10611,14 @@ function renderKnockoutAttractive(t, stage){
     };
     const s1=(f.r1!=null?f.r1:'—')+'/'+(f.w1!=null?f.w1:'—');
     const s2=(f.r2!=null?f.r2:'—')+'/'+(f.w2!=null?f.w2:'—');
-    return '<span class="ko-sc-a"><b>'+esc(String(f.p1||''))+'</b> '+s1+(f.o1!=null?' <span class="muted">('+ov(f.o1)+')</span>':'')+'</span>'
-      +'<span class="ko-sc-vs">vs</span>'
-      +'<span class="ko-sc-b"><b>'+esc(String(f.p2||''))+'</b> '+s2+(f.o2!=null?' <span class="muted">('+ov(f.o2)+')</span>':'')+'</span>';
+    return '<span class="ko-sc-a"><b>'+esc(String(f.p1||''))+'</b> <span class="ko-sc-runs">'+s1+'</span>'+(f.o1!=null?' <span class="muted">('+ov(f.o1)+')</span>':'')+'</span>'
+      +'<span class="ko-sc-vs">VS</span>'
+      +'<span class="ko-sc-b"><b>'+esc(String(f.p2||''))+'</b> <span class="ko-sc-runs">'+s2+'</span>'+(f.o2!=null?' <span class="muted">('+ov(f.o2)+')</span>':'')+'</span>';
   };
-  const pairBlock = (f, label, sub)=>{
-    const p1=f&&f.p1?String(f.p1):null, p2=f&&f.p2?String(f.p2):null;
-    const w=f&&f.winner?String(f.winner):null;
+  const pairBlock = (f, label)=>{
+    const p1 = f && isRealPlayerName(f.p1) ? String(f.p1) : null;
+    const p2 = f && isRealPlayerName(f.p2) ? String(f.p2) : null;
+    const w = f && f.winner && done(f) ? String(f.winner) : null;
     let html='<div class="ko3-block">';
     html+='<div class="ko3-label">'+esc(label||'MATCH')+'</div>';
     html+='<div class="ko3-pair">';
@@ -10071,37 +10626,69 @@ function renderKnockoutAttractive(t, stage){
     html+='<div class="ko3-vs">VS</div>';
     html+='<div class="ko3-player">'+avatar(p2,'ko-logo')+'<div class="ko3-name">'+(p2?esc(p2):'<span class="muted">TBD</span>')+'</div></div>';
     html+='</div>';
-    html+='<div class="ko3-scoreline">'+scorePretty(f)+'</div>';
-    if(w) html+='<div class="ko3-pill">Winner: '+esc(w)+'</div>';
-    else if(sub) html+='<div class="muted" style="font-size:11px;margin-top:8px">'+esc(sub)+'</div>';
+    if(done(f)) html+='<div class="ko3-scoreline">'+scorePretty(f)+'</div>';
+    if(w) html+='<div class="ko3-pill">🏆 '+esc(w)+'</div>';
     html+='</div>';
     return html;
   };
-  const finalBanner = (f, waitingText)=>{
-    const p1=f&&f.p1?String(f.p1):null, p2=f&&f.p2?String(f.p2):null;
-    const finDone=done(f)&&f&&f.winner&&!f.isBye;
+
+  const decSeries = seriesDecision(stage);
+  const isSeriesFinal = !!decSeries;
+
+  const finalBanner = (f)=>{
+    const p1 = f && isRealPlayerName(f.p1) ? String(f.p1) : (decSeries?.p1 || null);
+    const p2 = f && isRealPlayerName(f.p2) ? String(f.p2) : (decSeries?.p2 || null);
+    const champ = isSeriesFinal ? (decSeries.champion || null) : ((done(f) && f && f.winner && !f.isBye) ? String(f.winner) : null);
+    const finDone = !!champ;
+
     let html='<div class="ko3-final '+(finDone?'ko3-final-done':((p1&&p2)?'ko3-final-live':''))+'">';
-    if(finDone) html+='<div class="ko3-final-banner">CHAMPION CROWNED</div>';
-    else if(p1&&p2) html+='<div class="ko3-final-banner ko3-final-banner-live">THE FINAL</div>';
-    else html+='<div class="ko3-final-banner ko3-final-banner-wait">'+esc(waitingText||'FINAL · Waiting')+'</div>';
+    if(finDone) html+='<div class="ko3-final-banner">🏆 CHAMPION CROWNED</div>';
+    else if(isSeriesFinal) html+='<div class="ko3-final-banner ko3-final-banner-live">GRAND FINAL · BEST OF '+decSeries.bestOf+'</div>';
+    else if(p1&&p2) html+='<div class="ko3-final-banner ko3-final-banner-live">GRAND FINAL</div>';
+    else html+='<div class="ko3-final-banner ko3-final-banner-wait">GRAND FINAL</div>';
+
     html+='<div class="ko3-final-grid">';
-    const leftWin=finDone&&String(f.winner)===String(p1);
-    const rightWin=finDone&&String(f.winner)===String(p2);
+    const leftWin = finDone && p1 && String(champ)===String(p1);
+    const rightWin = finDone && p2 && String(champ)===String(p2);
+
     html+='<div class="ko3-finalist '+(leftWin?'ko3-champ':'')+'">';
     if(leftWin) html+='<div class="ko3-crown">👑</div>';
     html+=avatar(p1, leftWin?'ko-logo-xl ko-logo-glow':'ko-logo-xl');
     html+='<div class="ko3-final-name">'+(p1?esc(p1):'<span class="muted">TBD</span>')+'</div></div>';
-    html+='<div class="ko3-final-center"><div class="ko3-vs-xl">VS</div>';
-    if(finDone) html+='<div class="ko3-final-score">'+scorePretty(f)+'</div>';
-    else if(p1&&p2) html+='<div class="muted">Match to be played</div>';
-    else html+='<div class="muted">Set when feeders complete</div>';
-    html+='</div>';
+
+    html+='<div class="ko3-final-center"><div class="ko3-vs-xl">VS</div></div>';
+
     html+='<div class="ko3-finalist '+(rightWin?'ko3-champ':'')+'">';
     if(rightWin) html+='<div class="ko3-crown">👑</div>';
     html+=avatar(p2, rightWin?'ko-logo-xl ko-logo-glow':'ko-logo-xl');
     html+='<div class="ko3-final-name">'+(p2?esc(p2):'<span class="muted">TBD</span>')+'</div></div>';
     html+='</div>';
-    if(finDone) html+='<div class="ko3-champ-line">👑 '+esc(String(f.winner))+' wins the tournament</div>';
+
+    // Below the two logos: Series score for Best-of-N, or single scorecard for Best-of-1
+    if(isSeriesFinal){
+      const w1 = p1 ? (decSeries.tally[p1] || 0) : 0;
+      const w2 = p2 ? (decSeries.tally[p2] || 0) : 0;
+      let statusLine = '';
+      if(champ){
+        const hi = Math.max(w1, w2), lo = Math.min(w1, w2);
+        statusLine = `👑 ${hi} – ${lo} Won by ${esc(champ)}`;
+      } else if(w1 > w2 && p1){
+        statusLine = `${esc(p1)} leads ${w1} – ${w2}`;
+      } else if(w2 > w1 && p2){
+        statusLine = `${esc(p2)} leads ${w2} – ${w1}`;
+      } else if(decSeries.played > 0){
+        statusLine = `Series Level ${w1} – ${w2}`;
+      }
+      html+='<div class="ko3-final-below">';
+      html+='<div class="ko3-series-score"><span>'+w1+'</span><span style="opacity:.5;font-size:15px">–</span><span>'+w2+'</span></div>';
+      if(statusLine) html+='<div class="ko3-series-sub">'+statusLine+'</div>';
+      html+='</div>';
+    } else if(finDone){
+      html+='<div class="ko3-final-below">';
+      html+='<div class="ko3-scoreline" style="margin-top:0!important;width:100%">'+scorePretty(f)+'</div>';
+      html+='<div class="ko3-champ-line" style="margin-top:6px">👑 '+esc(champ)+' wins the tournament</div>';
+      html+='</div>';
+    }
     html+='</div>';
     return html;
   };
@@ -10114,92 +10701,72 @@ function renderKnockoutAttractive(t, stage){
     byRound[r].push(f);
   });
   const rounds = Object.keys(byRound).map(Number).sort((a,b)=>a-b);
-  const findFinal = ()=> fxAll.find(f=>/^(grand )?final$/i.test(String(f.matchType||'').trim()) || /final/i.test(String(f.matchType||'')) && !/semi|quarter|qualifier|eliminator/i.test(String(f.matchType||'')))
+  const findFinal = ()=> fxAll.find(f=>/^(grand )?final$/i.test(String(f.matchType||'').trim()) || (/final/i.test(String(f.matchType||'')) && !/semi|quarter|qualifier|eliminator/i.test(String(f.matchType||''))))
     || (rounds.length? byRound[rounds[rounds.length-1]][0]: null);
 
   let title = stage.name || 'Knockout';
   let sub = (t.name||'')+' · ';
   let body = '';
 
-  if(bf==='ipl_4' || fxAll.some(f=>/qualifier 1/i.test(String(f.matchType||'')))){
-    sub += 'IPL Playoffs';
+  const isDedicatedFinalStage = !!(stage.isFinalStage || bf==='knockout_2' || (parts.length===2 && fxAll.every(f=>/final/i.test(String(f.matchType||'')) && !/semi|quarter|qualifier|eliminator/i.test(String(f.matchType||'')))));
+
+  if(isDedicatedFinalStage){
+    sub += isSeriesFinal ? ('Best of '+decSeries.bestOf+' Final') : 'Grand Final';
+    const fin = findFinal() || fxAll[0];
+    body += finalBanner(fin);
+  }
+  else if(bf==='ipl_4' || fxAll.some(f=>/qualifier 1/i.test(String(f.matchType||'')))){
+    sub += 'Playoffs';
     const q1=fxAll.find(f=>/qualifier 1/i.test(String(f.matchType||'')));
     const el=fxAll.find(f=>/eliminator/i.test(String(f.matchType||'')));
     const q2=fxAll.find(f=>/qualifier 2/i.test(String(f.matchType||'')));
     const fin=fxAll.find(f=>/grand final|final/i.test(String(f.matchType||'')) && !/qualifier/i.test(String(f.matchType||''))) || findFinal();
-    body += '<div class="ko3-row">'+pairBlock(q1,'QUALIFIER 1','Winner → Final')+pairBlock(el,'ELIMINATOR (3 vs 4)','Winner → Q2')+'</div>';
-    body += '<div class="ko3-row">'+pairBlock(q2,'QUALIFIER 2','Winner → Final')+'<div class="ko3-block ko3-wait"><div class="ko3-label">PATH</div><div class="muted" style="font-size:12px;line-height:1.5;padding:8px">Q1 winner goes straight to the Final.<br>Q1 loser faces Eliminator winner in Q2.</div></div></div>';
-    body += finalBanner(fin, 'GRAND FINAL · Waiting for Q1 / Q2');
+    body += '<div class="ko3-row">'+pairBlock(q1,'QUALIFIER 1')+pairBlock(el,'ELIMINATOR')+'</div>';
+    if(q2) body += '<div class="ko3-row" style="grid-template-columns:1fr">'+pairBlock(q2,'QUALIFIER 2')+'</div>';
+    if(fin && !stage.splitFinalStageNum) body += finalBanner(fin);
   }
   else if(bf==='top_seed_3' || parts.length===3){
-    sub += 'Top 3 pathway';
+    sub += 'Top 3 Playoffs';
     const elim=fxAll.find(f=>/semi|eliminator/i.test(String(f.matchType||''))) || fxAll[0];
     const fin=findFinal() || fxAll[fxAll.length-1];
-    const topSeed = parts.find(p=>p!==String(elim&&elim.p1)&&p!==String(elim&&elim.p2)) || parts[0];
-    const elimW = done(elim)&&elim.winner?String(elim.winner):null;
-    body += '<div class="ko3-row">';
-    body += pairBlock(elim,'ELIMINATOR · 2nd vs 3rd','Winner joins the finalist');
-    const slotF = {p1:topSeed, p2:elimW||(fin&&fin.p2)||null, completed:false};
-    body += '<div class="ko3-block ko3-wait"><div class="ko3-label">FINAL SLOT</div><div class="ko3-pair">';
-    body += '<div class="ko3-player">'+avatar(topSeed,'ko-logo')+'<div class="ko3-name">'+esc(String(topSeed))+'</div><div class="muted" style="font-size:10px">Top seed</div></div>';
-    body += '<div class="ko3-vs">VS</div>';
-    if(elimW||(fin&&fin.p2)){
-      const slot=elimW||String(fin.p2);
-      body += '<div class="ko3-player">'+avatar(slot,'ko-logo')+'<div class="ko3-name">'+esc(slot)+'</div><div class="muted" style="font-size:10px">From eliminator</div></div>';
-    }else{
-      body += '<div class="ko3-player">'+avatar(null,'ko-logo')+'<div class="ko3-name muted">Winner of 2nd vs 3rd</div><div class="muted" style="font-size:10px">Waiting…</div></div>';
-    }
-    body += '</div>';
-    body += elimW?'<div class="ko3-pill ko3-pill-blue">Finalists ready</div>':'<div class="muted" style="font-size:11px;margin-top:8px">Opponent appears when eliminator is complete</div>';
-    body += '</div></div>';
-    body += finalBanner(fin, 'FINAL · Waiting for eliminator');
-  }
-  else if(parts.length===2 || bf==='knockout_2' || (fxAll.length===1 && /final/i.test(String(fxAll[0].matchType||'')))){
-    sub += 'Direct Final';
-    const fin=findFinal()||fxAll[0];
-    body += finalBanner(fin, 'THE FINAL');
+    body += '<div class="ko3-row" style="grid-template-columns:1fr">'+pairBlock(elim,'ELIMINATOR')+'</div>';
+    if(fin && !stage.splitFinalStageNum) body += finalBanner(fin);
   }
   else {
     const size = parseInt(bf.replace('knockout_',''),10) || (parts.length<=2?2:parts.length<=4?4:parts.length<=8?8:16);
-    sub += size<=4 ? 'Semi-finals → Final' : (size<=8 ? 'Quarter-finals → Final' : 'Knockout bracket');
+    sub += size<=4 ? 'Knockouts' : 'Knockout Bracket';
     rounds.forEach((r, idx)=>{
       const list = byRound[r]||[];
       const isLast = idx===rounds.length-1;
       if(isLast && list.length===1){
-        body += finalBanner(list[0], 'FINAL · Waiting for semi-finals');
+        if(!stage.splitFinalStageNum) body += finalBanner(list[0]);
         return;
       }
       const label = list[0] && list[0].matchType
         ? String(list[0].matchType).replace(/\s*\d+$/,'').toUpperCase()
         : (list.length>=4?'QUARTER-FINALS':list.length===2?'SEMI-FINALS':'ROUND '+r);
-      body += '<div class="ko3-round-title">'+esc(label)+'</div>';
+      body += '<div class="ko3-round-title" style="font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--accent);margin:8px 0 6px">'+esc(label)+'</div>';
       body += '<div class="ko3-row'+(list.length>2?' ko3-row-wrap':'')+'">';
       list.forEach((f,i)=>{
-        const mt=String(f.matchType||('Match '+(i+1)));
-        body += pairBlock(f, mt, done(f)?null:'Winner advances');
+        const mt=getFriendlyMatchLabel(stage, f, i);
+        body += pairBlock(f, mt);
       });
       body += '</div>';
     });
-    if(!rounds.length){
-      body += '<div class="muted">No knockout fixtures yet.</div>';
-    }
+    if(!rounds.length) body += '<div class="muted">No knockout fixtures yet.</div>';
   }
 
-  const seriesGames = fxAll.filter(f=>f.seriesBestOf);
-  if(seriesGames.length>1){
-    const dec = seriesDecision(stage);
-    body += '<div class="ko3-all"><div class="ko3-label">FINAL SERIES · BEST OF '+(stage.finalBestOf||seriesGames.length)+'</div>';
-    if(dec && dec.champion) body += '<div class="ko3-pill">Series winner: '+esc(String(dec.champion))+'</div>';
-    else if(dec) body += '<div class="muted" style="font-size:12px;margin-bottom:6px">First to '+dec.need+' wins</div>';
-    seriesGames.sort((a,b)=>(Number(a.seriesGame)||0)-(Number(b.seriesGame)||0)).forEach(f=>{
-      body += '<div class="ko3-mini"><span class="ko3-mini-t">Game '+(f.seriesGame||'')+'</span> '+scorePretty(f)+(f.winner?' · <b>'+esc(String(f.winner))+'</b>':' · pending')+'</div>';
-    });
-    body += '</div>';
-  }
-  if(fxAll.length){
-    body += '<div class="ko3-all"><div class="ko3-label">ALL KNOCKOUT MATCHES</div>';
-    fxAll.forEach((f,i)=>{
-      body += '<div class="ko3-mini"><span class="ko3-mini-t">'+esc(String(f.matchType||('Match '+(i+1))))+'</span> '+scorePretty(f)+(f.winner?' · <b>'+esc(String(f.winner))+'</b>':'')+'</div>';
+  // Final Series Games Breakdown Card (Final 1, Final 2, Final 3)
+  if(isSeriesFinal){
+    const sGames = decSeries.games.slice().sort((a,b)=>(Number(a.seriesGame)||0)-(Number(b.seriesGame)||0));
+    body += '<div class="ko3-section-card"><div class="ko3-label" style="margin-bottom:6px!important">FINAL SERIES · BEST OF '+decSeries.bestOf+'</div>';
+    sGames.forEach((f, idx)=>{
+      if(decSeries.champion && !f.completed) return; // Hide unnecessary Game 3 if won 2-0
+      const gLbl = 'Final ' + (Number(f.seriesGame) || (idx + 1));
+      body += `<div class="ko3-mini">
+        <div class="ko3-mini-top"><span class="ko3-mini-t">${esc(gLbl)}</span>${f.winner?'<span class="ko3-mini-win">🏆 '+esc(String(f.winner))+'</span>':'<span class="pill pill-pending" style="font-size:9.5px">Pending</span>'}</div>
+        <div style="font-size:11.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">${scorePretty(f)}</div>
+      </div>`;
     });
     body += '</div>';
   }
@@ -10562,13 +11129,26 @@ function renderStandingsTables(t, stage){
   const isComplete=(stage.fixtures||[]).length>0 && (stage.fixtures||[]).every(f=>f.completed);
   const qualContainer=document.getElementById('qualifyActionContainer');
   const isBracketStage = ['knockout','playoff','direct_final','three_team_final'].includes(String(stage.type||'').toLowerCase()) || !!stage.bracketFormat;
-  if(isAdmin && qualContainer && !isBracketStage){
+  const stageLocked = isStageLockedAfterAdvancement(t, stage);
+  if(stageLocked){
+    const later = (t.stages||[]).find(s=>Number(s.stageNum)>Number(stage.stageNum));
+    container.insertAdjacentHTML('afterbegin', `<div class="hb-stage-lock-banner">
+      <span>🔒 <b>${esc(stage.name||('Stage '+stage.stageNum))} is Locked</b> — Already advanced to ${esc(later?.name||('Stage '+(stage.stageNum+1)))}.</span>
+      ${(developerMode && isDeveloperAccount() && !isSandboxActive()) ? '<button type="button" class="btn btn-primary btn-sm" onclick="enterDeveloperSandbox()">🧪 Test in Dev Sandbox</button>' : ''}
+    </div>`);
+  } else if(developerMode && isDeveloperAccount() && !isSandboxActive()){
+    container.insertAdjacentHTML('beforeend', `<div style="margin-top:10px;display:flex;justify-content:flex-end">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="enterDeveloperSandbox()">🧪 Open Developer What-If Sandbox</button>
+    </div>`);
+  }
+  if(isAdmin && qualContainer && !isBracketStage && !stageLocked){
     qualContainer.classList.remove('hidden');
     const lbl=document.getElementById('lblStageCompleteName'); if(lbl) lbl.textContent=stage.name;
     const badge=document.getElementById('badgeStageStatus'); const msg=document.getElementById('msgIncompleteStage');
     const pendingCount=(stage.fixtures||[]).filter(f=>!f.completed).length;
+    hydrateNextStageConfigForm(t, stage);
     if(isComplete){ if(badge){badge.textContent='✓ All Matches Completed';badge.className='pill pill-done';} if(msg) msg.textContent='All matches in this stage are completed. Choose qualification structure:'; }
-    else { if(badge){badge.textContent=`⚡ In Progress (${pendingCount} Pending)`;badge.className='pill pill-pending';} if(msg) msg.textContent=`There are ${pendingCount} incomplete matches. You can finalize current standings as-is to advance now:`; }
+    else { if(badge){badge.textContent=`⚡ In Progress (${pendingCount} Pending)`;badge.className='pill pill-pending';} if(msg) msg.textContent=`There are ${pendingCount} incomplete matches. Save your next-stage config for auto-advance, or finalize current standings now:`; }
     updateAdvancementPreview();
   } else if(qualContainer) qualContainer.classList.add('hidden');
 }
@@ -11077,12 +11657,10 @@ function getTournamentCompletion(t){
   const stages=[...t.stages].sort((a,b)=>(Number(a.stageNum)||0)-(Number(b.stageNum)||0));
   const last=stages[stages.length-1];
   const fixtures=Array.isArray(last.fixtures)?last.fixtures:[];
-  if(Number(last.finalBestOf)>1){
-    const dec=seriesDecision(last);
-    if(dec){
-      if(dec.champion) return {complete:true,champion:dec.champion,runnerUp:dec.runner||'Pending',finalMatch:dec.head,stage:last,mode:'final-series',series:dec.tally};
-      return {complete:false,stage:last,mode:'final'};
-    }
+  const decSeries=seriesDecision(last);
+  if(decSeries){
+    if(decSeries.champion) return {complete:true,champion:decSeries.champion,runnerUp:decSeries.runner||'Pending',finalMatch:decSeries.head,stage:last,mode:'final-series',series:decSeries.tally};
+    return {complete:false,stage:last,mode:'final'};
   }
   const finalCandidates=fixtures.filter(f=>{ const mt=String(f?.matchType||'').trim().toLowerCase(); const game=Number(f?.seriesGame)||1; return !!(f && game===1 && f.completed && f.winner && (mt==='final' || mt==='grand final' || mt==='direct final')); });
   const finalMatch=finalCandidates.length?finalCandidates[finalCandidates.length-1]:null;
@@ -12147,6 +12725,10 @@ function eraseSelectedFixtureScore(){
   const ref=findFixtureRefById(t,fid, Number.isFinite(stNum)?stNum:null);
   const target=ref?ref.fixture:null;
   if(!target){showToast('Select a fixture first.','error');return;}
+  if(ref?.stage && isStageLockedAfterAdvancement(t, ref.stage)){
+    showToast('🔒 Previous stage is locked after advancing. Cannot erase results.', 'error');
+    return;
+  }
   if(confirm(`Erase scorecard / result for Match ${target.id}? Fixture stays in the schedule.`+(ref&&ref.stage?` (${ref.stage.name||('Stage '+ref.stage.stageNum)})`:''))){
     resetFixtureResultData(target);
     if(ref && ref.stage) reconcileBracketAfterErase(ref.stage, target);
@@ -12170,6 +12752,7 @@ function quickEraseFixture(id, stageNum){
   const t=getActiveTournament();
   const ref=findFixtureRefById(t,id, stageNum!=null?stageNum:null);
   const target=ref?ref.fixture:null;
+  if(ref?.stage && isStageLockedAfterAdvancement(t, ref.stage)){ showToast('🔒 Previous stage is locked after advancing.', 'error'); return; }
   if(target && confirm(`Erase all result data for Match ${target.id}?`+(ref&&ref.stage?` (${ref.stage.name||('Stage '+ref.stage.stageNum)})`:''))){ resetFixtureResultData(target); if(ref&&ref.stage) reconcileBracketAfterErase(ref.stage, target); markFixtureEdited(t, ref?.stage?.stageNum ?? target.stageNum ?? t.currentStage, target); saveDB(); renderAll(); showToast('🗑️ Match erased and reset to pending','success'); }
 }
 
@@ -12178,9 +12761,11 @@ function markMatchAsNoResult(){
   const t = getActiveTournament();
   const fid = parseInt(document.getElementById('scoreFixtureSelect')?.value, 10);
   const activeStage = (t.stages || []).find(s=>s.stageNum === t.currentStage) || (t.stages && t.stages[0]) || { fixtures: [] };
+  if(isStageLockedAfterAdvancement(t, activeStage)){ showToast('🔒 Previous stage is locked after advancing.', 'error'); return; }
   let target = (activeStage.fixtures || []).find(x=>x.id === fid);
   if(!target) return;
   target.completed = true; target.isNR = true; target.isForfeit = false;
+  maybeAutoAdvanceStage(t, activeStage);
   markFixtureEdited(t, activeStage.stageNum, target);
   saveDB(); clearScoreForm(); renderAll(); showToast(`🌧️ Match marked as No Result`, 'success');
 }
@@ -12190,11 +12775,13 @@ function awardForfeitMatch(num){
   const t = getActiveTournament();
   const fid = parseInt(document.getElementById('scoreFixtureSelect')?.value, 10);
   const activeStage = (t.stages || []).find(s=>s.stageNum === t.currentStage) || (t.stages && t.stages[0]) || { fixtures: [] };
+  if(isStageLockedAfterAdvancement(t, activeStage)){ showToast('🔒 Previous stage is locked after advancing.', 'error'); return; }
   let target = (activeStage.fixtures || []).find(x=>x.id === fid);
   if(!target) return;
   const winner = num === 1 ? target.p1 : target.p2;
   target.completed = true; target.isForfeit = true; target.isNR = false; target.winner = winner;
   handlePlayoffAdvancement(t, target);
+  maybeAutoAdvanceStage(t, activeStage);
   markFixtureEdited(t, activeStage.stageNum, target);
   saveDB(); clearScoreForm(); renderAll(); routeAfterTournamentResultSave(t); showToast(`🏆 Walkover awarded to ${winner}`, 'success');
 }
@@ -12276,6 +12863,11 @@ function submitMatchScore(){
 
   if(!isAdmin){ alert('Admin PIN required.'); return; }
   const t = getActiveTournament();
+  const _chkSt = (typeof getScoreEntryStage==='function' ? getScoreEntryStage(t) : null) || (t.stages||[]).find(s=>s.stageNum===t.currentStage);
+  if(_chkSt && isStageLockedAfterAdvancement(t, _chkSt)){
+    showToast('🔒 Stage ' + _chkSt.stageNum + ' is locked after advancing. Use Developer Sandbox to test scenarios.', 'error');
+    return;
+  }
   const p1 = document.getElementById('scP1')?.value, p2 = document.getElementById('scP2')?.value;
   if(t.matchFormat==='test_cricket'){
     const activeStage=(typeof getScoreEntryStage==='function'?getScoreEntryStage(t):null)||(t.stages||[]).find(s=>s.stageNum===t.currentStage)||(t.stages||[])[0]||{fixtures:[]};
@@ -12355,6 +12947,7 @@ function submitMatchScore(){
   }
 
   handlePlayoffAdvancement(t, target);
+  maybeAutoAdvanceStage(t, activeStage);
   markFixtureEdited(t, activeStage.stageNum, target);
   saveDB(); clearScoreForm(); renderAll(); routeAfterTournamentResultSave(t); showToast('✅ Score saved!', 'success');
   const toast = document.getElementById('appToast'); if(toast) toast.innerHTML += ` <span style="margin-left:12px;cursor:pointer;text-decoration:underline" onclick="undoLastMatchScore()">Undo</span>`;
@@ -12363,7 +12956,10 @@ function submitMatchScore(){
 function handlePlayoffAdvancement(t, match){
   if(!t || !t.stages) return;
   const activeBracket=(t.stages||[]).find(s=>s.stageNum===match.stageNum && s.bracketFormat);
-  if(activeBracket) handleBracketAdvancement(activeBracket,match);
+  if(activeBracket){
+    handleBracketAdvancement(activeBracket,match);
+    maybeSplitFinalIntoDedicatedStage(t, activeBracket);
+  }
   t.stages.filter(s=>s && (s.type === 'playoff' || s.type === 'knockout')).forEach(playoffStage => {
     const fixs = playoffStage.fixtures || [];
     const stepladderElim = fixs.find(f => f.matchType && f.matchType.includes('Eliminator (2 vs 3)'));
@@ -12511,20 +13107,25 @@ function syncFinalSeriesParticipants(stage){
   });
 }
 function seriesDecision(stage){
-  if(!stage || !(Number(stage.finalBestOf) > 1)) return null;
-  const games = (stage.fixtures||[]).filter(f=>f.seriesId || f.seriesBestOf);
-  if(!games.length) return null;
-  const need = Math.floor(Number(stage.finalBestOf)/2) + 1;
+  if(!stage) return null;
+  const games = (stage.fixtures||[]).filter(f => f && (f.seriesId || Number(f.seriesBestOf) > 1 || (/final/i.test(String(f.matchType||'')) && /game\s*\d+/i.test(String(f.matchType||'')))));
+  const bestOf = Math.max(Number(stage.finalBestOf)||0, games.length > 1 ? games.length : 0, Number(games[0]?.seriesBestOf)||0);
+  if(!(bestOf > 1) || games.length < 2) return null;
+  const need = Math.floor(bestOf / 2) + 1;
   const tally = {};
+  const head = games.find(g=>Number(g.seriesGame)===1) || games[0];
+  const p1 = head?.p1 && isRealPlayerName(head.p1) ? String(head.p1) : null;
+  const p2 = head?.p2 && isRealPlayerName(head.p2) ? String(head.p2) : null;
+  if(p1) tally[p1] = 0;
+  if(p2) tally[p2] = 0;
   games.forEach(g=>{ if(g.completed && g.winner) tally[g.winner] = (tally[g.winner]||0) + 1; });
   const ranked = Object.entries(tally).sort((a,b)=>b[1]-a[1]);
   const top = ranked[0];
-  const head = games.find(g=>Number(g.seriesGame)===1) || games[0];
-  const names = [head.p1, head.p2].filter(Boolean);
   let champion = null;
   if(top && top[1] >= need) champion = top[0];
+  const names = [p1, p2].filter(Boolean);
   const runner = champion ? (names.find(n=>n!==champion) || (ranked[1] && ranked[1][0]) || 'Pending') : null;
-  return {champion, runner, need, played: games.filter(g=>g.completed).length, bestOf: Number(stage.finalBestOf), tally, head};
+  return {champion, runner, need, played: games.filter(g=>g.completed).length, bestOf, tally, head, p1, p2, games};
 }
 
 function requestJoinCommunity(){
@@ -12587,33 +13188,27 @@ function handleBracketAdvancement(stage,match){
   if(!stage||!match||!match.winner)return;
   if(stage.bracketFormat==='ipl_4'){
     const q1=getBracketFixture(stage,'Qualifier 1'), el=getBracketFixture(stage,'Eliminator (3 vs 4)'), q2=getBracketFixture(stage,'Qualifier 2'), fin=getBracketFixture(stage,'Grand Final');
-    if(q1?.completed&&el?.completed&&q2){
-      const q1Loser=(q1.p1===q1.winner?q1.p2:q1.p1);
-      const expectedP1=q1Loser, expectedP2=el.winner;
-      const participantsChanged=q2.p1!==expectedP1 || q2.p2!==expectedP2;
-      if(!q2.completed || participantsChanged){
-        q2.p1=expectedP1; q2.p2=expectedP2;
-        if(participantsChanged){ q2.completed=false; q2.winner=null; q2.result=null; q2.r1=null; q2.r2=null; q2.o1=null; q2.o2=null; q2.w1=0; q2.w2=0; }
-      }
+    // Immediately place Q1 Winner in Final Slot 1 and Q1 Loser in Q2 Slot 1!
+    if(q1?.completed && q1.winner){
+      const q1Loser = (q1.p1===q1.winner ? q1.p2 : q1.p1);
+      if(q2 && q2.p1 !== q1Loser && !q2.completed) q2.p1 = q1Loser;
+      if(fin && fin.p1 !== q1.winner && !fin.completed) fin.p1 = q1.winner;
     }
-    if(q1?.completed&&q2?.completed&&fin){
-      const expectedP1=q1.winner, expectedP2=q2.winner;
-      const participantsChanged=fin.p1!==expectedP1 || fin.p2!==expectedP2;
-      if(!fin.completed || participantsChanged){
-        fin.p1=expectedP1; fin.p2=expectedP2;
-        if(participantsChanged){ fin.completed=false; fin.winner=null; fin.result=null; fin.r1=null; fin.r2=null; fin.o1=null; fin.o2=null; fin.w1=0; fin.w2=0; }
-      }
+    // Immediately place Eliminator Winner in Q2 Slot 2!
+    if(el?.completed && el.winner && q2 && q2.p2 !== el.winner && !q2.completed){
+      q2.p2 = el.winner;
+    }
+    // Immediately place Q2 Winner in Final Slot 2!
+    if(q2?.completed && q2.winner && fin && fin.p2 !== q2.winner && !fin.completed){
+      fin.p2 = q2.winner;
     }
     try{ syncFinalSeriesParticipants(stage); }catch(e){}
     return;
   }
   if(stage.bracketFormat==='top_seed_3'){
     const sf=getBracketFixture(stage,'Semi-final'), fin=getBracketFixture(stage,'Final');
-    if(sf?.completed&&fin){
-      const expectedP2=sf.winner;
-      if(fin.p2!==expectedP2 && !fin.completed){
-        fin.p2=expectedP2;
-      }
+    if(sf?.completed && sf.winner && fin && fin.p2 !== sf.winner && !fin.completed){
+      fin.p2 = sf.winner;
     }
     try{ syncFinalSeriesParticipants(stage); }catch(e){}
     return;
@@ -12622,6 +13217,184 @@ function handleBracketAdvancement(stage,match){
   if(next){ const idx=next.feeds.indexOf(match.id); if(idx===0)next.p1=match.winner; else next.p2=match.winner; next.completed=false; next.winner=null; }
   try{ syncFinalSeriesParticipants(stage); }catch(e){}
 }
+
+function maybeSplitFinalIntoDedicatedStage(t, stage){
+  if(!t || !stage || stage.isFinalStage || stage.splitFinalStageNum) return false;
+  const fx = stage.fixtures || [];
+  const finalFx = fx.filter(f => f && (/^(grand\s*)?final/i.test(String(f.matchType||'').trim()) || f.seriesId || Number(f.seriesBestOf) > 1));
+  const feederFx = fx.filter(f => !finalFx.includes(f));
+  if(!finalFx.length || !feederFx.length) return false;
+  if(!feederFx.every(f => f.completed)) return false;
+  const headFinal = finalFx.find(f => Number(f.seriesGame) === 1) || finalFx[0];
+  if(!headFinal || !isRealPlayerName(headFinal.p1) || !isRealPlayerName(headFinal.p2)) return false;
+
+  const nextNum = (t.stages || []).reduce((m, s) => Math.max(m, Number(s.stageNum) || 0), 0) + 1;
+  const bestOf = Math.max(Number(stage.finalBestOf) || 1, finalFx.length);
+  const movedFinals = finalFx.map((f, idx) => {
+    const copy = JSON.parse(JSON.stringify(f));
+    copy.stageNum = nextNum;
+    copy.p1 = headFinal.p1;
+    copy.p2 = headFinal.p2;
+    if(bestOf > 1){
+      copy.seriesBestOf = bestOf;
+      copy.seriesGame = Number(f.seriesGame) || (idx + 1);
+      copy.seriesId = f.seriesId || ('series_' + headFinal.id);
+      copy.matchType = 'Final ' + copy.seriesGame;
+    } else {
+      copy.matchType = 'Grand Final';
+    }
+    return copy;
+  });
+
+  // Keep only feeder matches in the Playoff stage and lock it cleanly
+  stage.fixtures = feederFx;
+  stage.completed = true;
+  stage.concludedForAdvancement = true;
+  stage.splitFinalStageNum = nextNum;
+
+  const finalStage = {
+    stageNum: nextNum,
+    name: bestOf > 1 ? `Stage ${nextNum}: Grand Final (Best of ${bestOf})` : `Stage ${nextNum}: Grand Final`,
+    type: 'knockout',
+    bracketFormat: 'knockout_2',
+    isFinalStage: true,
+    finalBestOf: bestOf,
+    participants: [headFinal.p1, headFinal.p2],
+    qualifyCount: 0,
+    qualifyPerGroup: null,
+    completed: false,
+    sourceStage: stage.stageNum,
+    fixtures: movedFinals
+  };
+  t.stages.push(finalStage);
+  t.currentStage = nextNum;
+  window.scoreEntryStageNum = nextNum;
+  window.qualificationStageNum = nextNum;
+  showToast(`🏆 Dedicated Grand Final stage created: ${headFinal.p1} vs ${headFinal.p2}!`, 'success');
+  return true;
+}
+
+function hydrateNextStageConfigForm(t, stage){
+  if(!t || !stage) return;
+  const cfg = stage.nextStageConfig || null;
+  const maxAdv = getAdvancementMax(t, stage);
+  const pools = getAdvancementPools(t, stage);
+  const grouped = pools.length > 1;
+  const fallbackQual = grouped
+    ? (stage.qualifyPerGroup || t.qualifyPerGroup || Math.min(2, maxAdv))
+    : (stage.qualifyCount || t.qualifyCount || Math.min(4, maxAdv));
+  const qInp = document.getElementById('advQualPerGroup');
+  if(qInp && (!qInp.value || Number(qInp.value) <= 0 || qInp.dataset.stageKey !== String(t.id + ':' + stage.stageNum))){
+    qInp.value = String(cfg?.qualPlaces || Math.max(1, Math.min(Number(fallbackQual)||2, Math.max(1, maxAdv))));
+    qInp.dataset.stageKey = String(t.id + ':' + stage.stageNum);
+  }
+  const nameInp = document.getElementById('advStageName');
+  if(nameInp && nameInp.dataset.stageKey !== String(t.id + ':' + stage.stageNum)){
+    nameInp.value = cfg?.name || ('Stage ' + ((t.stages||[]).length + 1));
+    nameInp.dataset.stageKey = String(t.id + ':' + stage.stageNum);
+  }
+  if(cfg && document.getElementById('advStageType')?.dataset.stageKey !== String(t.id + ':' + stage.stageNum)){
+    const setV = (id, v) => { const el=document.getElementById(id); if(el && v!=null){ el.value=String(v); el.dataset.stageKey=String(t.id+':'+stage.stageNum); } };
+    const setC = (id, v) => { const el=document.getElementById(id); if(el) el.checked=!!v; };
+    setV('advStageType', cfg.type);
+    setV('advGroupCount', cfg.groupCount);
+    setV('advDistribution', cfg.distribution);
+    setV('advFinalBestOf', [1,3,5,7].includes(Number(cfg.finalBestOf)) ? cfg.finalBestOf : 1);
+    if(cfg.finalBestOf && ![1,3,5,7].includes(Number(cfg.finalBestOf))) setV('advFinalBestOfCustom', cfg.finalBestOf);
+    setC('advPlayEachTwice', cfg.playEachTwice);
+    setC('advCarryPoints', cfg.carryPoints);
+    setC('advCarryNRR', cfg.carryNRR);
+    setC('advCarryBonus', cfg.carryBonus);
+    setC('advAutoAdvance', cfg.autoAdvance);
+  }
+}
+function saveNextStageConfig(){
+  if(!isAdmin) return;
+  const t = getActiveTournament(); if(!t) return;
+  const stage = (t.stages||[]).find(s=>s.stageNum===t.currentStage) || (t.stages||[])[0];
+  if(!stage) return;
+  if(isStageLockedAfterAdvancement(t, stage)){ showToast('🔒 Stage is already locked.', 'error'); return; }
+  const maxAdv = getAdvancementMax(t, stage);
+  const qVal = Math.max(1, Math.min(parseInt(document.getElementById('advQualPerGroup')?.value, 10) || 0, Math.max(1, maxAdv)));
+  const cfg = {
+    name: (document.getElementById('advStageName')?.value || ('Stage ' + ((t.stages||[]).length + 1))).trim(),
+    type: document.getElementById('advStageType')?.value || 'league',
+    qualPlaces: qVal,
+    groupCount: Math.max(1, parseInt(document.getElementById('advGroupCount')?.value, 10) || 1),
+    distribution: document.getElementById('advDistribution')?.value || 'balanced',
+    playEachTwice: !!document.getElementById('advPlayEachTwice')?.checked,
+    finalBestOf: readFinalBestOf(),
+    carryPoints: !!document.getElementById('advCarryPoints')?.checked,
+    carryNRR: !!document.getElementById('advCarryNRR')?.checked,
+    carryBonus: !!document.getElementById('advCarryBonus')?.checked,
+    autoAdvance: !!document.getElementById('advAutoAdvance')?.checked
+  };
+  stage.nextStageConfig = cfg;
+  // Also persist qualification places onto the stage so it never gets erased!
+  const pools = getAdvancementPools(t, stage);
+  if(pools.length > 1){
+    stage.qualifyPerGroup = qVal;
+    stage.qualifyCount = pools.reduce((sum, p) => sum + Math.min(qVal, p.players.length), 0);
+  } else {
+    stage.qualifyPerGroup = null;
+    stage.qualifyCount = Math.min(qVal, getReliableStageParticipants(stage).length);
+  }
+  saveDB({ config: true });
+  renderAll();
+  showToast(cfg.autoAdvance ? '⚡ Next stage config saved! Will auto-advance when all matches finish.' : '💾 Next stage config saved!', 'success');
+}
+function maybeAutoAdvanceStage(t, stage){
+  if(!t || !stage || !stage.nextStageConfig || !stage.nextStageConfig.autoAdvance) return false;
+  if(isStageLockedAfterAdvancement(t, stage)) return false;
+  const fx = stage.fixtures || [];
+  if(!fx.length || !fx.every(f => f.completed)) return false;
+  const cfg = stage.nextStageConfig;
+  const participants = [...new Set(getNextStageParticipants(t, stage, cfg.qualPlaces || 2))];
+  if(participants.length < 2) return false;
+  let type = cfg.type || 'league';
+  if((type==='knockout'||type==='playoff'||type==='three_team_final') && participants.length===2) type='direct_final';
+  if((type==='knockout'||type==='playoff'||type==='three_team_final') && participants.length===3) type='three_team_final';
+  const groupCount = Math.max(1, Number(cfg.groupCount) || 1);
+  const groups = groupCount > 1 ? distributeStageGroups(participants, groupCount, cfg.distribution || 'balanced') : null;
+  const nextNum = (t.stages||[]).reduce((m,s)=>Math.max(m, Number(s.stageNum)||0), 0) + 1;
+  const nextStage = {
+    stageNum: nextNum,
+    name: cfg.name || ('Stage ' + nextNum),
+    type: type==='group_league' ? 'league' : (type==='direct_final' ? 'knockout' : type),
+    participants,
+    groups,
+    qualifyPerGroup: type==='group_league' ? Math.max(1, Math.min(2, Math.floor(participants.length/groupCount))) : null,
+    qualifyCount: ['league','group_league'].includes(type) ? Math.min(4, participants.length) : 0,
+    playEachTwice: !!cfg.playEachTwice && ['league','group_league'].includes(type),
+    completed: false,
+    fixtures: [],
+    carryForward: { points: !!cfg.carryPoints, nrr: !!cfg.carryNRR, bonus: !!cfg.carryBonus },
+    sourceStage: stage.stageNum,
+    distribution: cfg.distribution || 'balanced'
+  };
+  if(type==='playoff'){
+    const method = t.playoffMethod || 'ipl';
+    if(!buildConfiguredPlayoffStage(nextStage, participants, method)) return false;
+  } else if(['knockout','three_team_final','direct_final'].includes(type)){
+    if(!buildKnockoutBracket(nextStage, participants)) return false;
+  } else {
+    nextStage.format = type==='group_league' ? 'custom_group_league' : 'single_league';
+    generateStageFixturesForConfiguredGroups(t, nextStage);
+  }
+  if(['playoff','knockout','three_team_final','direct_final'].includes(type) && Number(cfg.finalBestOf) > 1){
+    expandFinalToSeries(nextStage, Number(cfg.finalBestOf));
+  }
+  stage.completed = true;
+  stage.concludedForAdvancement = true;
+  stage.concludedAt = new Date().toISOString();
+  t.stages.push(nextStage);
+  t.currentStage = nextNum;
+  window.scoreEntryStageNum = nextNum;
+  window.qualificationStageNum = nextNum;
+  showToast(`⚡ Auto-advanced to ${nextStage.name}!`, 'success');
+  return true;
+}
+
 function launchCustomNextStage(){
   if(!isAdmin)return; const t=getActiveTournament(); if(!t)return; const currentStage=(t.stages||[]).find(s=>s.stageNum===t.currentStage)||(t.stages||[])[0]; if(!currentStage)return;
   const stageName=(document.getElementById('advStageName')?.value||`Stage ${(t.stages||[]).length+1}`).trim(); let type=document.getElementById('advStageType')?.value||'league'; const groupCount=Math.max(1,parseInt(document.getElementById('advGroupCount')?.value,10)||1);
@@ -12631,7 +13404,7 @@ function launchCustomNextStage(){
   if(dist==='manual'){const dup=assigned.find((p,i)=>assigned.indexOf(p)!==i),missing=participants.filter(p=>!assignedSet.has(p)),unknown=assigned.filter(p=>!participants.includes(p)); if(dup||missing.length||unknown.length){alert(`Manual group assignment must contain each participant exactly once. ${dup?'Duplicate: '+dup+'. ':''}${missing.length?'Missing: '+missing.join(', ')+'. ':''}${unknown.length?'Unknown: '+unknown.join(', '):''}`);return;}}
   participants=[...new Set([...assigned,...participants])]; const nextNum=(t.stages||[]).reduce((m,s)=>Math.max(m,Number(s.stageNum)||0),0)+1;
   const advDouble=!!document.getElementById('advPlayEachTwice')?.checked && ['league','group_league'].includes(type);
-  const stage={stageNum:nextNum,name:stageName,type:type==='group_league'?'league':(type==='direct_final'?'knockout':type),participants,groups:groupCount>1?groups:null,qualifyPerGroup:(['league','group_league'].includes(type)?null:(groupCount*q)),qualifyCount:(['league','group_league'].includes(type)?0:(groupCount*q)),playEachTwice:advDouble,completed:false,fixtures:[],carryForward:{points:!!document.getElementById('advCarryPoints')?.checked,nrr:!!document.getElementById('advCarryNRR')?.checked,bonus:!!document.getElementById('advCarryBonus')?.checked},sourceStage:currentStage.stageNum,distribution:dist};
+  const stage={stageNum:nextNum,name:stageName,type:type==='group_league'?'league':(type==='direct_final'?'knockout':type),participants,groups:groupCount>1?groups:null,qualifyPerGroup:(type==='group_league'?Math.max(1,Math.min(2,Math.floor(participants.length/groupCount))):(null)),qualifyCount:(type==='league'?Math.min(Math.max(2,Number(t.qualifyCount)||4),participants.length):(type==='group_league'?Math.min(groupCount*2,participants.length):(groupCount*q))),playEachTwice:advDouble,completed:false,fixtures:[],carryForward:{points:!!document.getElementById('advCarryPoints')?.checked,nrr:!!document.getElementById('advCarryNRR')?.checked,bonus:!!document.getElementById('advCarryBonus')?.checked},sourceStage:currentStage.stageNum,distribution:dist};
   if(type==='playoff'){ const method=t.playoffMethod||document.getElementById('cfgPlayoffMethod')?.value||'ipl'; if(!buildConfiguredPlayoffStage(stage,participants,method)){alert(method==='ipl'?'IPL Playoffs require exactly 4 participants. Choose Standard Knockout or provide 4 participants.':'Unable to build the selected playoff method for this participant count.');return;} stage.qualifyPerGroup=null;stage.qualifyCount=0; } else if(type==='knockout'||type==='three_team_final'||type==='direct_final'){ if(buildKnockoutBracket(stage,participants)){stage.qualifyPerGroup=null;stage.qualifyCount=0;} else {alert('Unable to build the knockout bracket for this participant count.');return;} } else {stage.format=type==='group_league'?'custom_group_league':'single_league';generateStageFixturesForConfiguredGroups(t,stage);}
   if(['playoff','knockout','three_team_final','direct_final'].includes(type)){
     const bestOf = readFinalBestOf();
@@ -14330,25 +15103,66 @@ function logoutAccountHome(){
   hsNav('menu');
 }
 
-function createCommunityHome(){
+let __hbDialogResolver = null;
+function hbThemedPrompt(opts){
+  return new Promise(resolve => {
+    __hbDialogResolver = resolve;
+    const modal = document.getElementById('hbDialogModal');
+    const title = document.getElementById('hbDialogTitle');
+    const sub = document.getElementById('hbDialogSub');
+    const inp = document.getElementById('hbDialogInput');
+    const okBtn = document.getElementById('hbDialogOkBtn');
+    if(!modal || !inp){ resolve(prompt(opts?.subtitle || opts?.title || '', opts?.defaultValue || '')); return; }
+    if(title) title.textContent = opts?.title || 'HuBix Play';
+    if(sub) sub.textContent = opts?.subtitle || '';
+    inp.style.display = 'block';
+    inp.type = opts?.inputType || 'text';
+    inp.placeholder = opts?.placeholder || '';
+    inp.value = opts?.defaultValue || '';
+    if(okBtn) okBtn.textContent = opts?.confirmText || 'Save';
+    modal.classList.add('show');
+    setTimeout(()=>{ inp.focus(); inp.select?.(); }, 40);
+  });
+}
+function hbDialogConfirmClick(){
+  const inp = document.getElementById('hbDialogInput');
+  const val = (inp && inp.style.display !== 'none') ? inp.value : true;
+  hbDialogResolve(val);
+}
+function hbDialogResolve(val){
+  const modal = document.getElementById('hbDialogModal');
+  if(modal) modal.classList.remove('show');
+  const fn = __hbDialogResolver;
+  __hbDialogResolver = null;
+  if(typeof fn === 'function') fn(val);
+}
+
+async function createCommunityHome(){
   const acc=hsGetSession();
-  if(!acc){ showToast('Please log in first.','error'); return; }
-  const name=(prompt('Community name (e.g. your group name):')||'').trim();
+  if(!acc){ showToast('Please Sign In first to create a community.','error'); openAuthPopup('login'); return; }
+  const raw = await hbThemedPrompt({
+    title: '🌐 Create Community',
+    subtitle: 'Enter a name for your admin-led community hub.',
+    placeholder: 'e.g. Narsapur Cricket Club',
+    confirmText: 'Create'
+  });
+  const name=(raw||'').trim();
   if(!name) return;
   ensureRecoveryStores();
   db.communities = db.communities || {};
   const id='com_'+Date.now().toString(36);
   db.communities[id]={id, name, ownerId:acc.id, coOwnerIds:[], tournamentIds:[], createdAt:Date.now()};
   try{ saveDB(); window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
-  showToast('Community created.','success');
+  showToast('🌐 Community "' + name + '" created!','success');
   hsNav('community');
 }
-function addCoOwnerHome(comId){
+async function addCoOwnerHome(comId){
   const acc=hsGetSession();
   const c=db.communities?.[comId]; if(!c)return;
   if(!acc || (acc.id!==c.ownerId && !(c.coOwnerIds||[]).includes(acc.id))){ showToast('Only owner/co-owner can add.','error'); return; }
   if((c.coOwnerIds||[]).length>=3){ showToast('Maximum 3 co-owners.','error'); return; }
-  const contact=(prompt('Co-owner contact (already registered):')||'').trim().toLowerCase();
+  const rawContact = await hbThemedPrompt({ title:'👤 Add Co-Owner', subtitle:'Enter the registered email of the co-owner.', placeholder:'name@email.com', inputType:'email', confirmText:'Add' });
+  const contact=(rawContact||'').trim().toLowerCase();
   const found=Object.values(db.accounts||{}).find(a=>String(a.contact||'').toLowerCase()===contact);
   if(!found){ showToast('No account with that contact.','error'); return; }
   if(found.id===c.ownerId || (c.coOwnerIds||[]).includes(found.id)){ showToast('Already a member.','error'); return; }
@@ -15246,7 +16060,8 @@ function createTestTournamentFromDev() {
   async function addFriendByUserId(){
     const acc = hsGetSession();
     if(!acc){ showToast('Please Sign In to add friends.', 'error'); openAuthPopup('login'); return; }
-    const raw = (prompt('Enter your friend\'s @UserID (e.g. Hareesh75):') || '').trim();
+    const rawVal = await hbThemedPrompt({ title:'🤝 Add Friend', subtitle:'Enter your friend\'s unique @UserID to connect.', placeholder:'e.g. Hareesh75', confirmText:'Add Friend' });
+    const raw = (rawVal || '').trim();
     const clean = normalizeUserId(raw);
     if(clean.length < 3){ showToast('Enter a valid @UserID (3–12 characters).', 'error'); return; }
     if(canonicalUserIdKey(clean) === canonicalUserIdKey(acc.userId)){ showToast('That is your own @UserID.', 'info'); return; }
@@ -15352,10 +16167,11 @@ function createTestTournamentFromDev() {
       }
     });
   }
-  function createSquadGroupHome(){
+  async function createSquadGroupHome(){
     const acc = hsGetSession();
     if(!acc){ showToast('Please Sign In first to create a Group.', 'error'); openAuthPopup('login'); return; }
-    const name = (prompt('Squad / Clan Group Name (e.g. Hydra Clan, Sunday XI):') || '').trim();
+    const rawG = await hbThemedPrompt({ title:'💬 Create Squad Group', subtitle:'Create a lightweight cross-device chat group for your squad or clan.', placeholder:'e.g. Hydra Clan, Sunday XI', confirmText:'Create Group' });
+    const name = (rawG || '').trim();
     if(!name) return;
     ensureRecoveryStores();
     const gId = 'grp_c_' + Date.now().toString(36);
@@ -15544,23 +16360,23 @@ function createTestTournamentFromDev() {
         </div>
         <div id="hsSearchResults"></div>
 
-        <!-- Dedicated Space Below Search Bar for Live Scores (Real-Life 11v11, International & Domestic Matches) -->
-        <div class="hb-live-strip">
-          <div class="hb-live-strip-head">
-            <span class="hb-live-pill"><span class="hb-live-pulse"></span> Live Match Center</span>
-            <span class="muted" style="font-size:10px;font-weight:700">11v11 • Intl &amp; Domestic</span>
-          </div>
-          <div class="hb-live-rail">
-            <div class="hb-live-slot">
-              <div style="font-weight:800;font-size:11.5px">🏏 Real-Life 11v11 Live Scores</div>
-              <div class="muted" style="font-size:10px;margin-top:2px">Live ground scorecards from HuBix Play will stream right here.</div>
+        ${(() => {
+          const liveRealLife = L.filter(([, tt]) => String(tt.playEnvironment || 'mobile') === 'real_life');
+          if(!liveRealLife.length) return '';
+          return `<div class="hb-live-strip">
+            <div class="hb-live-strip-head">
+              <span class="hb-live-pill"><span class="hb-live-pulse"></span> Live Ground Matches</span>
+              <span class="muted" style="font-size:10px;font-weight:700">${liveRealLife.length} Running</span>
             </div>
-            <div class="hb-live-slot">
-              <div style="font-weight:800;font-size:11.5px">🌍 International &amp; Domestic</div>
-              <div class="muted" style="font-size:10px;margin-top:2px">API-ready slot for live international &amp; domestic cricket scores.</div>
+            <div class="hb-live-rail">
+              ${liveRealLife.map(([id, tt]) => `
+                <div class="hb-live-slot" onclick="openTournamentFromHome('${esc(id)}')" style="cursor:pointer;border-style:solid">
+                  <div style="font-weight:900;font-size:12px">🏏 ${esc(tt.name||id)}</div>
+                  <div class="muted" style="font-size:10px;margin-top:2px">${(tt.players||[]).length} teams · Stage ${tt.currentStage||1} · Tap for live scores</div>
+                </div>`).join('')}
             </div>
-          </div>
-        </div>
+          </div>`;
+        })()}
 
         <!-- Single-Column Compact Tournament Blocks (No preview clutter, updated emojis) -->
         <div class="hb-single-stack">
@@ -15794,45 +16610,25 @@ function createTestTournamentFromDev() {
             </div>`;
         }
         else {
+          const isDevAcc = isDeveloperAccount(acc);
           body += `
             <div class="hs-card" style="display:flex;flex-direction:column;gap:10px">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-                <span style="font-size:13px;font-weight:800">🎨 Appearance Theme</span>
-                <select id="hbProfileThemeSelect" style="width:auto;padding:6px 10px;font-size:12px;font-weight:700" onchange="setSiteTheme(this.value)">
-                  <option value="dark" ${curTheme==='dark'?'selected':''}>Dark</option>
-                  <option value="light" ${curTheme==='light'?'selected':''}>Light</option>
-                  <option value="system" ${curTheme==='system'?'selected':''}>System</option>
-                </select>
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--card-border)">
+              <div style="font-size:13px;font-weight:800">👤 Account &amp; Preferences</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <button type="button" class="btn btn-secondary btn-sm" onclick="openProfilePopup()">✏️ Edit Name / @UserID</button>
-                ${developerMode
-                  ? `<button type="button" class="btn btn-primary btn-sm" onclick="hsNav('devtools')">👨‍💻 Developer Mode</button>
-                     <button type="button" class="btn btn-secondary btn-sm" onclick="hsNav('vault')">📦 Dev Vault (${A.length + delEntries.length})</button>`
-                  : `<button type="button" class="btn btn-secondary btn-sm" onclick="enableDeveloperMode()">👨‍💻 Developer Mode</button>`}
+                ${isDevAcc
+                  ? (developerMode
+                      ? `<button type="button" class="btn btn-primary btn-sm" onclick="hsNav('devtools')">👨‍💻 Developer Mode</button>
+                         <button type="button" class="btn btn-secondary btn-sm" onclick="hsNav('vault')">📦 Dev Vault (${A.length + delEntries.length})</button>`
+                      : `<button type="button" class="btn btn-secondary btn-sm" onclick="enableDeveloperMode()">👨‍💻 Enable Developer Mode</button>`)
+                  : ''}
                 <button type="button" class="btn btn-danger btn-sm" style="margin-left:auto" onclick="logoutAccountHome()">Sign Out</button>
               </div>
             </div>`;
         }
       }
 
-      if (!acc) {
-        body += `
-          <div class="hs-section-label">Website Options</div>
-          <div class="hs-card" style="display:flex;flex-direction:column;gap:10px">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-              <span style="font-size:13px;font-weight:800">🎨 Appearance Theme</span>
-              <select id="hbProfileThemeSelect" style="width:auto;padding:6px 10px;font-size:12px;font-weight:700" onchange="setSiteTheme(this.value)">
-                <option value="dark" ${curTheme==='dark'?'selected':''}>Dark</option>
-                <option value="light" ${curTheme==='light'?'selected':''}>Light</option>
-                <option value="system" ${curTheme==='system'?'selected':''}>System</option>
-              </select>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--card-border)">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="enableDeveloperMode()">👨‍💻 Developer Mode</button>
-            </div>
-          </div>`;
-      }
+
     }
 
     else if (panel === 'vault') {
@@ -15946,6 +16742,19 @@ function createTestTournamentFromDev() {
     </div>
   </div>
   <!-- V18 Lightweight Cross-Device Group Chat Modal -->
+    <!-- V20 Custom Themed Prompt / Confirm Modal -->
+  <div id="hbDialogModal" class="admin-unlock-modal" onclick="if(event.target===this)hbDialogResolve(null)">
+   <div class="admin-unlock-box hb-dialog-box">
+    <div class="hb-dialog-title" id="hbDialogTitle">HuBix Play</div>
+    <div class="hb-dialog-sub" id="hbDialogSub"></div>
+    <input id="hbDialogInput" class="hb-dialog-input" style="display:none" onkeydown="if(event.key==='Enter')hbDialogConfirmClick()" />
+    <div class="hb-dialog-actions">
+     <button type="button" class="btn btn-secondary btn-sm" onclick="hbDialogResolve(null)">Cancel</button>
+     <button type="button" id="hbDialogOkBtn" class="btn btn-primary btn-sm" onclick="hbDialogConfirmClick()">Confirm</button>
+    </div>
+   </div>
+  </div>
+
   <div id="hbGroupChatModal" class="admin-unlock-modal" onclick="if(event.target===this)closeHbGroupChat()">
     <div class="admin-unlock-box hb-chat-box">
       <div class="hb-chat-head">
