@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
   
-<title>HuBix Play • V23</title>
+<title>HuBix Play • V24</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
 :root{
@@ -4699,6 +4699,362 @@ body.theme-light .hb-owner-panel-card {
 }
 </style>
 
+
+<style id="hubix-v24-upgrade">
+/* === 1. MOBILE CHAMPION SHORTCUT PILL (BELOW BANNER, ABOVE STANDINGS) === */
+#hbTourneyBackBar {
+  display: none;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6px 14px 2px;
+  position: relative;
+}
+body.in-app #hbTourneyBackBar {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hb-mobile-champ-pill {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(245, 158, 11, 0.58);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(234, 88, 12, 0.18));
+  color: #fbbf24;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.22);
+  margin: 0 auto;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s;
+}
+.hb-mobile-champ-pill.show { display: inline-flex; }
+.hb-mobile-champ-pill.active {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: #ffffff !important;
+  border-color: #fde68a;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.44);
+  transform: scale(1.04);
+}
+.hb-mobile-champ-pill:active { transform: scale(0.94); }
+body.theme-light .hb-mobile-champ-pill {
+  background: linear-gradient(135deg, #fef3c7, #ffedd5);
+  color: #b45309;
+  border-color: #f59e0b;
+}
+body.theme-light .hb-mobile-champ-pill.active {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: #ffffff !important;
+}
+@media(min-width: 900px) {
+  .hb-mobile-champ-pill { display: none !important; }
+}
+
+/* === 2. HOME PAGE FLOATING GLOSSY LIQUID GLASS DOCK (HYPEROS 4 + HUBIX PLAY GRADIENT THEME) === */
+#hubixHomeDockShell {
+  touch-action: none;
+}
+.hb-home-dock {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  align-items: center !important;
+  padding: 6px !important;
+  border-radius: 26px !important;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.78), rgba(24, 18, 48, 0.82)) !important;
+  backdrop-filter: blur(26px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(210%) !important;
+  border: 1.5px solid rgba(167, 139, 250, 0.36) !important;
+  outline: 1px solid rgba(56, 189, 248, 0.28) !important;
+  box-shadow: 0 18px 42px rgba(2, 6, 23, 0.58), 0 0 20px rgba(139, 92, 246, 0.16), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.25) !important;
+  overflow: visible !important;
+}
+body.theme-light .hb-home-dock {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(238, 242, 255, 0.88)) !important;
+  border: 1.5px solid rgba(139, 92, 246, 0.30) !important;
+  outline: 1px solid rgba(56, 189, 248, 0.24) !important;
+  box-shadow: 0 14px 36px rgba(37, 99, 235, 0.18), 0 2px 10px rgba(139, 92, 246, 0.12), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96) !important;
+}
+.hb-home-dock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 25px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 44%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+body:not(.theme-light) .hb-home-dock::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 100%);
+}
+.hb-home-lens {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 6px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0ea5e9 0%, #7c3aed 56%, #f59e0b 100%);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.44), inset 0 1.5px 2px rgba(255, 255, 255, 0.62), inset 0 -1.5px 2px rgba(0, 0, 0, 0.24);
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform, width;
+  transition: transform 0.26s cubic-bezier(0.34, 1.46, 0.64, 1), width 0.22s ease, opacity 0.16s ease;
+}
+.hb-home-dock.scrubbing .hb-home-lens {
+  transition: transform 0.05s linear;
+  box-shadow: 0 12px 30px rgba(124, 58, 237, 0.62), inset 0 2px 3px rgba(255, 255, 255, 0.80);
+}
+.hb-hdock-btn {
+  position: relative !important;
+  z-index: 3 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 7px 2px !important;
+  border-radius: 20px !important;
+  transition: transform 0.24s cubic-bezier(0.34, 1.62, 0.64, 1), color 0.16s ease !important;
+}
+.hb-hdock-btn .ico {
+  font-size: 18px !important;
+  transition: transform 0.24s cubic-bezier(0.34, 1.62, 0.64, 1);
+}
+.hb-hdock-btn.active,
+.hb-hdock-btn.hovering {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  transform: translateY(-3px) scale(1.08) !important;
+}
+.hb-hdock-btn.active .ico {
+  transform: translateY(-1px) scale(1.12);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.32));
+}
+.hb-hdock-btn.hovering .ico {
+  transform: translateY(-2px) scale(1.22);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.38));
+}
+#hubixHomeDockShell .apex-scrub-toast {
+  background: linear-gradient(135deg, #0ea5e9 0%, #7c3aed 58%, #f59e0b 100%) !important;
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.6) !important;
+}
+#hubixHomeDockShell.scrubbing .apex-scrub-toast {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* === 3. MY SPACE 4-TAB BAR ON ONE SINGLE LINE (NO HORIZONTAL SLIDING) === */
+.hb-myspace-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+  overflow: visible !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 12px !important;
+}
+.hb-myspace-tabs .hb-subtab {
+  padding: 7px 3px !important;
+  font-size: 10.5px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  border-radius: 11px !important;
+}
+@media(max-width: 390px) {
+  .hb-myspace-tabs .hb-subtab {
+    font-size: 9.5px !important;
+    padding: 6px 2px !important;
+  }
+}
+
+/* === 4. FIXED @UserID DROPDOWN STACKING & MATCH HIGHLIGHTING === */
+.player-slot {
+  position: relative;
+  z-index: 1;
+}
+.player-slot:focus-within,
+.team-roster-card:focus-within {
+  position: relative !important;
+  z-index: 500 !important;
+}
+.hb-uid-wrap:focus-within {
+  z-index: 520 !important;
+}
+.hb-uid-dropdown {
+  z-index: 999 !important;
+  background: #0b1428 !important;
+  opacity: 1 !important;
+}
+body.theme-light .hb-uid-dropdown {
+  background: #ffffff !important;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22) !important;
+}
+.hb-uid-hl {
+  background: rgba(56, 189, 248, 0.28);
+  color: #38bdf8;
+  font-weight: 900;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+body.theme-light .hb-uid-hl {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.hb-uid-opt.used {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* === 5. OVERS PRESET CHIPS === */
+.hb-overs-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+.hb-ov-chip {
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: rgba(56, 189, 248, 0.08);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+body.theme-light .hb-ov-chip {
+  background: #eff6ff;
+  border-color: rgba(37, 99, 235, 0.30);
+  color: #1e3a8a;
+}
+.hb-ov-chip.active {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb) !important;
+  color: #ffffff !important;
+  border-color: #38bdf8 !important;
+}
+
+/* === 6. CLOSED COLLAPSIBLE BOXES + COMPLETED/LIVE STATS SPLIT + PRIVACY CONTROLS === */
+.hb-fold-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 15px;
+  border: 1.5px solid var(--card-border);
+  background: linear-gradient(155deg, rgba(19, 34, 66, 0.90), rgba(11, 20, 40, 0.96));
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s;
+}
+body.theme-light .hb-fold-box {
+  background: linear-gradient(145deg, #bedbff 0%, #d4e8ff 52%, #e9f3ff 100%);
+  border-color: rgba(37, 99, 235, 0.42);
+  color: #0f172a;
+}
+.hb-fold-box:active { transform: scale(0.985); }
+.hb-fold-body {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--card-border);
+  background: rgba(15, 23, 42, 0.62);
+  animation: apexFastFadeUp 0.15s ease both;
+}
+body.theme-light .hb-fold-body {
+  background: #f8fbff;
+  border-color: rgba(37, 99, 235, 0.28);
+}
+.hb-live-delta {
+  color: #f59e0b;
+  font-size: 0.72em;
+  font-weight: 900;
+  margin-left: 2px;
+  white-space: nowrap;
+}
+body.theme-light .hb-live-delta { color: #d97706; }
+.hb-live-rate-sub {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #f59e0b;
+  margin-top: 1px;
+}
+body.theme-light .hb-live-rate-sub { color: #d97706; }
+.hb-info-dot-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.hb-info-tip-box {
+  display: none;
+  margin-bottom: 9px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 1.4;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--text);
+}
+.hb-info-tip-box.open { display: block; animation: apexFastFadeUp 0.14s ease both; }
+body.theme-light .hb-info-tip-box { background: #fffbeb; color: #78350f; }
+
+.hb-priv-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--card-border);
+  font-size: 11.5px;
+}
+.hb-priv-chk {
+  width: 17px !important;
+  height: 17px !important;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.hb-locked-stat-card {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--card-border);
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+/* Scrollable modals so nothing is ever cut off on small screens */
+.admin-unlock-box {
+  max-height: 86vh;
+  overflow-y: auto;
+}
+/* Avatar clickable hint inside tournaments */
+.hb-av-click-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  border-radius: 50%;
+}
+</style>
+
 </head>
 
  <body>
@@ -4867,6 +5223,8 @@ body.theme-light .hb-owner-panel-card {
 <div id="homeHubRoot" class="home-hub-root" style="display:none;max-width:720px;margin:0 auto;padding:12px 14px 48px;box-sizing:border-box"></div>
 <div id="hbTourneyBackBar">
   <button type="button" class="hb-tourney-back-btn" onclick="goHome()">‹ Back</button>
+  <button type="button" id="hbMobileChampionBtn" class="hb-mobile-champ-pill" onclick="switchNav('view_champion','nav_champion')">🏆 Champion</button>
+  <span style="width:52px;flex-shrink:0"></span>
 </div>
 <div class="wrap">
    
@@ -5473,7 +5831,16 @@ Group B: Player C, Player D"></textarea></div>
         <div id="testMatchRuleHint" class="muted" style="font-size:10px;margin-top:5px;display:none">5 days • 90 overs/day • 4 innings total • 2 innings per team • max 10 wickets per innings.</div>
        </div>
        <div class="form-group">
-        <label id="cfgOversLabel">Overs Per Innings</label><input type="number" id="cfgOvers" value="5" min="1" max="90">
+        <label id="cfgOversLabel">Overs Per Innings</label>
+        <input type="number" id="cfgOvers" value="5" min="1" max="90" oninput="syncOversPresetChips()">
+        <div class="hb-overs-presets" id="cfgOversPresets">
+         <button type="button" class="hb-ov-chip" data-ov="2" onclick="pickOversPreset(2)">2</button>
+         <button type="button" class="hb-ov-chip active" data-ov="5" onclick="pickOversPreset(5)">5</button>
+         <button type="button" class="hb-ov-chip" data-ov="10" onclick="pickOversPreset(10)">10</button>
+         <button type="button" class="hb-ov-chip" data-ov="20" onclick="pickOversPreset(20)">20</button>
+         <button type="button" class="hb-ov-chip" data-ov="50" onclick="pickOversPreset(50)">50</button>
+         <button type="button" class="hb-ov-chip" data-ov="custom" onclick="pickOversPreset('custom')">Custom</button>
+        </div>
        </div>
        <div class="form-group">
         <label>Wickets Per Innings (All Out)</label> <select id="cfgMaxWickets"> <option value="5" selected>5 Wickets (Short format / Box cricket)</option> <option value="10">10 Wickets (Full standard cricket)</option> <option value="3">3 Wickets</option> <option value="4">4 Wickets</option> <option value="6">6 Wickets</option> <option value="8">8 Wickets</option> </select>
@@ -5516,28 +5883,40 @@ Group B: Player C, Player D"></textarea></div>
         <label>No Result Points</label><input type="number" id="cfgNrPts" value="1" min="0">
        </div>
       </div>
-      <div class="setup-subsection"><b>4. 👥 Participants</b><span>Start with a clean participant list. Use the generator only when you want empty slots created for you.</span></div>
-      <div class="grid-2">
-       <div class="form-group">
-        <label>Number of Participating Teams / Players</label>
-        <div style="display:flex;gap:6px">
-         <select id="cfgPlayerCount" onchange="generateSamplePlayerSlots(this.value)" style="flex:1"> <option value="custom">Custom List</option> <option value="4">4</option> <option value="6">6</option> <option value="8">8</option> <option value="10">10</option> <option value="12">12</option> <option value="16">16</option> </select>
-         <input id="cfgPlayerCountManual" type="number" min="2" max="64" placeholder="Manual" style="width:90px" title="Type any number of participants">
+      <div class="setup-subsection player-mode-only"><b>4. 👥 Participants</b><span>Add registered players via @UserID search or add manual names below.</span></div>
+      <div class="player-mode-only">
+       <div class="form-group" style="margin-bottom:10px">
+        <label>🔍 Add Registered Player by @UserID or Name</label>
+        <div class="hb-uid-wrap">
+         <div style="display:flex;gap:6px">
+          <input id="hbAddPlayerSearchIn" placeholder="Type @UserID or player name to search &amp; add..." autocomplete="off" oninput="openAddPlayerSearchDrop(this.value)" style="flex:1;font-size:12.5px;padding:8px 10px">
+          <button class="btn btn-secondary btn-sm" type="button" onclick="addManualPlayerSlotQuick()">＋ Manual</button>
+         </div>
+         <div class="hb-uid-dropdown" id="hbAddPlayerSearchDrop"></div>
         </div>
        </div>
-       <div class="form-group">
-        <label>Quick Actions</label>
-        <div style="display:flex;gap:6px;margin-top:2px">
-         <button class="btn btn-secondary btn-sm" type="button" onclick="document.getElementById('cfgPlayers').value=''; document.getElementById('cfgPlayers').focus()">🧹 Clear Names</button>
-         <button class="btn btn-secondary btn-sm" type="button" onclick="generateSamplePlayerSlots(document.getElementById('cfgPlayerCountManual').value || document.getElementById('cfgPlayerCount').value)">⚡ Generate Participant Slots</button>
+       <div class="grid-2">
+        <div class="form-group">
+         <label>Quick Slot Generator (Manual Names)</label>
+         <div style="display:flex;gap:6px">
+          <select id="cfgPlayerCount" onchange="generateSamplePlayerSlots(this.value)" style="flex:1"> <option value="custom">Custom List</option> <option value="4">4</option> <option value="6">6</option> <option value="8">8</option> <option value="10">10</option> <option value="12">12</option> <option value="16">16</option> </select>
+          <input id="cfgPlayerCountManual" type="number" min="2" max="64" placeholder="Manual" style="width:90px" title="Type any number of participants">
+         </div>
+        </div>
+        <div class="form-group">
+         <label>Quick Actions</label>
+         <div style="display:flex;gap:6px;margin-top:2px">
+          <button class="btn btn-secondary btn-sm" type="button" onclick="renderPlayerSlots([]);">🧹 Clear</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="generateSamplePlayerSlots(document.getElementById('cfgPlayerCountManual').value || document.getElementById('cfgPlayerCount').value)">⚡ Generate Slots</button>
+         </div>
         </div>
        </div>
       </div>
       <div class="form-group">
-       <label>Players / Teams</label>
-       <div id="playerSlotEditor" class="player-slot-editor"></div>
+       <label class="player-mode-only">Players / Participants</label>
+       <div id="playerSlotEditor" class="player-slot-editor player-mode-only"></div>
        <textarea id="cfgPlayers" rows="4" placeholder="Enter Team 1, Team 2, Team 3..." oninput="renderGroupAssignment()" style="display:none"></textarea>
-       <div class="muted" style="font-size:11px;margin-top:7px">Each slot represents one participant. Renaming a slot changes only that participant's display name. Removing an unused slot does not shift another participant into its identity.</div>
+       <div class="muted player-mode-only" style="font-size:11px;margin-top:7px">Each @UserID can only be linked to one player per tournament. Manual players can be linked anytime later.</div>
        <div id="groupAssignmentBox" class="hidden" style="margin-top:12px;background:rgba(56,189,248,0.04);border:1px solid rgba(56,189,248,0.18);border-radius:12px;padding:12px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
          <div><div style="font-weight:800;font-size:14px">👥 Group Assignment <span class="pill pill-pending" style="font-size:9px">ADMIN</span></div><div id="groupAssignmentHelp" class="muted" style="font-size:11px;margin-top:3px">Choose how players are divided into groups.</div></div>
@@ -6461,6 +6840,20 @@ async function checkUserIdAvailable(rawId, excludeAccountId){
   }
   return { ok:true, clean, key };
 }
+function getDefaultPlayerPrivacy(){
+  return {
+    friends: { record:true, battingBowling:true, awards:true, history:true },
+    public:  { record:true, battingBowling:true, awards:true, history:true }
+  };
+}
+function resolveUserPrivacy(raw){
+  const def = getDefaultPlayerPrivacy();
+  if(!raw || typeof raw !== 'object') return def;
+  return {
+    friends: { ...def.friends, ...(raw.friends || {}) },
+    public:  { ...def.public,  ...(raw.public  || {}) }
+  };
+}
 async function syncUserDirectoryEntry(acc){
   if(!acc || !acc.userId) return;
   const clean = normalizeUserId(acc.userId);
@@ -6471,6 +6864,7 @@ async function syncUserDirectoryEntry(acc){
     userId: clean,
     displayName: acc.name || clean,
     accountId: acc.id,
+    privacy: resolveUserPrivacy(acc.privacy),
     updatedAt: Date.now()
   };
   db.userDirectory[key] = record;
@@ -6496,37 +6890,57 @@ function propagateDisplayNameToLinkedTournaments(userId, newDisplayName){
   });
 }
 function computeUserCareerRecord(acc, envFilter){
-  const empty = { tournamentsPlayed:0, matches:0, wins:0, losses:0, ties:0, nr:0, runs:0, balls:0, wickets:0, runsConceded:0, ballsBowled:0, fours:0, sixes:0, mvp:0, bestBat:null, bestBowl:null, titles:0, awardsWon:[], history:[] };
+  const mkBucket = () => ({ tournamentsPlayed:0, matches:0, wins:0, losses:0, ties:0, nr:0, runs:0, balls:0, wickets:0, runsConceded:0, ballsBowled:0, fours:0, sixes:0, mvp:0, titles:0 });
+  const empty = { ...mkBucket(), completed:mkBucket(), live:mkBucket(), bestBat:null, bestBowl:null, awardsWon:[], history:[] };
   if(!acc) return empty;
   const uidKey = canonicalUserIdKey(acc.userId);
   if(!uidKey) return empty;
-  const res = { ...empty, awardsWon:[], history:[] };
+  const res = { ...mkBucket(), completed:mkBucket(), live:mkBucket(), bestBat:null, bestBowl:null, awardsWon:[], history:[] };
   Object.values(db.tournaments || {}).forEach(t => {
     if(!t || (!developerMode && isTestTournament(t))) return;
     const tEnv = String(t.playEnvironment || 'mobile');
     if(envFilter && envFilter !== 'all' && tEnv !== envFilter) return;
     const links = t.playerLinks || {};
-    const matchedSlots = Object.entries(links).filter(([, linked]) => canonicalUserIdKey(linked) === uidKey).map(([slot]) => slot);
-    if(!matchedSlots.length) return;
-    let tMatches=0, tWins=0, tLosses=0, tTies=0, tNR=0, tRuns=0, tWkts=0, tFours=0, tSixes=0, tMvp=0;
-    const slotSet = new Set(matchedSlots.map(s=>s.toLowerCase()));
+    const isTeamT = (typeof isTeamTournament === 'function' && isTeamTournament(t));
+    const validTeamPlayers = new Set();
     const pTeamMap = {};
-    if(Array.isArray(t.teams)) t.teams.forEach(tm=>(tm.players||[]).forEach(p=>{ pTeamMap[String(p).toLowerCase()] = tm.name; }));
+    if(Array.isArray(t.teams)) t.teams.forEach(tm=>(tm.players||[]).forEach(p=>{ const k=String(p).trim().toLowerCase(); if(k){ validTeamPlayers.add(k); pTeamMap[k]=tm.name; } }));
+    const validSoloPlayers = new Set((t.players||[]).map(p=>String(p).trim().toLowerCase()).filter(Boolean));
+    let matchedSlots = Object.entries(links)
+      .filter(([slot, linked]) => {
+        if(canonicalUserIdKey(linked) !== uidKey) return false;
+        const sk = String(slot||'').trim().toLowerCase();
+        if(!sk) return false;
+        if(isTeamT && validTeamPlayers.size) return validTeamPlayers.has(sk);
+        if(!isTeamT && validSoloPlayers.size) return validSoloPlayers.has(sk);
+        return true;
+      })
+      .map(([slot]) => slot);
+    if(!matchedSlots.length) return;
+    if(matchedSlots.length > 1){
+      const prefName = String(acc.name || '').trim().toLowerCase();
+      const best = matchedSlots.find(s => s.toLowerCase() === prefName || (prefName && s.toLowerCase().includes(prefName))) || matchedSlots[0];
+      matchedSlots = [best];
+    }
+    const primarySlot = matchedSlots[0];
+    const slotKey = primarySlot.trim().toLowerCase();
+    const isCompletedT = getTournamentHomeBucket(t) === 'completed' || (typeof getTournamentCompletion === 'function' && getTournamentCompletion(t).complete);
+    const bucket = isCompletedT ? res.completed : res.live;
+    let tMatches=0, tWins=0, tLosses=0, tTies=0, tNR=0, tRuns=0, tBalls=0, tWkts=0, tRunsConc=0, tBallsBowl=0, tFours=0, tSixes=0, tMvp=0;
+
     (t.stages || []).forEach(st => (st.fixtures || []).forEach(f => {
       if(!f) return;
       const addLine = (name, r, bb, wTaken, rConc, bBowl, s4, s6, outcome) => {
-        if(!name || !slotSet.has(String(name).toLowerCase())) return;
+        if(!name || String(name).trim().toLowerCase() !== slotKey) return;
         const rr=Number(r)||0, bl=Number(bb)||0, wt=Number(wTaken)||0, rc=Number(rConc)||0, bbl=Number(bBowl)||0, f4=Number(s4)||0, sx=Number(s6)||0;
         const isNRFlag = outcome === 'nr';
         if(isNRFlag && !hasRecordedCricketActivity(rr,bl,wt,rc,bbl,f4,sx)){ tNR++; return; }
-        tMatches++; tRuns += rr; tWkts += wt; tFours += f4; tSixes += sx;
+        tMatches++; tRuns += rr; tBalls += bl; tWkts += wt; tRunsConc += rc; tBallsBowl += bbl; tFours += f4; tSixes += sx;
         if(outcome==='win') tWins++;
         else if(outcome==='loss') tLosses++;
         else if(outcome==='tie') tTies++;
         else if(outcome==='nr') tNR++;
-        const mvpAdd = computeTournamentMvpPoints(rr, wt, sx, outcome==='win');
-        tMvp += mvpAdd;
-        res.balls += bl; res.runsConceded += rc; res.ballsBowled += bbl;
+        tMvp += computeTournamentMvpPoints(rr, wt, sx, outcome==='win');
         if(rr > 0 && (!res.bestBat || rr > res.bestBat.runs)) res.bestBat = { runs:rr, tourney:t.name };
         if(wt > 0 && (!res.bestBowl || wt > res.bestBowl.wkts || (wt===res.bestBowl.wkts && rc < res.bestBowl.runs))){
           res.bestBowl = { wkts:wt, runs:rc, tourney:t.name };
@@ -6556,30 +6970,43 @@ function computeUserCareerRecord(acc, envFilter){
         addLine(f.p2, f.r2, f.o2, f.w1, f.r1, f.o1, f.s4_2, f.s6_2, getOutcome(f.p2, f.winner, !!f.isNR, isTie));
       }
     }));
-    res.tournamentsPlayed++;
-    res.matches += tMatches; res.wins += tWins; res.losses += tLosses; res.ties += tTies; res.nr += tNR;
-    res.runs += tRuns; res.wickets += tWkts; res.fours += tFours; res.sixes += tSixes; res.mvp += tMvp;
+
+    const addTo = (b) => {
+      b.tournamentsPlayed++;
+      b.matches += tMatches; b.wins += tWins; b.losses += tLosses; b.ties += tTies; b.nr += tNR;
+      b.runs += tRuns; b.balls += tBalls; b.wickets += tWkts; b.runsConceded += tRunsConc; b.ballsBowled += tBallsBowl;
+      b.fours += tFours; b.sixes += tSixes; b.mvp += tMvp;
+    };
+    addTo(res);
+    addTo(bucket);
+
     const comp = typeof getTournamentCompletion === 'function' ? getTournamentCompletion(t) : { complete:false };
     const champName = comp.complete && comp.champion ? String(comp.champion).toLowerCase() : '';
-    const isChamp = !!champName && (slotSet.has(champName) || matchedSlots.some(sl => String(pTeamMap[sl.toLowerCase()]||'').toLowerCase() === champName));
+    const isChamp = !!champName && (slotKey === champName || String(pTeamMap[slotKey]||'').toLowerCase() === champName);
     if(isChamp){
       res.titles++;
+      bucket.titles++;
       res.awardsWon.push({ badge:'🏆 Champion', tourney:t.name });
     }
     try{
-      if(comp.complete && typeof computeTournamentAwards === 'function'){
-        const aw = computeTournamentAwards(t);
+      if(comp.complete && typeof getTournamentAwardResults === 'function'){
+        const aw = getTournamentAwardResults(t);
         if(aw){
-          if(aw.mvp?.name && slotSet.has(String(aw.mvp.name).toLowerCase())) res.awardsWon.push({ badge:'⭐ Tournament MVP', tourney:t.name });
-          if(aw.orange?.name && slotSet.has(String(aw.orange.name).toLowerCase())) res.awardsWon.push({ badge:'🧢 Orange Cap', tourney:t.name });
-          if(aw.purple?.name && slotSet.has(String(aw.purple.name).toLowerCase())) res.awardsWon.push({ badge:'🧢 Purple Cap', tourney:t.name });
-          if(aw.sixes?.name && slotSet.has(String(aw.sixes.name).toLowerCase())) res.awardsWon.push({ badge:'6️⃣ Max Sixes', tourney:t.name });
+          if(aw.mvp?.name && String(aw.mvp.name).trim().toLowerCase() === slotKey) res.awardsWon.push({ badge:'⭐ Tournament MVP', tourney:t.name });
+          if(aw.orangeCap?.name && String(aw.orangeCap.name).trim().toLowerCase() === slotKey) res.awardsWon.push({ badge:'🧢 Orange Cap', tourney:t.name });
+          if(aw.purpleCap?.name && String(aw.purpleCap.name).trim().toLowerCase() === slotKey) res.awardsWon.push({ badge:'🧢 Purple Cap', tourney:t.name });
+          if(aw.sixes?.name && String(aw.sixes.name).trim().toLowerCase() === slotKey) res.awardsWon.push({ badge:'6️⃣ Max Sixes', tourney:t.name });
         }
       }
     }catch(_awErr){}
-    res.history.push({ id:t.id, name:t.name, playEnvironment:tEnv, slot:matchedSlots[0], matches:tMatches, wins:tWins, losses:tLosses, ties:tTies, nr:tNR, runs:tRuns, wickets:tWkts, mvp:tMvp, champion:isChamp });
+    res.history.push({ id:t.id, name:t.name, playEnvironment:tEnv, isLive:!isCompletedT, slot:primarySlot, matches:tMatches, wins:tWins, losses:tLosses, ties:tTies, nr:tNR, runs:tRuns, wickets:tWkts, mvp:tMvp, champion:isChamp });
   });
   return res;
+}
+function fmtCompletedLiveCount(compVal, liveVal){
+  const c = Number(compVal)||0, l = Number(liveVal)||0;
+  if(l > 0) return `${c}<span class="hb-live-delta">+${l}*</span>`;
+  return String(c);
 }
 async function requestClaimTournamentSlot(tournamentId, playerSlotName){
   const acc = hsGetSession();
@@ -7931,11 +8358,75 @@ function resetTournamentBoundUI(){
     bar.addEventListener('pointercancel', endScrub);
   }
 
+  window.syncHomeLiquidDock = function(activeKey){
+    const bar = document.getElementById('hubixHomeDock');
+    const lens = document.getElementById('hubixHomeLens');
+    if(!bar || !lens) return;
+    const btns = Array.from(bar.querySelectorAll('.hb-hdock-btn'));
+    const idx = btns.findIndex(b => b.getAttribute('data-hpanel') === activeKey);
+    btns.forEach((b, i) => { b.classList.toggle('active', i === idx); b.classList.remove('hovering'); });
+    if(idx >= 0 && btns[idx].offsetWidth > 0){
+      lens.style.opacity = '1';
+      lens.style.width = btns[idx].offsetWidth + 'px';
+      lens.style.transform = `translateX(${btns[idx].offsetLeft - 6}px)`;
+    }
+  };
+  function bindHomeScrubBar(){
+    const shell = document.getElementById('hubixHomeDockShell');
+    const bar = document.getElementById('hubixHomeDock');
+    const lens = document.getElementById('hubixHomeLens');
+    const toast = document.getElementById('hubixHomeScrubToast');
+    if(!shell || !bar || !lens || bar.__scrubBound) return;
+    bar.__scrubBound = true;
+    let scrubbing = false, curIdx = -1;
+    function idxFromX(clientX){
+      const btns = Array.from(bar.querySelectorAll('.hb-hdock-btn'));
+      const rect = bar.getBoundingClientRect();
+      const rel = Math.max(0, Math.min(rect.width - 1, clientX - rect.left));
+      return Math.min(btns.length - 1, Math.floor((rel / rect.width) * btns.length));
+    }
+    function hoverIdx(idx){
+      if(idx === curIdx && scrubbing) return;
+      const btns = Array.from(bar.querySelectorAll('.hb-hdock-btn'));
+      if(idx < 0 || idx >= btns.length) return;
+      curIdx = idx;
+      btns.forEach((b, i) => { b.classList.toggle('hovering', i === idx); b.classList.remove('active'); });
+      lens.style.opacity = '1';
+      lens.style.width = btns[idx].offsetWidth + 'px';
+      lens.style.transform = `translateX(${btns[idx].offsetLeft - 6}px)`;
+      if(toast) toast.textContent = btns[idx].textContent.trim();
+      try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+    }
+    function endScrub(){
+      if(!scrubbing) return;
+      scrubbing = false;
+      shell.classList.remove('scrubbing');
+      bar.classList.remove('scrubbing');
+      const btns = Array.from(bar.querySelectorAll('.hb-hdock-btn'));
+      const chosen = btns[curIdx];
+      if(chosen){
+        const hp = chosen.getAttribute('data-hpanel');
+        if(hp && typeof hsNav === 'function') hsNav(hp);
+      }
+    }
+    bar.addEventListener('pointerdown', e => {
+      try{ bar.setPointerCapture(e.pointerId); }catch(_){}
+      scrubbing = true; curIdx = -1;
+      shell.classList.add('scrubbing');
+      bar.classList.add('scrubbing');
+      hoverIdx(idxFromX(e.clientX));
+    });
+    bar.addEventListener('pointermove', e => { if(scrubbing) hoverIdx(idxFromX(e.clientX)); });
+    bar.addEventListener('pointerup', endScrub);
+    bar.addEventListener('pointercancel', endScrub);
+  }
   function initAll(){
     bindScrubBar('apexLiquidDockShell', 'apexGlassDock', 'apexGlassLens', 'apexDockScrubToast', '.apex-dock-btn', 6);
     bindScrubBar('apexAdminCapsuleShell', 'apexAdminCapsule', 'apexAdminLens', 'apexAdminScrubToast', '.apex-admin-btn', 5);
+    bindHomeScrubBar();
     window.addEventListener('resize', () => {
       if(uiState && uiState.viewId) window.syncLiquidGlassDock(uiState.viewId);
+      if(document.body.classList.contains('home-hub') && typeof syncHomeBottomDock === 'function') syncHomeBottomDock(window.__hsPanel || 'menu');
     });
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);
@@ -8005,6 +8496,15 @@ function switchNav(viewId, btnId, options={}){
 
   // ⚡ INSTANT TAB SWITCHING: render ONLY the newly active tab (never rebuild all 7 hidden views!)
   renderActiveViewOnly(viewId);
+  try{
+    const tNow = getActiveTournament();
+    const mChamp = document.getElementById('hbMobileChampionBtn');
+    if(mChamp && tNow){
+      const isDone = getTournamentCompletion(tNow).complete;
+      mChamp.classList.toggle('show', isDone);
+      mChamp.classList.toggle('active', isDone && viewId === 'view_champion');
+    }
+  }catch(_e){}
   if(typeof window.syncLiquidGlassDock === 'function'){
     requestAnimationFrame(()=>window.syncLiquidGlassDock(viewId));
   }
@@ -11613,7 +12113,7 @@ function renderStandingsTables(t, stage){
     return `
     <tr class="${rowClass}" style="${groupPos === groupQualify && groupQualify>0 ? 'border-bottom:2px solid var(--accent);' : ''}">
       <td class="pos-${groupPos}">${posHtml}</td>
-      <td class="align-left standings-player-cell" style="padding-left:12px"><button type="button" class="qi-name-btn player-chip" onclick='openQiPlayerDetail(${JSON.stringify(String(x.name))})' data-qi-name="${String(x.name).replace(/"/g,'&quot;')}">${getAvatarHtml(x.name,'team-avatar-sm')}<b class="standings-player-name">${esc(x.name)}${liveCaps.orange===x.name?'<span class="live-cap-badge live-cap-orange" title="Live Orange Cap leader" aria-label="Live Orange Cap leader"><svg viewBox="0 0 48 34" role="img" aria-hidden="true"><path fill="currentColor" d="M7 19.2C7.8 10.7 14.2 5 22.2 5c6.2 0 10.9 3.1 13.2 8.1-2.9-.8-6.3-.7-9.5.2-5.8 1.7-10.5 4.8-18.9 5.9Z"/><path fill="currentColor" d="M8.2 19.1c7.5-.7 12.1-3.4 17.4-5 5.3-1.6 11.7-1.1 16.2 1.1 1.6.8 1.5 2.1-.1 2.7-7.4 2.6-16.9 3.1-27.7 2.3-3.1-.2-5-.4-5.8-.7Z"/><path fill="currentColor" d="M34.7 12.9c2.8.1 5.3.9 7.2 2.1-1.4-.4-3-.6-4.6-.5-1.1.1-2.2.2-3.2.5l.6-2.1Z"/></svg></span>':''}${liveCaps.purple===x.name?'<span class="live-cap-badge live-cap-purple" title="Live Purple Cap leader" aria-label="Live Purple Cap leader"><svg viewBox="0 0 48 34" role="img" aria-hidden="true"><path fill="currentColor" d="M7 19.2C7.8 10.7 14.2 5 22.2 5c6.2 0 10.9 3.1 13.2 8.1-2.9-.8-6.3-.7-9.5.2-5.8 1.7-10.5 4.8-18.9 5.9Z"/><path fill="currentColor" d="M8.2 19.1c7.5-.7 12.1-3.4 17.4-5 5.3-1.6 11.7-1.1 16.2 1.1 1.6.8 1.5 2.1-.1 2.7-7.4 2.6-16.9 3.1-27.7 2.3-3.1-.2-5-.4-5.8-.7Z"/><path fill="currentColor" d="M34.7 12.9c2.8.1 5.3.9 7.2 2.1-1.4-.4-3-.6-4.6-.5-1.1.1-2.2.2-3.2.5l.6-2.1Z"/></svg></span>':''}</b></button></td>
+      <td class="align-left standings-player-cell" style="padding-left:12px"><div class="player-chip"><span class="hb-av-click-wrap" title="View Player Profile" onclick="event.stopPropagation();onTournamentAvatarClick(${escJsAttr(x.name)})">${getAvatarHtml(x.name,'team-avatar-sm')}</span><button type="button" class="qi-name-btn" style="min-width:0;flex:1" onclick='openQiPlayerDetail(${JSON.stringify(String(x.name))})' data-qi-name="${String(x.name).replace(/"/g,'&quot;')}"><b class="standings-player-name">${esc(x.name)}${liveCaps.orange===x.name?'<span class="live-cap-badge live-cap-orange" title="Live Orange Cap leader" aria-label="Live Orange Cap leader"><svg viewBox="0 0 48 34" role="img" aria-hidden="true"><path fill="currentColor" d="M7 19.2C7.8 10.7 14.2 5 22.2 5c6.2 0 10.9 3.1 13.2 8.1-2.9-.8-6.3-.7-9.5.2-5.8 1.7-10.5 4.8-18.9 5.9Z"/><path fill="currentColor" d="M8.2 19.1c7.5-.7 12.1-3.4 17.4-5 5.3-1.6 11.7-1.1 16.2 1.1 1.6.8 1.5 2.1-.1 2.7-7.4 2.6-16.9 3.1-27.7 2.3-3.1-.2-5-.4-5.8-.7Z"/><path fill="currentColor" d="M34.7 12.9c2.8.1 5.3.9 7.2 2.1-1.4-.4-3-.6-4.6-.5-1.1.1-2.2.2-3.2.5l.6-2.1Z"/></svg></span>':''}${liveCaps.purple===x.name?'<span class="live-cap-badge live-cap-purple" title="Live Purple Cap leader" aria-label="Live Purple Cap leader"><svg viewBox="0 0 48 34" role="img" aria-hidden="true"><path fill="currentColor" d="M7 19.2C7.8 10.7 14.2 5 22.2 5c6.2 0 10.9 3.1 13.2 8.1-2.9-.8-6.3-.7-9.5.2-5.8 1.7-10.5 4.8-18.9 5.9Z"/><path fill="currentColor" d="M8.2 19.1c7.5-.7 12.1-3.4 17.4-5 5.3-1.6 11.7-1.1 16.2 1.1 1.6.8 1.5 2.1-.1 2.7-7.4 2.6-16.9 3.1-27.7 2.3-3.1-.2-5-.4-5.8-.7Z"/><path fill="currentColor" d="M34.7 12.9c2.8.1 5.3.9 7.2 2.1-1.4-.4-3-.6-4.6-.5-1.1.1-2.2.2-3.2.5l.6-2.1Z"/></svg></span>':''}</b></button></div></td>
       <td>${x.p}</td><td>${x.w}</td><td>${x.t}</td><td>${x.l}</td><td class="bonus-column"><b>${isBonusEnabled(t) ? (x.bp ? ''+x.bp : '0') : 'N/A'}</b></td>
       <td><b style="color:var(--accent)">${x.pts}</b></td>
       <td class="${x.nrr>0?'good':x.nrr<0?'bad':''}">${x.nrr>=0?'+':''}${x.nrr.toFixed(3)}</td>
@@ -11626,7 +12126,7 @@ function renderStandingsTables(t, stage){
     const rem = (stage.fixtures||[]).filter(f=>f&&!f.completed&&(String(f.p1)===String(x.name)||String(f.p2)===String(x.name))).length;
     return `
     <tr>
-      <td class="align-left" style="padding-left:14px"><button type="button" class="qi-name-btn player-chip" onclick='openQiPlayerDetail(${JSON.stringify(String(x.name))})' data-qi-name="${String(x.name).replace(/"/g,'&quot;')}">${getAvatarHtml(x.name,'team-avatar-sm')}<b>${esc(x.name)}</b></button></td>
+      <td class="align-left" style="padding-left:14px"><div class="player-chip"><span class="hb-av-click-wrap" title="View Player Profile" onclick="event.stopPropagation();onTournamentAvatarClick(${escJsAttr(x.name)})">${getAvatarHtml(x.name,'team-avatar-sm')}</span><button type="button" class="qi-name-btn" onclick='openQiPlayerDetail(${JSON.stringify(String(x.name))})' data-qi-name="${String(x.name).replace(/"/g,'&quot;')}"><b>${esc(x.name)}</b></button></div></td>
       <td>${x.p}</td><td>${neutral ? rem : x.rem}</td><td><b style="color:var(--accent)">${x.pts}</b></td><td><b>${neutral ? '—' : x.maxPts}</b></td>
       <td>${neutral ? '—' : x.bestPos}</td><td>${neutral ? '—' : x.worstPos}</td>
       <td>${neutral?'<span class="pill pill-pending">Target Not Set</span>':x.status==='Q'?'<span class="pill pill-done">Qualified (Q)</span>':x.status==='E'?'<span class="pill" style="background:rgba(244,63,94,0.15);color:var(--red)">Eliminated (E)</span>':(x.pct!=null && x.pct!==''?'<span class="pill pill-pending">'+x.pct+'% chance</span>':'<span class="pill pill-pending">In Contention</span>')}</td>
@@ -12386,6 +12886,7 @@ function getTournamentAwardResults(t){
 function renderTournamentCompletion(t){
   const box=document.getElementById('championCompletionContent'),nav=document.getElementById('nav_champion'); if(!box)return;
   const c=getTournamentCompletion(t); if(nav)nav.classList.toggle('hidden',!c.complete);
+  const mChamp=document.getElementById('hbMobileChampionBtn'); if(mChamp){ mChamp.classList.toggle('show', !!c.complete); mChamp.classList.toggle('active', !!c.complete && uiState.viewId==='view_champion'); }
   if(!c.complete){box.innerHTML='<div class="muted" style="padding:20px;text-align:center">🏏 The tournament is still in progress. The Champion screen will appear automatically when the final is completed.</div>';return;}
 
   const awards=getTournamentAwardResults(t), rw=t.rewards||{}, items=rw.items||{};
@@ -12915,7 +13416,7 @@ function renderAwardsAndLeaderboards(t){
     const econ = p.ballsBowled ? ((p.runsConceded / p.ballsBowled) * 6).toFixed(2) : '0.00';
     return `
       <tr>
-        <td class="align-left" style="padding-left:14px"><div class="player-chip">${getAvatarHtml(p.name, 'team-avatar-sm')} <b>${esc(p.name)}</b></div></td>
+        <td class="align-left" style="padding-left:14px"><div class="player-chip"><span class="hb-av-click-wrap" title="View Player Profile" onclick="event.stopPropagation();onTournamentAvatarClick(${escJsAttr(p.name)})">${getAvatarHtml(p.name, 'team-avatar-sm')}</span><button type="button" class="qi-name-btn" onclick="openQiPlayerDetail(${escJsAttr(p.name)})"><b>${esc(p.name)}</b></button></div></td>
         <td data-mvp-col="matches" class="align-center">${p.matches}</td>
         <td data-mvp-col="runs" class="align-center"><b>${p.runs}</b></td>
         <td data-mvp-col="balls" class="align-center">${p.balls}</td>
@@ -13493,14 +13994,38 @@ function submitTestMatchScore(t,target,p1,p2){
   handlePlayoffAdvancement(t,target);
   return true;
 }
+
+function pickOversPreset(val){
+  const inp = document.getElementById('cfgOvers');
+  if(!inp) return;
+  if(val === 'custom'){
+    inp.focus();
+    inp.select?.();
+  } else {
+    inp.value = String(val);
+  }
+  syncOversPresetChips();
+}
+function syncOversPresetChips(){
+  const inp = document.getElementById('cfgOvers');
+  const v = String(inp?.value || '').trim();
+  const presets = ['2','5','10','20','50'];
+  document.querySelectorAll('#cfgOversPresets .hb-ov-chip').forEach(btn => {
+    const ov = btn.getAttribute('data-ov');
+    const isActive = ov === 'custom' ? (v !== '' && !presets.includes(v)) : (ov === v);
+    btn.classList.toggle('active', isActive);
+  });
+}
 function onMatchFormatChange(){
   const fmt=document.getElementById('cfgMatchFormat')?.value||'limited_overs';
   const isTest=fmt==='test_cricket';
   const hint=document.getElementById('testMatchRuleHint'); if(hint) hint.style.display=isTest?'block':'none';
   const overs=document.getElementById('cfgOvers'); const wk=document.getElementById('cfgMaxWickets');
   const oversLabel=document.getElementById('cfgOversLabel');
+  const pres=document.getElementById('cfgOversPresets'); if(pres) pres.style.display=isTest?'none':'flex';
   if(isTest){ if(overs){overs.value=90;overs.disabled=true;} if(wk){wk.value='10';wk.disabled=true;} if(oversLabel) oversLabel.textContent='Overs Per Day'; }
   else { if(overs){overs.disabled=false; if(!overs.value || Number(overs.value)>50) overs.value=5;} if(wk) wk.disabled=false; if(oversLabel) oversLabel.textContent='Overs Per Innings'; }
+  syncOversPresetChips();
   const box=document.getElementById('testCricketScoreBox'); if(box) box.classList.toggle('hidden', !isTest);
   updateScorerLabels();
 }
@@ -14772,34 +15297,64 @@ function getAllDirectoryUsers(){
   });
   return [...map.values()];
 }
+function highlightMatchText(text, q){
+  const s = String(text || '');
+  const cleanQ = String(q || '').trim().toLowerCase();
+  if(!cleanQ) return esc(s);
+  const idx = s.toLowerCase().indexOf(cleanQ);
+  if(idx < 0) return esc(s);
+  return esc(s.slice(0, idx)) + '<mark class="hb-uid-hl">' + esc(s.slice(idx, idx + cleanQ.length)) + '</mark>' + esc(s.slice(idx + cleanQ.length));
+}
+function getUsedUidsInSetup(excludeSelectorAttr, excludeVal){
+  const used = new Set();
+  document.querySelectorAll('#playerSlotEditor input[data-player-userid], #teamRosterEditor input[data-team-player-uid]').forEach(el => {
+    if(excludeSelectorAttr && el.getAttribute(excludeSelectorAttr) === String(excludeVal)) return;
+    const k = canonicalUserIdKey(el.value || '');
+    if(k) used.add(k);
+  });
+  return used;
+}
 function openSlotUidSuggest(idx, rawVal){
   const drop = document.getElementById('hbUidDrop_' + idx);
   const stEl = document.getElementById('hbUidStatus_' + idx);
   if(!drop) return;
   const q = normalizeUserId(rawVal || '').toLowerCase();
+  const used = getUsedUidsInSetup('data-player-userid', idx);
   const users = getAllDirectoryUsers();
   const exact = q ? users.find(u => u.userId.toLowerCase() === q) : null;
   if(stEl){
     if(!q){ stEl.className = 'hb-uid-status'; stEl.innerHTML = ''; }
+    else if(used.has(q)){ stEl.className = 'hb-uid-status warn'; stEl.innerHTML = `⚠️ @${esc(q)} is already linked to another player in this tournament`; }
     else if(exact){ stEl.className = 'hb-uid-status ok'; stEl.innerHTML = `✓ Account recognized: <b>${esc(exact.displayName)}</b> (@${esc(exact.userId)})`; }
     else { stEl.className = 'hb-uid-status warn'; stEl.innerHTML = `⚠️ No registered account matched "@${esc(q)}" yet`; }
   }
-  const hits = users.filter(u => !q || u.userId.toLowerCase().includes(q) || String(u.displayName||'').toLowerCase().includes(q)).slice(0, 6);
+  if(!q){
+    drop.innerHTML = '';
+    drop.classList.remove('open');
+    return;
+  }
+  const hits = users.filter(u => u.userId.toLowerCase().includes(q) || String(u.displayName||'').toLowerCase().includes(q)).slice(0, 6);
   if(!hits.length){
-    drop.innerHTML = '<div class="muted" style="font-size:10.5px;padding:6px 8px">No registered @UserID accounts found.</div>';
+    drop.innerHTML = '<div class="muted" style="font-size:10.5px;padding:6px 8px">No matching @UserID found.</div>';
   } else {
     drop.innerHTML = hits.map(u => {
+      const isUsed = used.has(u.userId.toLowerCase());
       const ini = String(u.displayName || u.userId).slice(0, 2).toUpperCase();
-      return `<button type="button" class="hb-uid-opt" onmousedown="pickSlotUid(${idx}, '${esc(u.userId)}', ${escJsAttr(u.displayName)})">
+      return `<button type="button" class="hb-uid-opt ${isUsed?'used':''}" ${isUsed?'disabled':`onmousedown="pickSlotUid(${idx}, '${esc(u.userId)}', ${escJsAttr(u.displayName)})"`}>
         <span class="hb-search-av" style="width:24px;height:24px;flex-basis:24px;font-size:9.5px">${esc(ini)}</span>
-        <span style="flex:1;min-width:0"><b>${esc(u.displayName)}</b> <span style="color:var(--accent)">@${esc(u.userId)}</span></span>
-        <span style="font-size:9.5px;color:var(--green)">✓</span>
+        <span style="flex:1;min-width:0"><b>${highlightMatchText(u.displayName, q)}</b> <span style="color:var(--accent)">@${highlightMatchText(u.userId, q)}</span></span>
+        <span style="font-size:9.5px;color:${isUsed?'var(--muted)':'var(--green)'}">${isUsed?'Linked':'✓'}</span>
       </button>`;
     }).join('');
   }
   drop.classList.add('open');
 }
 function pickSlotUid(idx, uid, displayName){
+  const used = getUsedUidsInSetup('data-player-userid', idx);
+  if(used.has(canonicalUserIdKey(uid))){
+    showToast('⚠️ @' + uid + ' is already linked to another player in this tournament.', 'error');
+    return;
+  }
   const inp = document.querySelector(`input[data-player-userid="${idx}"]`);
   const drop = document.getElementById('hbUidDrop_' + idx);
   const stEl = document.getElementById('hbUidStatus_' + idx);
@@ -14813,27 +15368,107 @@ function openTeamUidSuggest(keyId, rawVal){
   const stEl = document.getElementById('hbTeamUidStatus_' + keyId);
   if(!drop) return;
   const q = normalizeUserId(rawVal || '').toLowerCase();
+  const used = getUsedUidsInSetup('data-team-player-uid', keyId);
   const users = getAllDirectoryUsers();
   const exact = q ? users.find(u => u.userId.toLowerCase() === q) : null;
   if(stEl){
     if(!q){ stEl.className = 'hb-uid-status'; stEl.innerHTML = ''; }
+    else if(used.has(q)){ stEl.className = 'hb-uid-status warn'; stEl.innerHTML = `⚠️ @${esc(q)} is already linked to another player`; }
     else if(exact){ stEl.className = 'hb-uid-status ok'; stEl.innerHTML = `✓ Recognized: <b>${esc(exact.displayName)}</b> (@${esc(exact.userId)})`; }
     else { stEl.className = 'hb-uid-status warn'; stEl.innerHTML = `⚠️ No account matched "@${esc(q)}"`; }
   }
-  const hits = users.filter(u => !q || u.userId.toLowerCase().includes(q) || String(u.displayName||'').toLowerCase().includes(q)).slice(0, 6);
+  if(!q){
+    drop.innerHTML = '';
+    drop.classList.remove('open');
+    return;
+  }
+  const hits = users.filter(u => u.userId.toLowerCase().includes(q) || String(u.displayName||'').toLowerCase().includes(q)).slice(0, 6);
   if(!hits.length){
-    drop.innerHTML = '<div class="muted" style="font-size:10.5px;padding:6px 8px">No registered @UserID accounts found.</div>';
+    drop.innerHTML = '<div class="muted" style="font-size:10.5px;padding:6px 8px">No matching @UserID found.</div>';
   } else {
     drop.innerHTML = hits.map(u => {
+      const isUsed = used.has(u.userId.toLowerCase());
       const ini = String(u.displayName || u.userId).slice(0, 2).toUpperCase();
-      return `<button type="button" class="hb-uid-opt" onmousedown="pickTeamUid('${esc(keyId)}', '${esc(u.userId)}', ${escJsAttr(u.displayName)})">
+      return `<button type="button" class="hb-uid-opt ${isUsed?'used':''}" ${isUsed?'disabled':`onmousedown="pickTeamUid('${esc(keyId)}', '${esc(u.userId)}', ${escJsAttr(u.displayName)})"`}>
         <span class="hb-search-av" style="width:22px;height:22px;flex-basis:22px;font-size:9px">${esc(ini)}</span>
-        <span style="flex:1;min-width:0"><b>${esc(u.displayName)}</b> <span style="color:var(--accent)">@${esc(u.userId)}</span></span>
-        <span style="font-size:9.5px;color:var(--green)">✓</span>
+        <span style="flex:1;min-width:0"><b>${highlightMatchText(u.displayName, q)}</b> <span style="color:var(--accent)">@${highlightMatchText(u.userId, q)}</span></span>
+        <span style="font-size:9.5px;color:${isUsed?'var(--muted)':'var(--green)'}">${isUsed?'Linked':'✓'}</span>
       </button>`;
     }).join('');
   }
   drop.classList.add('open');
+}
+function openAddPlayerSearchDrop(rawVal){
+  const drop = document.getElementById('hbAddPlayerSearchDrop');
+  if(!drop) return;
+  const q = String(rawVal || '').trim().replace(/^@+/, '').toLowerCase();
+  if(!q){ drop.innerHTML=''; drop.classList.remove('open'); return; }
+  const used = getUsedUidsInSetup(null, null);
+  const hits = getAllDirectoryUsers().filter(u => u.userId.toLowerCase().includes(q) || String(u.displayName||'').toLowerCase().includes(q)).slice(0, 7);
+  if(!hits.length){
+    drop.innerHTML = '<div class="muted" style="font-size:10.5px;padding:6px 8px">No registered @UserID found. Tap <b>＋ Manual</b> to add by name.</div>';
+  } else {
+    drop.innerHTML = hits.map(u => {
+      const isUsed = used.has(u.userId.toLowerCase());
+      const ini = String(u.displayName || u.userId).slice(0, 2).toUpperCase();
+      return `<button type="button" class="hb-uid-opt ${isUsed?'used':''}" ${isUsed?'disabled':`onmousedown="addRegisteredPlayerSlot('${esc(u.userId)}', ${escJsAttr(u.displayName)})"`}>
+        <span class="hb-search-av" style="width:24px;height:24px;flex-basis:24px;font-size:9.5px">${esc(ini)}</span>
+        <span style="flex:1;min-width:0"><b>${highlightMatchText(u.displayName, q)}</b> <span style="color:var(--accent)">@${highlightMatchText(u.userId, q)}</span></span>
+        <span style="font-size:10px;font-weight:800;color:${isUsed?'var(--muted)':'var(--green)'}">${isUsed?'Added':'＋ Add'}</span>
+      </button>`;
+    }).join('');
+  }
+  drop.classList.add('open');
+}
+function addRegisteredPlayerSlot(uid, displayName){
+  const curNames = getSlotPlayers();
+  const curLinks = getSlotPlayerLinks();
+  if(Object.values(curLinks).some(v => canonicalUserIdKey(v) === canonicalUserIdKey(uid))){
+    showToast('⚠️ @' + uid + ' is already added.', 'error');
+    return;
+  }
+  const cleanName = String(displayName || uid).trim().slice(0, 28);
+  curNames.push(cleanName);
+  renderPlayerSlots(curNames);
+  const editor = document.getElementById('playerSlotEditor');
+  if(editor){
+    editor.querySelectorAll('.player-slot').forEach((row, idx) => {
+      const nEl = row.querySelector('input[data-player-slot]');
+      const uEl = row.querySelector('input[data-player-userid]');
+      const nm = String(nEl?.value || '').trim();
+      if(uEl && curLinks[nm]) uEl.value = curLinks[nm];
+      if(idx === curNames.length - 1 && uEl){
+        uEl.value = uid;
+        const stEl = document.getElementById('hbUidStatus_' + idx);
+        if(stEl){ stEl.className = 'hb-uid-status ok'; stEl.innerHTML = `✓ Linked via search: @${esc(uid)}`; }
+      }
+    });
+  }
+  const sIn = document.getElementById('hbAddPlayerSearchIn'); if(sIn) sIn.value = '';
+  document.getElementById('hbAddPlayerSearchDrop')?.classList.remove('open');
+  showToast('✅ Added ' + cleanName + ' (@' + uid + ')', 'success');
+}
+function addManualPlayerSlotQuick(){
+  const sIn = document.getElementById('hbAddPlayerSearchIn');
+  const typed = String(sIn?.value || '').trim();
+  const curNames = getSlotPlayers();
+  const curLinks = getSlotPlayerLinks();
+  const newName = typed || ('Player ' + (curNames.length + 1));
+  curNames.push(newName);
+  renderPlayerSlots(curNames);
+  const editor = document.getElementById('playerSlotEditor');
+  if(editor){
+    editor.querySelectorAll('.player-slot').forEach(row => {
+      const nEl = row.querySelector('input[data-player-slot]');
+      const uEl = row.querySelector('input[data-player-userid]');
+      const nm = String(nEl?.value || '').trim();
+      if(uEl && curLinks[nm]) uEl.value = curLinks[nm];
+    });
+    const lastIn = editor.querySelector(`input[data-player-slot="${curNames.length - 1}"]`);
+    if(lastIn && !typed){ lastIn.focus(); lastIn.select?.(); }
+  }
+  if(sIn) sIn.value = '';
+  document.getElementById('hbAddPlayerSearchDrop')?.classList.remove('open');
 }
 function pickTeamUid(keyId, uid, displayName){
   const inp = document.querySelector(`input[data-team-player-uid="${keyId}"]`);
@@ -14876,7 +15511,11 @@ async function confirmStatLinkInvite(tid, slotName){
   if(!acc || !t || !t.pendingLinkInvites || !t.pendingLinkInvites[slotName]) return;
   const inv = t.pendingLinkInvites[slotName];
   t.playerLinks = t.playerLinks || {};
-  t.playerLinks[slotName] = normalizeUserId(inv.userId);
+  const cleanConfirmUid = normalizeUserId(inv.userId);
+  Object.keys(t.playerLinks).forEach(k => {
+    if(k !== slotName && canonicalUserIdKey(t.playerLinks[k]) === canonicalUserIdKey(cleanConfirmUid)) delete t.playerLinks[k];
+  });
+  t.playerLinks[slotName] = cleanConfirmUid;
   delete t.pendingLinkInvites[slotName];
   try{
     window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db));
@@ -15034,8 +15673,22 @@ function updateActiveTournamentDetails(){
   const linkTargets = isTeamT ? teamLinkData.allNames : newPlayers;
   const curOrgAcc = (typeof hsGetSession === 'function') ? hsGetSession() : null;
   const myOwnUidKey = canonicalUserIdKey(curOrgAcc?.userId);
+  const dupUidSeen = new Map();
+  for(const nm of linkTargets){
+    const uid = newPlayerLinks[nm] || '';
+    const uk = canonicalUserIdKey(uid);
+    if(!uk) continue;
+    if(dupUidSeen.has(uk)){
+      alert(`Duplicate @UserID: @${uid} cannot be linked to both "${dupUidSeen.get(uk)}" and "${nm}". Please remove one before saving.`);
+      return;
+    }
+    dupUidSeen.set(uk, nm);
+  }
   t.playerLinks = t.playerLinks || {};
   t.pendingLinkInvites = t.pendingLinkInvites || {};
+  const activeTargetSet = new Set(linkTargets);
+  Object.keys(t.playerLinks).forEach(k => { if(!activeTargetSet.has(k)) delete t.playerLinks[k]; });
+  Object.keys(t.pendingLinkInvites).forEach(k => { if(!activeTargetSet.has(k)) delete t.pendingLinkInvites[k]; });
   let sentVerifyCount = 0;
   linkTargets.forEach(nm => {
     const enteredUid = newPlayerLinks[nm] || '';
@@ -16454,9 +17107,11 @@ window.addEventListener('pagehide', ()=>{
         try {
           if (!__fbReady) initFirebaseAuth();
           if (__fbAuth && !__fbAuth.currentUser) {
-            await fbLoginEmail(contact, pass).catch(()=>{});
+            await fbLoginEmail(contact, pass);
           }
-        } catch (e) {}
+        } catch (fbErr) {
+          console.warn('Cloud sign-in notice:', fbErr);
+        }
       }
       hsSaveSession(localAcc.id);
       showToast('Welcome back, ' + (localAcc.name || contact.split('@')[0]) + '!', 'success');
@@ -16610,12 +17265,17 @@ window.addEventListener('pagehide', ()=>{
       const user = cred.user;
       const id = 'fb_' + user.uid;
       db.accounts = db.accounts || {};
+      const prevG = db.accounts[id] || {};
       db.accounts[id] = {
+        ...prevG,
         id,
         contact: user.email || user.uid,
-        name: user.displayName || (user.email ? user.email.split('@')[0] : 'Organiser'),
+        name: prevG.name || user.displayName || (user.email ? user.email.split('@')[0] : 'Organiser'),
+        userId: prevG.userIdLocked ? prevG.userId : (prevG.userId || ''),
+        userIdLocked: !!prevG.userIdLocked,
+        emailVerified: true,
         uid: user.uid,
-        createdAt: Date.now()
+        createdAt: prevG.createdAt || Date.now()
       };
       hsSaveSession(id);
       showToast('Signed in with Google!', 'success');
@@ -16946,7 +17606,29 @@ function createTestTournamentFromDev() {
     window.__hsSearchQuery = String(val || '');
     renderHomeSearchResults();
   }
-  function openPublicPlayerProfile(rawUid, fallbackName){
+  function getEffectiveViewerPrivacy(targetUid, viewerAcc){
+    const key = canonicalUserIdKey(targetUid);
+    const dirRec = (db.userDirectory && db.userDirectory[key]) || null;
+    const accRec = Object.values(db.accounts || {}).find(a => a && canonicalUserIdKey(a.userId) === key) || null;
+    const isMe = viewerAcc && canonicalUserIdKey(viewerAcc.userId) === key;
+    if(isMe) return { record:true, battingBowling:true, awards:true, history:true, audience:'self' };
+    const priv = resolveUserPrivacy(dirRec?.privacy || accRec?.privacy);
+    const rel = getFriendRelation(viewerAcc, targetUid);
+    if(rel === 'friend') return { ...priv.friends, audience:'friends' };
+    return { ...priv.public, audience:'public' };
+  }
+  function onTournamentAvatarClick(playerName){
+    const t = getActiveTournament();
+    if(!t) return;
+    const links = t.playerLinks || {};
+    const linkedUid = links[playerName] || Object.entries(links).find(([k]) => k.toLowerCase() === String(playerName||'').trim().toLowerCase())?.[1] || '';
+    if(!linkedUid){
+      showToast('👤 ' + playerName + ' has not linked a HuBix Play @UserID profile yet.', 'info');
+      return;
+    }
+    openQuickPlayerPopup(linkedUid, playerName);
+  }
+  function openQuickPlayerPopup(rawUid, fallbackName){
     const modal = document.getElementById('publicPlayerModal');
     const body = document.getElementById('publicPlayerModalBody');
     if(!modal || !body) return;
@@ -16956,45 +17638,64 @@ function createTestTournamentFromDev() {
     const displayName = hit?.displayName || fallbackName || clean;
     const fakeAcc = { userId: hit?.userId || clean, name: displayName };
     const cr = computeUserCareerRecord(fakeAcc, 'all');
-    const sr = cr.balls ? ((cr.runs / cr.balls) * 100).toFixed(1) : '0.0';
-    const econ = cr.ballsBowled ? ((cr.runsConceded / cr.ballsBowled) * 6).toFixed(2) : '0.00';
-    const winPct = cr.matches ? Math.round((cr.wins / cr.matches) * 100) : 0;
     const me = hsGetSession();
     const isMe = me && canonicalUserIdKey(me.userId) === canonicalUserIdKey(clean);
     const rel = getFriendRelation(me, clean);
+    const perm = getEffectiveViewerPrivacy(clean, me);
     let actHtml = '';
     if(!isMe && clean){
-      if(rel === 'friend') actHtml = `<button type="button" class="btn btn-danger btn-sm" onclick="removeFriendByUserId('${esc(clean)}');closePublicPlayerModal()">Remove Friend</button>`;
+      if(rel === 'friend') actHtml = `<span class="pill pill-done" style="font-size:10.5px">✓ Friends</span>`;
       else if(rel === 'sent') actHtml = `<button type="button" class="btn btn-secondary btn-sm" onclick="cancelFriendRequest('${esc(clean)}');closePublicPlayerModal()">⏳ Cancel Request</button>`;
       else if(rel === 'incoming') actHtml = `<button type="button" class="btn btn-success btn-sm" onclick="acceptFriendRequest('${esc(clean)}');closePublicPlayerModal()">✅ Accept Request</button>`;
       else actHtml = `<button type="button" class="btn btn-primary btn-sm" onclick="sendFriendRequestTo('${esc(clean)}', ${escJsAttr(displayName)});closePublicPlayerModal()">＋ Send Friend Request</button>`;
     }
     const ini = String(displayName || 'P').slice(0,2).toUpperCase();
     body.innerHTML = `
-      <div style="text-align:center;margin-bottom:12px">
-        <div class="hb-search-av" style="width:54px;height:54px;font-size:19px;margin:0 auto 8px">${esc(ini)}</div>
-        <div style="font-size:18px;font-weight:900">${esc(displayName)}</div>
-        <div style="font-size:12px;color:var(--accent);font-weight:800">@${esc(fakeAcc.userId)} ${hit?.verified ? '· ✅ Verified' : ''}</div>
-        ${actHtml ? `<div style="margin-top:10px">${actHtml}</div>` : ''}
+      <div style="text-align:center;margin-bottom:10px">
+        <div class="hb-search-av" style="width:48px;height:48px;font-size:17px;margin:0 auto 6px">${esc(ini)}</div>
+        <div style="font-size:16.5px;font-weight:900">${esc(displayName)}</div>
+        <div style="font-size:11.5px;color:var(--accent);font-weight:800">@${esc(fakeAcc.userId)} ${hit?.verified ? '· ✅ Verified' : ''}</div>
+        ${actHtml ? `<div style="margin-top:8px">${actHtml}</div>` : ''}
       </div>
-      <div class="hb-record-strip">
-        <div class="hb-rec-pill"><span>Matches</span><b>${cr.matches}</b></div>
-        <div class="hb-rec-pill"><span>Wins</span><b style="color:var(--green)">${cr.wins}</b></div>
-        <div class="hb-rec-pill"><span>Losses</span><b style="color:var(--red)">${cr.losses}</b></div>
-        <div class="hb-rec-pill"><span>Win %</span><b>${winPct}%</b></div>
+      ${perm.record ? `<div class="hb-record-strip" style="margin-bottom:8px">
+        <div class="hb-rec-pill"><span>Matches</span><b>${fmtCompletedLiveCount(cr.completed.matches, cr.live.matches)}</b></div>
+        <div class="hb-rec-pill"><span>Wins</span><b style="color:var(--green)">${fmtCompletedLiveCount(cr.completed.wins, cr.live.wins)}</b></div>
+        <div class="hb-rec-pill"><span>Losses</span><b style="color:var(--red)">${fmtCompletedLiveCount(cr.completed.losses, cr.live.losses)}</b></div>
+        <div class="hb-rec-pill"><span>Win %</span><b>${cr.completed.matches?Math.round((cr.completed.wins/cr.completed.matches)*100):0}%</b></div>
+      </div>` : `<div class="hb-locked-stat-card">🔒 Match record hidden by player privacy</div>`}
+      ${perm.battingBowling ? `<div class="statgrid" style="margin:0 0 10px">
+        <div class="stat"><span>Runs</span><b>${fmtCompletedLiveCount(cr.completed.runs, cr.live.runs)}</b></div>
+        <div class="stat"><span>Wickets</span><b>${fmtCompletedLiveCount(cr.completed.wickets, cr.live.wickets)}</b></div>
+        ${perm.awards ? `<div class="stat"><span>Titles</span><b>${cr.titles}</b></div>` : ''}
+      </div>` : ''}
+      <div style="text-align:center;margin-top:6px">
+        <button type="button" class="btn btn-primary btn-sm" style="width:100%;justify-content:center" onclick="closePublicPlayerModal();openPublicPlayerProfile('${esc(fakeAcc.userId)}', ${escJsAttr(displayName)})">View Full Profile Page →</button>
       </div>
-      <div class="statgrid" style="margin:0 0 10px">
-        <div class="stat"><span>Runs</span><b>${cr.runs}</b></div>
-        <div class="stat"><span>Wickets</span><b>${cr.wickets}</b></div>
-        <div class="stat"><span>SR</span><b>${sr}</b></div>
-        <div class="stat"><span>Econ</span><b>${econ}</b></div>
-        <div class="stat"><span>Titles</span><b>${cr.titles}</b></div>
-        <div class="stat"><span>MVP Pts</span><b>${cr.mvp}</b></div>
-      </div>
-      ${cr.awardsWon.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:8px">${cr.awardsWon.map(a=>`<span class="hb-award-chip">${esc(a.badge)} · ${esc(a.tourney)}</span>`).join('')}</div>` : ''}
-      ${cr.history.length ? `<div style="border-top:1px solid var(--card-border);padding-top:8px;text-align:left"><div class="muted" style="font-size:10px;font-weight:800;text-transform:uppercase;margin-bottom:4px">Tournaments Played (${cr.history.length})</div>${cr.history.slice(0,4).map(h=>`<div style="font-size:11.5px;padding:3px 0;display:flex;justify-content:space-between;gap:8px"><span>🏆 ${esc(h.name)}</span><span class="muted">${h.wins}W-${h.losses}L · ${h.runs}R · ${h.wickets}W</span></div>`).join('')}</div>` : '<div class="muted" style="text-align:center;font-size:11px">No verified tournaments linked to @' + esc(fakeAcc.userId) + ' yet.</div>'}
     `;
     modal.classList.add('show');
+  }
+  function openPublicPlayerProfile(rawUid, fallbackName){
+    const clean = normalizeUserId(rawUid || '');
+    if(!clean) return;
+    window.__hbProfilePrevPanel = document.body.classList.contains('home-hub') ? (window.__hsPanel || 'menu') : 'tournament_return';
+    window.__hbViewingProfileUid = clean;
+    window.__hbViewingProfileName = fallbackName || clean;
+    document.getElementById('hsSearchResults')?.classList.remove('open');
+    closePublicPlayerModal();
+    if(!document.body.classList.contains('home-hub')){
+      window.__hbReturnToTid = selectedTournamentId || db.activeId || null;
+      showHomeHub();
+    }
+    hsNav('player_profile');
+  }
+  function exitPublicPlayerProfilePage(){
+    if(window.__hbProfilePrevPanel === 'tournament_return' && window.__hbReturnToTid){
+      const tid = window.__hbReturnToTid;
+      window.__hbReturnToTid = null;
+      openTournamentFromHome(tid);
+      return;
+    }
+    hsNav(window.__hbProfilePrevPanel || 'menu');
   }
   function closePublicPlayerModal(){
     document.getElementById('publicPlayerModal')?.classList.remove('show');
@@ -17242,13 +17943,6 @@ function createTestTournamentFromDev() {
           await __fbAuth.authStateReady();
           if(__fbAuth.currentUser) return __fbAuth.currentUser;
         }
-        const acc = (typeof hsGetSession === 'function') ? hsGetSession() : null;
-        if(acc && acc.contact && acc.passHash){
-          try{
-            const cred = await __fbAuth.signInWithEmailAndPassword(String(acc.contact).trim(), String(acc.passHash));
-            if(cred && cred.user) return cred.user;
-          }catch(_e){}
-        }
       }
     }catch(_e){}
     return __fbUser || (__fbAuth && __fbAuth.currentUser) || null;
@@ -17256,15 +17950,19 @@ function createTestTournamentFromDev() {
   async function fbSocialWrite(path, method, payload){
     const opts = { method };
     if(payload !== undefined){ opts.headers = {'Content-Type':'application/json'}; opts.body = JSON.stringify(payload); }
-    await ensureFirebaseUserForSocial();
+    const fbUser = await ensureFirebaseUserForSocial();
+    if(!fbUser){
+      const err = new Error('Please Sign In with Google/Email to sync with cloud');
+      err.needAuth = true;
+      throw err;
+    }
     let res = await fetch(await getAuthedFirebaseUrl(path, false), opts);
     if(res.status === 401){
-      await ensureFirebaseUserForSocial();
       res = await fetch(await getAuthedFirebaseUrl(path, true), opts);
     }
-    if(res.status === 401){
-      const err = new Error('Sign in with your account to send friend requests (401)');
-      err.status = 401;
+    if(res.status === 401 || res.status === 403){
+      const err = new Error('Cloud permission blocked (' + res.status + '). Check Firebase Database Rules.');
+      err.status = res.status;
       throw err;
     }
     if(!res.ok) throw new Error('HTTP ' + res.status);
@@ -17291,7 +17989,7 @@ function createTestTournamentFromDev() {
       try{ window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(_){}
       refreshHbNotifBadge();
       if(!silent && document.body.classList.contains('home-hub')){
-        if(window.__hsPanel === 'myspace') renderHomeHub();
+        if(window.__hsPanel === 'myspace' || window.__hsPanel === 'friends_page') renderHomeHub();
         else if(window.__hsSearchQuery) renderHomeSearchResults();
       }
     }catch(e){}
@@ -17339,14 +18037,13 @@ function createTestTournamentFromDev() {
     try{
       await fbSocialWrite('friendRequests/' + encodeURIComponent(reqId), 'PUT', reqObj);
     }catch(e){
-      const errTxt = (e && e.status === 401) ? 'Please Sign In with your account first to sync friend requests (401)' : ('Could not sync friend request (' + (e && e.message ? e.message : 'offline') + ')');
-      showToast('⚠️ ' + errTxt, 'error');
-      if(e && e.status === 401) openAuthPopup('login');
+      showToast('⚠️ ' + (e && e.message ? e.message : 'Could not sync friend request'), 'error');
+      if(e && e.needAuth) openAuthPopup('login');
       return;
     }
     showToast('📩 Friend request sent to @' + (hit.userId || clean) + '!', 'success');
     if(window.__hsSearchQuery) renderHomeSearchResults();
-    if(window.__hsPanel === 'myspace') renderHomeHub();
+    if(window.__hsPanel === 'myspace' || window.__hsPanel === 'friends_page') renderHomeHub();
   }
   async function addFriendByUserId(){
     const acc = hsGetSession();
@@ -17428,7 +18125,7 @@ function createTestTournamentFromDev() {
     try{ await Promise.all(toDel.map(k => fbSocialWrite('friendRequests/' + encodeURIComponent(k), 'DELETE'))); }catch(e){}
     showToast('Cancelled request to @' + toUid, 'info');
     if(window.__hsSearchQuery) renderHomeSearchResults();
-    if(window.__hsPanel === 'myspace') renderHomeHub();
+    if(window.__hsPanel === 'myspace' || window.__hsPanel === 'friends_page') renderHomeHub();
   }
   async function removeFriendByUserId(uid){
     const acc = hsGetSession(); if(!acc) return;
@@ -17451,7 +18148,7 @@ function createTestTournamentFromDev() {
       ]);
     }catch(e){}
     showToast('Removed @' + uid + ' from Friends', 'info');
-    hsNav('myspace');
+    if(window.__hsPanel==='friends_page') renderHomeHub(); else hsNav('myspace');
   }
 
   function buildHbNotifications(){
@@ -17756,10 +18453,24 @@ function createTestTournamentFromDev() {
     let activeKey = 'menu';
     if(panel === 'community' || panel === 'community_detail') activeKey = 'community';
     else if(panel === 'groups' || panel === 'group_detail') activeKey = 'groups';
-    else if(panel === 'myspace' || panel === 'my_tournaments' || panel === 'career' || panel === 'devtools' || panel === 'vault' || panel === 'recovery') activeKey = 'myspace';
-    document.querySelectorAll('#hubixHomeDock .hb-hdock-btn, #hbDesktopHomeNav .hb-dnav-btn').forEach(b=>{
+    else if(panel === 'myspace' || panel === 'friends_page' || panel === 'my_tournaments' || panel === 'career' || panel === 'devtools' || panel === 'vault' || panel === 'recovery') activeKey = 'myspace';
+    document.querySelectorAll('#hbDesktopHomeNav .hb-dnav-btn').forEach(b=>{
       b.classList.toggle('active', b.getAttribute('data-hpanel') === activeKey);
     });
+    if(typeof window.syncHomeLiquidDock === 'function'){
+      requestAnimationFrame(()=>window.syncHomeLiquidDock(activeKey));
+    }
+  }
+  function togglePrivacySetting(audience, field, checked){
+    const acc = hsGetSession(); if(!acc) return;
+    acc.privacy = resolveUserPrivacy(acc.privacy);
+    if(acc.privacy[audience]) acc.privacy[audience][field] = !!checked;
+    try{
+      window.__safeStorage.setItem(APEX_AUTH_PROFILE_KEY, JSON.stringify(acc));
+      window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db));
+      if(acc.userId) syncUserDirectoryEntry(acc);
+    }catch(e){}
+    showToast('🔒 Privacy updated', 'success');
   }
 
   function renderHomeHub() {
@@ -18177,24 +18888,29 @@ function createTestTournamentFromDev() {
         const msTab = window.__hbMySpaceTab || 'overview';
         const cEnv = window.__careerEnvFilter || 'all';
         const cr = computeUserCareerRecord(acc, cEnv);
-        const sr = cr.balls ? ((cr.runs / cr.balls) * 100).toFixed(1) : '0.0';
-        const econ = cr.ballsBowled ? ((cr.runsConceded / cr.ballsBowled) * 6).toFixed(2) : '0.00';
-        const winPct = cr.matches ? Math.round((cr.wins / cr.matches) * 100) : 0;
+        const compSR = cr.completed.balls ? ((cr.completed.runs / cr.completed.balls) * 100).toFixed(1) : '0.0';
+        const liveSR = cr.balls ? ((cr.runs / cr.balls) * 100).toFixed(1) : '0.0';
+        const compEcon = cr.completed.ballsBowled ? ((cr.completed.runsConceded / cr.completed.ballsBowled) * 6).toFixed(2) : '0.00';
+        const liveEcon = cr.ballsBowled ? ((cr.runsConceded / cr.ballsBowled) * 6).toFixed(2) : '0.00';
+        const compWinPct = cr.completed.matches ? Math.round((cr.completed.wins / cr.completed.matches) * 100) : 0;
+        const liveWinPct = cr.matches ? Math.round((cr.wins / cr.matches) * 100) : 0;
+        const hasLiveStats = cr.live.tournamentsPlayed > 0;
         const myOwned = Object.entries(db.tournaments || {}).filter(([id, tt]) => (!isTestTournament(tt)||developerMode) && getTournamentHomeBucket(tt)!=='archive' && isUserTournamentOwnerOrCoOwner(tt, acc));
         const myFriends = getMyFriends(acc);
-        const myGroups = allGroups.filter(g => g && g.type !== 'tournament' && (g.ownerId === acc.id || (g.participants||[]).some(p => String(p).toLowerCase() === String(acc.name||'').toLowerCase())));
+        const myGroups = allGroups.filter(g => g && g.type !== 'tournament' && (g.ownerId === acc.id || (g.members||[]).some(m => canonicalUserIdKey(m.userId) === canonicalUserIdKey(acc.userId)) || (g.participants||[]).some(p => String(p).toLowerCase() === String(acc.name||'').toLowerCase())));
         const incFriendReqs = getIncomingFriendRequests(acc);
         const sentFriendReqs = getSentFriendRequests(acc);
+        window.__hbFoldState = window.__hbFoldState || {};
 
         body += `
           <div class="hb-page-head">
             <div><h2>✨ My Space</h2><p>${esc(acc.name||'Player')} ${acc.userId ? '• @'+esc(acc.userId) : ''}</p></div>
             <button type="button" class="btn btn-primary btn-sm" onclick="openCreateTournamentFromHome()">＋ Host Cup</button>
           </div>
-          <div class="hb-subtabs">
-            <button type="button" class="hb-subtab ${msTab==='overview'?'active':''}" onclick="window.__hbMySpaceTab='overview';renderHomeHub()">📊 Stats &amp; Awards</button>
-            <button type="button" class="hb-subtab ${msTab==='tournaments'?'active':''}" onclick="window.__hbMySpaceTab='tournaments';renderHomeHub()">🏆 Tournaments (${myOwned.length + cr.history.length})</button>
-            <button type="button" class="hb-subtab ${msTab==='social'?'active':''}" onclick="window.__hbMySpaceTab='social';renderHomeHub();fetchFriendDataCloud(false)">🤝 Friends &amp; Clubs${incFriendReqs.length?' ('+incFriendReqs.length+')':''}</button>
+          <div class="hb-subtabs hb-myspace-tabs">
+            <button type="button" class="hb-subtab ${msTab==='overview'?'active':''}" onclick="window.__hbMySpaceTab='overview';renderHomeHub()">📊 Stats</button>
+            <button type="button" class="hb-subtab ${msTab==='tournaments'?'active':''}" onclick="window.__hbMySpaceTab='tournaments';renderHomeHub()">🏆 Cups (${myOwned.length + cr.history.length})</button>
+            <button type="button" class="hb-subtab ${msTab==='social'?'active':''}" onclick="window.__hbMySpaceTab='social';renderHomeHub();fetchFriendDataCloud(false)">🤝 Social${incFriendReqs.length?' ('+incFriendReqs.length+')':''}</button>
             <button type="button" class="hb-subtab ${msTab==='settings'?'active':''}" onclick="window.__hbMySpaceTab='settings';renderHomeHub()">⚙️ Options</button>
           </div>`;
 
@@ -18228,23 +18944,27 @@ function createTestTournamentFromDev() {
               <button type="button" class="hb-subtab ${cEnv==='real_life'?'active':''}" style="flex:1;text-align:center" onclick="window.__careerEnvFilter='real_life';renderHomeHub()">🏏 Real-Life</button>
             </div>
             <div class="hs-card" style="margin-bottom:10px">
-              <div class="hs-card-title" style="margin-bottom:8px">📈 Match Results Record</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                <div class="hs-card-title">📈 Match Results Record</div>
+                <button type="button" class="hb-info-dot-btn" title="Stats legend" onclick="document.getElementById('hbCareerLiveTip')?.classList.toggle('open')">i</button>
+              </div>
+              <div id="hbCareerLiveTip" class="hb-info-tip-box">Main numbers show <b>Completed</b> tournaments. Colored <b>+N*</b> numbers show active <b>Live</b> tournament progress and merge into your official total once each tournament completes.</div>
               <div class="hb-record-strip">
-                <div class="hb-rec-pill"><span>Matches</span><b>${cr.matches}</b></div>
-                <div class="hb-rec-pill"><span>Wins</span><b style="color:var(--green)">${cr.wins}</b></div>
-                <div class="hb-rec-pill"><span>Losses</span><b style="color:var(--red)">${cr.losses}</b></div>
+                <div class="hb-rec-pill"><span>Matches</span><b>${fmtCompletedLiveCount(cr.completed.matches, cr.live.matches)}</b></div>
+                <div class="hb-rec-pill"><span>Wins</span><b style="color:var(--green)">${fmtCompletedLiveCount(cr.completed.wins, cr.live.wins)}</b></div>
+                <div class="hb-rec-pill"><span>Losses</span><b style="color:var(--red)">${fmtCompletedLiveCount(cr.completed.losses, cr.live.losses)}</b></div>
                 <div class="hb-rec-pill"><span>Ties / NR</span><b>${cr.ties}/${cr.nr}</b></div>
               </div>
               <div class="statgrid" style="margin:0">
-                <div class="stat"><span>Win Rate</span><b>${winPct}%</b></div>
-                <div class="stat"><span>Cups Played</span><b>${cr.tournamentsPlayed}</b></div>
+                <div class="stat"><span>Win Rate</span><b>${compWinPct}%</b>${hasLiveStats?`<span class="hb-live-rate-sub">Live: ${liveWinPct}%*</span>`:''}</div>
+                <div class="stat"><span>Cups Played</span><b>${fmtCompletedLiveCount(cr.completed.tournamentsPlayed, cr.live.tournamentsPlayed)}</b></div>
                 <div class="stat"><span>Titles Won</span><b>${cr.titles}</b></div>
-                <div class="stat"><span>Runs</span><b>${cr.runs}</b></div>
-                <div class="stat"><span>Wickets</span><b>${cr.wickets}</b></div>
+                <div class="stat"><span>Runs</span><b>${fmtCompletedLiveCount(cr.completed.runs, cr.live.runs)}</b></div>
+                <div class="stat"><span>Wickets</span><b>${fmtCompletedLiveCount(cr.completed.wickets, cr.live.wickets)}</b></div>
                 <div class="stat"><span>4s / 6s</span><b>${cr.fours}/${cr.sixes}</b></div>
-                <div class="stat"><span>Strike Rate</span><b>${sr}</b></div>
-                <div class="stat"><span>Economy</span><b>${econ}</b></div>
-                <div class="stat"><span>MVP Pts</span><b>${cr.mvp}</b></div>
+                <div class="stat"><span>Strike Rate</span><b>${compSR}</b>${hasLiveStats?`<span class="hb-live-rate-sub">Live: ${liveSR}*</span>`:''}</div>
+                <div class="stat"><span>Economy</span><b>${compEcon}</b>${hasLiveStats?`<span class="hb-live-rate-sub">Live: ${liveEcon}*</span>`:''}</div>
+                <div class="stat"><span>MVP Pts</span><b>${fmtCompletedLiveCount(cr.completed.mvp, cr.live.mvp)}</b></div>
               </div>
             </div>
             <div class="hs-card">
@@ -18255,85 +18975,87 @@ function createTestTournamentFromDev() {
             </div>`;
         }
         else if(msTab === 'tournaments'){
+          const hostedOpen = !!window.__hbFoldState.hosted;
+          const playedOpen = !!window.__hbFoldState.played;
           body += `
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
               <button type="button" class="btn btn-primary btn-sm" onclick="openCreateTournamentFromHome()">＋ Create New Tournament</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="openManageTournamentFromHome()">🔑 Unlock Any by PIN</button>
             </div>
-            <div class="hs-section-label">Hosted / Managed by You (${myOwned.length})</div>
-            ${myOwned.length ? listHtml(myOwned, 'live') : '<div class="hs-empty">0 hosted tournaments yet.</div>'}
-            <div class="hs-section-label">Participated Tournaments &amp; Results (${cr.history.length})</div>
-            ${cr.history.length ? '<div class="hs-list">' + cr.history.map(h => `
-              <div class="hs-card" onclick="openTournamentFromHome('${esc(h.id)}')" style="cursor:pointer">
-                <div class="hs-card-title">${esc(h.name)} ${h.champion ? '<span class="hs-badge">🏆 WON</span>' : ''}</div>
-                <div class="hs-card-meta">${h.wins}W · ${h.losses}L · ${h.ties}T · ${h.runs} runs · ${h.wickets} wkts · ${h.mvp} MVP pts</div>
-              </div>`).join('') + '</div>' : '<div class="hs-empty">No linked tournament history yet. Claim your @UserID inside any tournament\'s Qualification tab.</div>'}`;
+            <div style="margin-bottom:10px">
+              <button type="button" class="hb-fold-box" onclick="window.__hbFoldState.hosted=!window.__hbFoldState.hosted;renderHomeHub()">
+                <div><div style="font-size:14px;font-weight:900">🏟️ Hosted / Managed by You (${myOwned.length})</div><div class="muted" style="font-size:11px;margin-top:2px">Tap to ${hostedOpen?'collapse':'open list'}</div></div>
+                <span style="font-size:14px;font-weight:900;color:var(--accent)">${hostedOpen?'▴':'▾'}</span>
+              </button>
+              ${hostedOpen ? `<div class="hb-fold-body">${myOwned.length ? listHtml(myOwned, 'live') : '<div class="hs-empty">0 hosted tournaments yet.</div>'}</div>` : ''}
+            </div>
+            <div>
+              <button type="button" class="hb-fold-box" onclick="window.__hbFoldState.played=!window.__hbFoldState.played;renderHomeHub()">
+                <div><div style="font-size:14px;font-weight:900">🏆 Participated Tournaments (${cr.history.length})</div><div class="muted" style="font-size:11px;margin-top:2px">${cr.live.tournamentsPlayed?cr.live.tournamentsPlayed+' live · ':''}Tap to ${playedOpen?'collapse':'open list'}</div></div>
+                <span style="font-size:14px;font-weight:900;color:var(--accent)">${playedOpen?'▴':'▾'}</span>
+              </button>
+              ${playedOpen ? `<div class="hb-fold-body">${cr.history.length ? '<div class="hs-list">' + cr.history.map(h => `
+                <div class="hs-card" onclick="openTournamentFromHome('${esc(h.id)}')" style="cursor:pointer">
+                  <div class="hs-card-title">${esc(h.name)} ${h.champion ? '<span class="hs-badge">🏆 WON</span>' : ''} ${h.isLive ? '<span class="pill pill-pending" style="font-size:9.5px">Live*</span>' : ''}</div>
+                  <div class="hs-card-meta">${h.wins}W · ${h.losses}L · ${h.ties}T · ${h.runs} runs · ${h.wickets} wkts · ${h.mvp} MVP pts</div>
+                </div>`).join('') + '</div>' : '<div class="hs-empty">No linked tournament history yet.</div>'}</div>` : ''}
+            </div>`;
         }
         else if(msTab === 'social'){
+          const commOpen = !!window.__hbFoldState.myComms;
+          const grpOpen = !!window.__hbFoldState.myGroups;
           body += `
-            ${incFriendReqs.length ? `<div class="hs-card" style="margin-bottom:10px;border-color:rgba(56,189,248,0.45)">
-              <div class="hs-card-title" style="margin-bottom:8px">📩 Incoming Friend Requests (${incFriendReqs.length})</div>
-              ${incFriendReqs.map(r=>`
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--card-border)">
-                  <div><b style="font-size:13px">${esc(r.fromName)}</b> <span style="font-size:11px;color:var(--accent)">@${esc(r.fromUserId)}</span></div>
-                  <div style="display:flex;gap:5px">
-                    <button type="button" class="btn btn-success btn-sm" style="padding:3px 9px;font-size:10.5px" onclick="acceptFriendRequest('${esc(r.fromUserId)}')">Accept</button>
-                    <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 9px;font-size:10.5px" onclick="declineFriendRequest('${esc(r.fromUserId)}')">Decline</button>
-                  </div>
-                </div>`).join('')}
-            </div>` : ''}
-
-            <div class="hs-card" style="margin-bottom:10px">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-                <div class="hs-card-title">🤝 Friends (${myFriends.length})</div>
-                <div style="display:flex;gap:6px">
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="fetchFriendDataCloud(false);showToast('🔄 Checked for new friend requests','info')">🔄</button>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="addFriendByUserId()">＋ Send Request</button>
+            <div style="margin-bottom:10px">
+              <button type="button" class="hb-fold-box" onclick="window.__hbFriendsTab='friends';window.__hbEditFriendsMode=false;hsNav('friends_page');fetchFriendDataCloud(false)">
+                <div>
+                  <div style="font-size:14.5px;font-weight:900">🤝 Friends (${myFriends.length}) ${incFriendReqs.length?`<span class="hs-badge">${incFriendReqs.length} NEW</span>`:''}</div>
+                  <div class="muted" style="font-size:11px;margin-top:2px">${incFriendReqs.length} received · ${sentFriendReqs.length} sent · Tap to open Friends</div>
                 </div>
-              </div>
-              ${myFriends.length ? myFriends.map(f=>`
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--card-border)">
-                  <div style="cursor:pointer" onclick="openPublicPlayerProfile('${esc(f.userId)}', ${escJsAttr(f.name)})"><b style="font-size:13px">${esc(f.name)}</b> <span style="font-size:11px;color:var(--accent)">@${esc(f.userId)}</span> <span class="muted" style="font-size:10px">· Profile ›</span></div>
-                  <button type="button" class="btn btn-danger btn-sm" style="padding:2px 8px;font-size:10px" onclick="removeFriendByUserId('${esc(f.userId)}')">Remove</button>
-                </div>`).join('') : '<div class="muted" style="font-size:11.5px">No friends yet. Send a friend request by @UserID — they appear here once accepted.</div>'}
-              ${sentFriendReqs.length ? `<div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--card-border)">
-                <div class="muted" style="font-size:10.5px;font-weight:800;margin-bottom:4px">⏳ SENT REQUESTS (${sentFriendReqs.length})</div>
-                ${sentFriendReqs.map(r=>`
-                  <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0">
-                    <div style="font-size:12px"><b>${esc(r.toName)}</b> <span style="color:var(--accent)">@${esc(r.toUserId)}</span></div>
-                    <button type="button" class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:10px" onclick="cancelFriendRequest('${esc(r.toUserId)}')">Cancel</button>
-                  </div>`).join('')}
+                <span style="font-size:16px;font-weight:900;color:var(--accent)">›</span>
+              </button>
+            </div>
+
+            <div style="margin-bottom:10px">
+              <button type="button" class="hb-fold-box" onclick="window.__hbFoldState.myComms=!window.__hbFoldState.myComms;renderHomeHub()">
+                <div>
+                  <div style="font-size:14.5px;font-weight:900">🌐 Your Communities (${myComms.length})</div>
+                  <div class="muted" style="font-size:11px;margin-top:2px">Created &amp; joined communities · Tap to ${commOpen?'collapse':'open'}</div>
+                </div>
+                <span style="font-size:14px;font-weight:900;color:var(--accent)">${commOpen?'▴':'▾'}</span>
+              </button>
+              ${commOpen ? `<div class="hb-fold-body">
+                <div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" class="btn btn-primary btn-sm" onclick="createCommunityHome()">＋ New Community</button></div>
+                ${myComms.length ? myComms.map(c=>`
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--card-border)">
+                    <div><b style="font-size:13px">${esc(c.name)}</b> <span class="muted" style="font-size:10.5px">· ${(c.tournamentIds||[]).length} cups</span></div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="openCommunityDetailPage('${esc(c.id)}')">Open →</button>
+                  </div>`).join('') : '<div class="muted" style="font-size:11.5px">No communities created or joined yet.</div>'}
               </div>` : ''}
             </div>
 
-            <div class="hs-card" style="margin-bottom:10px">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-                <div class="hs-card-title">🌐 Your Created &amp; Joined Communities (${myComms.length})</div>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="createCommunityHome()">＋ New</button>
-              </div>
-              ${myComms.length ? myComms.map(c=>`
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--card-border)">
-                  <div><b style="font-size:13px">${esc(c.name)}</b> <span class="muted" style="font-size:10.5px">· ${(c.tournamentIds||[]).length} cups</span></div>
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="openCommunityDetailPage('${esc(c.id)}')">Open Page →</button>
-                </div>`).join('') : '<div class="muted" style="font-size:11.5px">No communities created or joined yet.</div>'}
-            </div>
-
-            <div class="hs-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-                <div class="hs-card-title">💬 Groups You Are In (${myGroups.length})</div>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="createSquadGroupHome()">＋ New</button>
-              </div>
-              ${myGroups.length ? myGroups.map(g=>`
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--card-border)">
-                  <div><b style="font-size:13px">${esc(g.name)}</b> <span class="muted" style="font-size:10.5px">· ${(g.messages||[]).length} msgs</span></div>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="openGroupDetailPage('${esc(g.id)}')">Open →</button>
-                </div>`).join('') : '<div class="muted" style="font-size:11.5px">No groups yet. Open the Groups tab to join or create one.</div>'}
+            <div>
+              <button type="button" class="hb-fold-box" onclick="window.__hbFoldState.myGroups=!window.__hbFoldState.myGroups;renderHomeHub()">
+                <div>
+                  <div style="font-size:14.5px;font-weight:900">💬 Groups You Are In (${myGroups.length})</div>
+                  <div class="muted" style="font-size:11px;margin-top:2px">Player hubs &amp; announcements · Tap to ${grpOpen?'collapse':'open'}</div>
+                </div>
+                <span style="font-size:14px;font-weight:900;color:var(--accent)">${grpOpen?'▴':'▾'}</span>
+              </button>
+              ${grpOpen ? `<div class="hb-fold-body">
+                <div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" class="btn btn-primary btn-sm" onclick="createSquadGroupHome()">＋ New Group</button></div>
+                ${myGroups.length ? myGroups.map(g=>`
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--card-border)">
+                    <div><b style="font-size:13px">${esc(g.name)}</b> <span class="muted" style="font-size:10.5px">· ${(g.messages||[]).length} msgs</span></div>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openGroupDetailPage('${esc(g.id)}')">Open →</button>
+                  </div>`).join('') : '<div class="muted" style="font-size:11.5px">No groups yet.</div>'}
+              </div>` : ''}
             </div>`;
         }
         else {
           const isDevAcc = isDeveloperAccount(acc);
+          const priv = resolveUserPrivacy(acc.privacy);
           body += `
-            <div class="hs-card" style="display:flex;flex-direction:column;gap:10px">
+            <div class="hs-card" style="display:flex;flex-direction:column;gap:10px;margin-bottom:10px">
               <div style="font-size:13px;font-weight:800">👤 Account &amp; Preferences</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <button type="button" class="btn btn-secondary btn-sm" onclick="openProfilePopup()">✏️ Edit Name / @UserID</button>
@@ -18345,11 +19067,178 @@ function createTestTournamentFromDev() {
                   : ''}
                 <button type="button" class="btn btn-danger btn-sm" style="margin-left:auto" onclick="logoutAccountHome()">Sign Out</button>
               </div>
+            </div>
+
+            <div class="hs-card">
+              <div style="font-size:13.5px;font-weight:900;margin-bottom:3px">🔒 Profile &amp; Stats Privacy</div>
+              <div class="muted" style="font-size:11px;margin-bottom:8px">Choose which stats your <b>Friends</b> and <b>Public</b> users can see on your profile.</div>
+              <div class="hb-priv-row" style="border-top:0;font-weight:900;font-size:10.5px;color:var(--accent)">
+                <span>STAT CATEGORY</span><span style="text-align:center;min-width:52px">FRIENDS</span><span style="text-align:center;min-width:52px">PUBLIC</span>
+              </div>
+              <div class="hb-priv-row">
+                <span>📈 Match Record (M / W / L / Win%)</span>
+                <span style="text-align:center;min-width:52px"><input type="checkbox" class="hb-priv-chk" ${priv.friends.record?'checked':''} onchange="togglePrivacySetting('friends','record',this.checked)"></span>
+                <span style="text-align:center;min-width:52px"><input type="checkbox" class="hb-priv-chk" ${priv.public.record?'checked':''} onchange="togglePrivacySetting('public','record',this.checked)"></span>
+              </div>
+              <div class="hb-priv-row">
+                <span>🏏 Batting &amp; Bowling (Runs, Wkts, SR, Econ)</span>
+                <span style="text-align:center;min-width:52px"><input type="checkbox" class="hb-priv-chk" ${priv.friends.battingBowling?'checked':''} onchange="togglePrivacySetting('friends','battingBowling',this.checked)"></span>
+                <span style="text-align:center;min-width:52px"><input type="checkbox" class="hb-priv-chk" ${priv.public.battingBowling?'checked':''} onchange="togglePrivacySetting('public','battingBowling',this.checked)"></span>
+              </div>
+              <div class="hb-priv-row">
+                <span>🏅 Awards, Titles &amp; MVP Points</span>
+                <span style="text-align:center;min-width:52px"><input type="checkbox" class="hb-priv-chk" ${priv.friends.awards?'checked':''} onchange="togglePrivacySetting('friends','awards',this.checked)"></span>
+                <span style="text-align:center;min-width:52px"><input type="checkbox" class="hb-priv-chk" ${priv.public.awards?'checked':''} onchange="togglePrivacySetting('public','awards',this.checked)"></span>
+              </div>
+              <div class="hb-priv-row">
+                <span>🏆 Tournaments Played History</span>
+                <span style="text-align:center;min-width:52px"><input type="checkbox" class="hb-priv-chk" ${priv.friends.history?'checked':''} onchange="togglePrivacySetting('friends','history',this.checked)"></span>
+                <span style="text-align:center;min-width:52px"><input type="checkbox" class="hb-priv-chk" ${priv.public.history?'checked':''} onchange="togglePrivacySetting('public','history',this.checked)"></span>
+              </div>
             </div>`;
         }
       }
+    }
 
+    /* -------- DEDICATED FRIENDS MANAGER PAGE (FRIENDS / RECEIVED / SENT + EDIT MODE) -------- */
+    else if (panel === 'friends_page') {
+      if(!acc){ hsNav('myspace'); return; }
+      const myFriends = getMyFriends(acc);
+      const incReqs = getIncomingFriendRequests(acc);
+      const sentReqs = getSentFriendRequests(acc);
+      const fTab = window.__hbFriendsTab || 'friends';
+      const editMode = !!window.__hbEditFriendsMode;
+      body += `
+        <button type="button" class="hs-back" onclick="window.__hbMySpaceTab='social';window.__hbEditFriendsMode=false;hsNav('myspace')">‹ Back to My Space</button>
+        <div class="hb-page-head">
+          <div><h2>🤝 Friends</h2><p>${myFriends.length} friend(s) · ${incReqs.length} received · ${sentReqs.length} sent</p></div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-secondary btn-sm" title="Refresh" onclick="fetchFriendDataCloud(false);showToast('🔄 Refreshed friends','info')">🔄</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="addFriendByUserId()">＋ Add</button>
+          </div>
+        </div>
+        <div class="hb-subtabs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+          <button type="button" class="hb-subtab ${fTab==='friends'?'active':''}" style="text-align:center" onclick="window.__hbFriendsTab='friends';renderHomeHub()">🤝 Friends (${myFriends.length})</button>
+          <button type="button" class="hb-subtab ${fTab==='received'?'active':''}" style="text-align:center" onclick="window.__hbFriendsTab='received';window.__hbEditFriendsMode=false;renderHomeHub()">📩 Received (${incReqs.length})</button>
+          <button type="button" class="hb-subtab ${fTab==='sent'?'active':''}" style="text-align:center" onclick="window.__hbFriendsTab='sent';window.__hbEditFriendsMode=false;renderHomeHub()">⏳ Sent (${sentReqs.length})</button>
+        </div>`;
+      if(fTab === 'friends'){
+        body += `<div class="hs-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div class="hs-card-title">Your Friends (${myFriends.length})</div>
+            ${myFriends.length ? `<button type="button" class="btn ${editMode?'btn-primary':'btn-secondary'} btn-sm" onclick="window.__hbEditFriendsMode=!window.__hbEditFriendsMode;renderHomeHub()">${editMode?'✓ Done':'✏️ Edit Friends List'}</button>` : ''}
+          </div>
+          ${myFriends.length ? myFriends.map(f=>`
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--card-border)">
+              <div style="display:flex;align-items:center;gap:9px;cursor:pointer;flex:1;min-width:0" onclick="openPublicPlayerProfile('${esc(f.userId)}', ${escJsAttr(f.name)})">
+                <div class="hb-search-av" style="width:32px;height:32px;flex-basis:32px;font-size:11px">${esc(String(f.name||f.userId).slice(0,2).toUpperCase())}</div>
+                <div style="min-width:0"><b style="font-size:13.5px;display:block">${esc(f.name)}</b><span style="font-size:11px;color:var(--accent);font-weight:700">@${esc(f.userId)}</span></div>
+              </div>
+              ${editMode
+                ? `<button type="button" class="btn btn-danger btn-sm" style="padding:4px 10px;font-size:11px" onclick="removeFriendByUserId('${esc(f.userId)}')">Remove</button>`
+                : `<span class="muted" style="font-size:12px;font-weight:800;cursor:pointer" onclick="openPublicPlayerProfile('${esc(f.userId)}', ${escJsAttr(f.name)})">Profile ›</span>`}
+            </div>`).join('') : '<div class="hs-empty">No friends yet. Tap <b>＋ Add</b> to send a friend request by @UserID.</div>'}
+        </div>`;
+      } else if(fTab === 'received'){
+        body += `<div class="hs-card">
+          <div class="hs-card-title" style="margin-bottom:8px">📩 Received Requests (${incReqs.length})</div>
+          ${incReqs.length ? incReqs.map(r=>`
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--card-border)">
+              <div style="cursor:pointer" onclick="openPublicPlayerProfile('${esc(r.fromUserId)}', ${escJsAttr(r.fromName)})"><b style="font-size:13.5px">${esc(r.fromName)}</b> <span style="font-size:11px;color:var(--accent)">@${esc(r.fromUserId)}</span></div>
+              <div style="display:flex;gap:5px">
+                <button type="button" class="btn btn-success btn-sm" onclick="acceptFriendRequest('${esc(r.fromUserId)}')">Accept</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="declineFriendRequest('${esc(r.fromUserId)}')">Decline</button>
+              </div>
+            </div>`).join('') : '<div class="hs-empty">No incoming friend requests right now.</div>'}
+        </div>`;
+      } else {
+        body += `<div class="hs-card">
+          <div class="hs-card-title" style="margin-bottom:8px">⏳ Sent Requests (${sentReqs.length})</div>
+          ${sentReqs.length ? sentReqs.map(r=>`
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--card-border)">
+              <div style="cursor:pointer" onclick="openPublicPlayerProfile('${esc(r.toUserId)}', ${escJsAttr(r.toName)})"><b style="font-size:13.5px">${esc(r.toName)}</b> <span style="font-size:11px;color:var(--accent)">@${esc(r.toUserId)}</span></div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="cancelFriendRequest('${esc(r.toUserId)}')">Cancel</button>
+            </div>`).join('') : '<div class="hs-empty">No pending sent requests.</div>'}
+        </div>`;
+      }
+    }
 
+    /* -------- DEDICATED FULL-PAGE PLAYER PROFILE (PRIVACY-AWARE + NO REMOVE FRIEND BUTTON) -------- */
+    else if (panel === 'player_profile') {
+      const clean = normalizeUserId(window.__hbViewingProfileUid || '');
+      const users = getAllDirectoryUsers();
+      const hit = users.find(u => u.userId.toLowerCase() === clean.toLowerCase());
+      const displayName = hit?.displayName || window.__hbViewingProfileName || clean || 'Player';
+      const fakeAcc = { userId: hit?.userId || clean, name: displayName };
+      const cr = computeUserCareerRecord(fakeAcc, 'all');
+      const compSR = cr.completed.balls ? ((cr.completed.runs / cr.completed.balls) * 100).toFixed(1) : '0.0';
+      const liveSR = cr.balls ? ((cr.runs / cr.balls) * 100).toFixed(1) : '0.0';
+      const compEcon = cr.completed.ballsBowled ? ((cr.completed.runsConceded / cr.completed.ballsBowled) * 6).toFixed(2) : '0.00';
+      const liveEcon = cr.ballsBowled ? ((cr.runsConceded / cr.ballsBowled) * 6).toFixed(2) : '0.00';
+      const compWinPct = cr.completed.matches ? Math.round((cr.completed.wins / cr.completed.matches) * 100) : 0;
+      const liveWinPct = cr.matches ? Math.round((cr.wins / cr.matches) * 100) : 0;
+      const hasLiveStats = cr.live.tournamentsPlayed > 0;
+      const me = hsGetSession();
+      const isMe = me && canonicalUserIdKey(me.userId) === canonicalUserIdKey(clean);
+      const rel = getFriendRelation(me, clean);
+      const perm = getEffectiveViewerPrivacy(clean, me);
+      let actHtml = '';
+      if(!isMe && clean){
+        if(rel === 'friend') actHtml = `<span class="pill pill-done" style="font-size:11px">✓ Friends</span>`;
+        else if(rel === 'sent') actHtml = `<button type="button" class="btn btn-secondary btn-sm" onclick="cancelFriendRequest('${esc(clean)}');renderHomeHub()">⏳ Cancel Request</button>`;
+        else if(rel === 'incoming') actHtml = `<button type="button" class="btn btn-success btn-sm" onclick="acceptFriendRequest('${esc(clean)}');renderHomeHub()">✅ Accept Request</button>`;
+        else actHtml = `<button type="button" class="btn btn-primary btn-sm" onclick="sendFriendRequestTo('${esc(clean)}', ${escJsAttr(displayName)}).then(()=>renderHomeHub())">＋ Send Friend Request</button>`;
+      }
+      const ini = String(displayName || 'P').slice(0,2).toUpperCase();
+      body += `
+        <button type="button" class="hs-back" onclick="exitPublicPlayerProfilePage()">‹ Back</button>
+        <div class="hb-detail-hero" style="text-align:center">
+          <div class="hb-search-av" style="width:62px;height:62px;font-size:21px;margin:0 auto 8px">${esc(ini)}</div>
+          <div style="font-size:20px;font-weight:900">${esc(displayName)}</div>
+          <div style="font-size:12.5px;color:var(--accent);font-weight:800">@${esc(fakeAcc.userId)} ${hit?.verified ? '· ✅ Verified' : ''}</div>
+          ${actHtml ? `<div style="margin-top:10px">${actHtml}</div>` : ''}
+        </div>
+        ${perm.record ? `<div class="hs-card" style="margin-bottom:10px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div class="hs-card-title">📈 Match Record</div>
+            <button type="button" class="hb-info-dot-btn" title="Stats legend" onclick="document.getElementById('hbProfLiveTip')?.classList.toggle('open')">i</button>
+          </div>
+          <div id="hbProfLiveTip" class="hb-info-tip-box">Main numbers are from <b>Completed</b> tournaments. Colored <b>+N*</b> numbers show active <b>Live</b> tournaments.</div>
+          <div class="hb-record-strip" style="margin-bottom:0">
+            <div class="hb-rec-pill"><span>Matches</span><b>${fmtCompletedLiveCount(cr.completed.matches, cr.live.matches)}</b></div>
+            <div class="hb-rec-pill"><span>Wins</span><b style="color:var(--green)">${fmtCompletedLiveCount(cr.completed.wins, cr.live.wins)}</b></div>
+            <div class="hb-rec-pill"><span>Losses</span><b style="color:var(--red)">${fmtCompletedLiveCount(cr.completed.losses, cr.live.losses)}</b></div>
+            <div class="hb-rec-pill"><span>Win %</span><b>${compWinPct}%</b>${hasLiveStats?`<span class="hb-live-rate-sub">${liveWinPct}%*</span>`:''}</div>
+          </div>
+        </div>` : `<div class="hb-locked-stat-card">🔒 Match record is restricted by ${esc(displayName)}'s privacy settings.</div>`}
+
+        ${perm.battingBowling ? `<div class="hs-card" style="margin-bottom:10px">
+          <div class="hs-card-title" style="margin-bottom:8px">🏏 Batting &amp; Bowling</div>
+          <div class="statgrid" style="margin:0">
+            <div class="stat"><span>Runs</span><b>${fmtCompletedLiveCount(cr.completed.runs, cr.live.runs)}</b></div>
+            <div class="stat"><span>Wickets</span><b>${fmtCompletedLiveCount(cr.completed.wickets, cr.live.wickets)}</b></div>
+            <div class="stat"><span>Strike Rate</span><b>${compSR}</b>${hasLiveStats?`<span class="hb-live-rate-sub">Live: ${liveSR}*</span>`:''}</div>
+            <div class="stat"><span>Economy</span><b>${compEcon}</b>${hasLiveStats?`<span class="hb-live-rate-sub">Live: ${liveEcon}*</span>`:''}</div>
+          </div>
+        </div>` : `<div class="hb-locked-stat-card">🔒 Batting &amp; bowling stats are restricted by ${esc(displayName)}'s privacy settings.</div>`}
+
+        ${perm.awards ? `<div class="hs-card" style="margin-bottom:10px">
+          <div class="hs-card-title" style="margin-bottom:8px">🏅 Awards, Titles &amp; MVP</div>
+          <div class="statgrid" style="margin:0 0 10px">
+            <div class="stat"><span>Titles Won</span><b>${cr.titles}</b></div>
+            <div class="stat"><span>MVP Pts</span><b>${fmtCompletedLiveCount(cr.completed.mvp, cr.live.mvp)}</b></div>
+          </div>
+          ${cr.awardsWon.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${cr.awardsWon.map(a=>`<span class="hb-award-chip">${esc(a.badge)} · ${esc(a.tourney)}</span>`).join('')}</div>` : '<div class="muted" style="font-size:11.5px">No completed tournament awards yet.</div>'}
+        </div>` : `<div class="hb-locked-stat-card">🔒 Awards &amp; MVP points are restricted by ${esc(displayName)}'s privacy settings.</div>`}
+
+        ${perm.history ? `<div class="hs-card">
+          <div class="hs-card-title" style="margin-bottom:8px">🏆 Tournaments Played (${cr.history.length})</div>
+          ${cr.history.length ? cr.history.map(h=>`
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--card-border);cursor:pointer" onclick="openTournamentFromHome('${esc(h.id)}')">
+              <div style="font-size:12.5px;font-weight:800">🏆 ${esc(h.name)} ${h.isLive?'<span class="pill pill-pending" style="font-size:9px">Live*</span>':''}</div>
+              <div class="muted" style="font-size:11px;white-space:nowrap">${h.wins}W-${h.losses}L · ${h.runs}R · ${h.wickets}W</div>
+            </div>`).join('') : '<div class="muted" style="font-size:11.5px">No verified tournaments linked yet.</div>'}
+        </div>` : `<div class="hb-locked-stat-card">🔒 Tournament history is restricted by ${esc(displayName)}'s privacy settings.</div>`}`;
     }
 
     else if (panel === 'vault') {
@@ -18567,13 +19456,15 @@ function createTestTournamentFromDev() {
     </div>
   </div>
 
-  <!-- V19 Home Hub Floating Dock: Home (Tournaments) | Community | Groups | My Space -->
+  <!-- V24 Home Hub Floating Liquid Glass Dock (HuBix Play Gradient Theme + Finger Scrubbing) -->
   <div id="hubixHomeDockShell">
+    <div class="apex-scrub-toast" id="hubixHomeScrubToast">Home</div>
     <nav class="hb-home-dock" id="hubixHomeDock" aria-label="Home Navigation">
-      <button type="button" class="hb-hdock-btn active" data-hpanel="menu" onclick="hsNav('menu')"><span class="ico">🏠</span><span class="lbl">Home</span></button>
-      <button type="button" class="hb-hdock-btn" data-hpanel="community" onclick="hsNav('community')"><span class="ico">🌐</span><span class="lbl">Community</span></button>
-      <button type="button" class="hb-hdock-btn" data-hpanel="groups" onclick="hsNav('groups')"><span class="ico">💬</span><span class="lbl">Groups</span></button>
-      <button type="button" class="hb-hdock-btn" data-hpanel="myspace" onclick="hsNav('myspace')"><span class="ico">✨</span><span class="lbl">My Space</span></button>
+      <div class="hb-home-lens" id="hubixHomeLens"></div>
+      <button type="button" class="hb-hdock-btn active" data-hpanel="menu"><span class="ico">🏠</span><span class="lbl">Home</span></button>
+      <button type="button" class="hb-hdock-btn" data-hpanel="community"><span class="ico">🌐</span><span class="lbl">Community</span></button>
+      <button type="button" class="hb-hdock-btn" data-hpanel="groups"><span class="ico">💬</span><span class="lbl">Groups</span></button>
+      <button type="button" class="hb-hdock-btn" data-hpanel="myspace"><span class="ico">✨</span><span class="lbl">My Space</span></button>
     </nav>
   </div>
 
