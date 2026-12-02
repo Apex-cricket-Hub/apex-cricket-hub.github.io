@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
   
-<title>HuBix Play • V22</title>
+<title>HuBix Play • V23</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
 :root{
@@ -4601,6 +4601,104 @@ body.theme-light .hb-announce-card {
 }
 </style>
 
+
+<style id="hubix-v23-fixes">
+/* === 1. CLEAN, BALANCED DESKTOP MODE (>= 900px) === */
+@media(min-width: 900px) {
+  body.home-hub #hbDesktopHomeNav {
+    padding: 4px !important;
+    gap: 5px !important;
+    border-radius: 14px !important;
+    background: rgba(15, 23, 42, 0.72) !important;
+    border: 1.5px solid rgba(56, 189, 248, 0.28) !important;
+  }
+  body.theme-light.home-hub #hbDesktopHomeNav {
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1.5px solid rgba(37, 99, 235, 0.28) !important;
+    box-shadow: 0 3px 10px rgba(30, 64, 175, 0.08) !important;
+  }
+  .hb-dnav-btn {
+    padding: 7px 14px !important;
+    font-size: 12.5px !important;
+    color: var(--muted) !important;
+  }
+  body.theme-light .hb-dnav-btn {
+    color: #1e3a8a !important;
+  }
+  .hb-dnav-btn.active,
+  body.theme-light .hb-dnav-btn.active {
+    background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.34) !important;
+  }
+  #homeHubRoot {
+    max-width: 1160px !important;
+    padding: 20px 26px 54px !important;
+  }
+  .hb-home-shell {
+    max-width: 1120px !important;
+  }
+  .hb-desktop-home-top {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .hb-desktop-home-top .hb-search-anchor {
+    flex: 1;
+    margin-bottom: 0 !important;
+  }
+  .hb-desktop-home-cols {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 18px !important;
+    align-items: start !important;
+  }
+  .hb-desktop-col-box {
+    border-radius: 18px;
+    padding: 16px;
+    background: linear-gradient(155deg, rgba(19, 34, 66, 0.86), rgba(11, 20, 40, 0.94));
+    border: 1px solid rgba(96, 165, 250, 0.28);
+    box-shadow: 0 10px 26px rgba(2, 6, 23, 0.32);
+  }
+  body.theme-light .hb-desktop-col-box {
+    background: linear-gradient(155deg, #dcebff 0%, #eff6ff 100%);
+    border: 1.5px solid rgba(37, 99, 235, 0.32);
+    box-shadow: 0 8px 22px rgba(30, 64, 175, 0.10);
+  }
+  .hb-mobile-only-home { display: none !important; }
+  .hb-desktop-only-home { display: block !important; }
+}
+@media(max-width: 899px) {
+  .hb-mobile-only-home { display: block !important; }
+  .hb-desktop-only-home { display: none !important; }
+  .hb-desktop-home-top { display: block !important; margin-bottom: 10px; }
+}
+
+/* === 2. OWNER CONTROLS BADGE & SEPARATOR === */
+.hb-owner-panel-card {
+  border: 1.5px solid rgba(245, 158, 11, 0.45) !important;
+  background: linear-gradient(155deg, rgba(245, 158, 11, 0.08), rgba(15, 23, 42, 0.85)) !important;
+}
+body.theme-light .hb-owner-panel-card {
+  border-color: rgba(217, 119, 6, 0.45) !important;
+  background: linear-gradient(155deg, #fffbeb 0%, #eff6ff 100%) !important;
+}
+.hb-comm-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text);
+  opacity: 0.88;
+  margin-top: 6px;
+}
+.hb-comm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+</style>
+
 </head>
 
  <body>
@@ -6261,7 +6359,7 @@ function init(){
   initHiddenAdminGesture();
   try{ seedHunterPremierLeagueIfMissing(); }catch(e){}
   fetchCloudData(true);
-  try{ fetchUserDirectoryCloud(); }catch(e){}
+  try{ fetchUserDirectoryCloud(); fetchFriendDataCloud(true); }catch(e){}
   setTimeout(function(){
     try{
       seedHunterPremierLeagueIfMissing();
@@ -6818,11 +6916,11 @@ async function fetchCloudData(forceFresh){
         if(localBeforeFetch){
           if(localBeforeFetch.accounts && Object.keys(localBeforeFetch.accounts).length) targetObj.accounts = { ...(targetObj.accounts||{}), ...localBeforeFetch.accounts };
           if(localBeforeFetch.session && localBeforeFetch.session.accountId) targetObj.session = { ...localBeforeFetch.session };
-          if(localBeforeFetch.communities && Object.keys(localBeforeFetch.communities).length) targetObj.communities = { ...(targetObj.communities||{}), ...localBeforeFetch.communities };
+          targetObj.communities = { ...(localBeforeFetch.communities||{}), ...(targetObj.communities||{}) };
           targetObj.userDirectory = { ...(localBeforeFetch.userDirectory||{}), ...(targetObj.userDirectory||{}) };
           targetObj.groups = { ...(localBeforeFetch.groups||{}), ...(targetObj.groups||{}) };
-          targetObj.friends = { ...(localBeforeFetch.friends||{}), ...(targetObj.friends||{}) };
-          targetObj.friendRequests = { ...(localBeforeFetch.friendRequests||{}), ...(targetObj.friendRequests||{}) };
+          targetObj.friends = (targetObj.friends && typeof targetObj.friends === 'object') ? targetObj.friends : (localBeforeFetch.friends || {});
+          targetObj.friendRequests = (targetObj.friendRequests && typeof targetObj.friendRequests === 'object') ? targetObj.friendRequests : (localBeforeFetch.friendRequests || {});
           if(Array.isArray(localBeforeFetch.devReminders) && !Array.isArray(targetObj.devReminders)) targetObj.devReminders = localBeforeFetch.devReminders;
         }
       }catch(e){}
@@ -7517,7 +7615,7 @@ function renderQualificationQuery(){
   const linkedUid = t.playerLinks && t.playerLinks[x.name];
   const claimHtml = linkedUid
     ? `<span class="pill pill-done" style="font-size:9.5px;margin-left:auto">@${esc(linkedUid)}</span>`
-    : (curAcc && curAcc.userId && curAcc.userIdLocked ? `<button type="button" class="btn btn-secondary btn-sm" style="margin-left:auto;font-size:9.5px;padding:3px 7px" onclick="requestClaimTournamentSlot('${esc(t.id)}', ${JSON.stringify(String(x.name))})">🙋 Claim @${esc(curAcc.userId)}</button>` : '');
+    : (curAcc && curAcc.userId && curAcc.userIdLocked ? `<button type="button" class="btn btn-secondary btn-sm" style="margin-left:auto;font-size:9.5px;padding:3px 7px" onclick="requestClaimTournamentSlot('${esc(t.id)}', ${escJsAttr(x.name)})">🙋 Claim @${esc(curAcc.userId)}</button>` : '');
 
   qAnswer.innerHTML = `
     <div class="qi-pro-card qi-pro-compact">
@@ -7949,8 +8047,14 @@ function continueExistingTournament(){
   showToast('📂 Tournament selected. Enter its Admin PIN to manage it.','success');
 }
 function clearNewTournamentSetup(){
-  const ids=['cfgName','cfgPlayers','cfgPins','cfgBannerUrl','cfgPlayerCountManual','cfgRewardChampion','cfgRewardRunnerUp','cfgRewardMVP','cfgRewardRuns','cfgRewardWickets','cfgRewardSR','cfgRewardEcon','cfgRewardSixes'];
+  const ids=['cfgName','cfgTagline','cfgPlayers','cfgPins','cfgBannerUrl','cfgPlayerCountManual','cfgRewardChampion','cfgRewardRunnerUp','cfgRewardMVP','cfgRewardRuns','cfgRewardWickets','cfgRewardSR','cfgRewardEcon','cfgRewardSixes'];
   ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  const bBox=document.getElementById('bannerPreviewBox'); if(bBox) bBox.style.display='none';
+  const bImg=document.getElementById('bannerPreviewImg'); if(bImg) bImg.removeAttribute('src');
+  const bSt=document.getElementById('bannerPreviewStatus'); if(bSt) bSt.textContent='Preview';
+  const lBody=document.getElementById('logoSectionBody'); if(lBody) lBody.classList.add('hidden');
+  const lBtn=document.getElementById('btnToggleLogos'); if(lBtn) lBtn.textContent='▼ Expand';
+  const lMgr=document.getElementById('logoManagerList'); if(lMgr) lMgr.innerHTML='<div class="muted" style="font-size:11.5px">Launch your tournament first to attach custom team or player logos.</div>';
   const vals={cfgMatchFormat:'limited_overs',cfgOvers:'5',cfgMaxWickets:'5',cfgFormat:'single_league',cfgQualify:'4',cfgWinPts:'3',cfgTiePts:'1',cfgBonusPts:'0',cfgNrPts:'1'};
   Object.entries(vals).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v;});
   const bonusToggle=document.getElementById('cfgBonusEnabled'); if(bonusToggle) bonusToggle.checked=false; updateBonusConfigUI();
@@ -14128,12 +14232,31 @@ function populateTeamSetupFromTournament(t){
   const box=document.getElementById('teamRosterEditor');
   if(box && Array.isArray(t.teams)){
     const ppt=ts.playersPerTeam||3;
+    const links = t.playerLinks || {};
+    const invites = t.pendingLinkInvites || {};
     let html='';
     t.teams.forEach((tm,ti)=>{
       html+='<div class="team-roster-card" data-team-idx="'+ti+'"><h4>'+esc(tm.name||('Team '+(ti+1)))+'</h4>';
       html+='<div class="form-group" style="margin-bottom:8px"><label>Team name</label><input data-team-name value="'+esc(tm.name||'')+'"></div><div class="team-roster-grid">';
       for(let i=0;i<ppt;i++){
-        html+='<div class="form-group"><label>Player '+(i+1)+'</label><input data-team-player value="'+esc((tm.players&&tm.players[i])||'')+'"></div>';
+        const pName = (tm.players && tm.players[i]) || '';
+        const linkedUid = (pName && links[pName]) ? links[pName] : '';
+        const inv = (pName && invites[pName]) ? invites[pName] : null;
+        const shownUid = linkedUid || (inv ? inv.userId : '');
+        const keyId = 't' + ti + '_p' + i;
+        const stHtml = linkedUid
+          ? `<div class="hb-uid-status ok" id="hbTeamUidStatus_${keyId}">✅ Verified: @${esc(linkedUid)}</div>`
+          : (inv ? `<div class="hb-uid-status pending" id="hbTeamUidStatus_${keyId}">⏳ Pending player confirm (@${esc(inv.userId)})</div>`
+                 : `<div class="hb-uid-status" id="hbTeamUidStatus_${keyId}"></div>`);
+        html += `<div class="form-group">
+          <label>Player ${i+1}</label>
+          <input data-team-player data-p-idx="${i}" value="${esc(pName)}" placeholder="Player ${i+1}">
+          <div class="hb-uid-wrap" style="margin-top:4px">
+            <input data-team-player-uid="${keyId}" value="${esc(shownUid)}" maxlength="12" placeholder="Link @abcde66" autocomplete="off" onfocus="openTeamUidSuggest('${keyId}', this.value)" oninput="this.value=normalizeUserId(this.value);openTeamUidSuggest('${keyId}', this.value)" style="font-size:11px;padding:5px 7px">
+            <div class="hb-uid-dropdown" id="hbTeamUidDrop_${keyId}"></div>
+            ${stHtml}
+          </div>
+        </div>`;
       }
       html+='</div></div>';
     });
@@ -14162,6 +14285,7 @@ function lockCompetitionTypeUI(locked){
     else { el.disabled=false; el.classList.remove('setup-locked-field'); }
   });
   document.querySelectorAll('#teamRosterEditor input').forEach(el=>{
+    if(el.hasAttribute('data-team-player-uid')){ el.disabled=false; el.classList.remove('setup-locked-field'); return; }
     if(locked && setupMode!=='new'){ el.disabled=true; el.classList.add('setup-locked-field'); }
     else { el.disabled=false; el.classList.remove('setup-locked-field'); }
   });
@@ -14607,11 +14731,11 @@ function renderPlayerSlots(players){
       <div class="player-slot-num">${i+1}</div>
       <div style="display:flex;flex-direction:column;gap:5px;min-width:0">
         <input data-player-slot="${i}" value="${esc(name)}" maxlength="28" placeholder="Participant ${i+1} (max 12 chars/word)" ${locked?'title="This participant has completed results. Rename is allowed; removal is protected."':''} oninput="enforcePlayerSlotNameRule(this);syncPlayerSlotNames()">
-        <div class="hb-uid-wrap">
+        ${(t && typeof isTeamTournament==='function' && isTeamTournament(t)) ? '<div class="muted" style="font-size:10px">👥 Team slot — link individual player @UserIDs in Team Roster above.</div>' : `<div class="hb-uid-wrap">
           <input data-player-userid="${i}" value="${esc(shownUid)}" maxlength="12" placeholder="Link @abcde66 (searches accounts)" autocomplete="off" onfocus="openSlotUidSuggest(${i}, this.value)" oninput="this.value=normalizeUserId(this.value);openSlotUidSuggest(${i}, this.value)" style="font-size:11px;padding:6px 8px">
           <div class="hb-uid-dropdown" id="hbUidDrop_${i}"></div>
           ${statusHtml}
-        </div>
+        </div>`}
       </div>
       <button type="button" class="btn btn-secondary btn-sm player-slot-remove" onclick="removePlayerSlot(${i})" ${locked?'disabled':''}>✕ Remove</button>
       ${locked?'<div class="player-slot-status">🔒 Has completed results. Rename or link @UserID allowed; removal protected.</div>':''}
@@ -14666,7 +14790,7 @@ function openSlotUidSuggest(idx, rawVal){
   } else {
     drop.innerHTML = hits.map(u => {
       const ini = String(u.displayName || u.userId).slice(0, 2).toUpperCase();
-      return `<button type="button" class="hb-uid-opt" onmousedown="pickSlotUid(${idx}, '${esc(u.userId)}', ${JSON.stringify(u.displayName)})">
+      return `<button type="button" class="hb-uid-opt" onmousedown="pickSlotUid(${idx}, '${esc(u.userId)}', ${escJsAttr(u.displayName)})">
         <span class="hb-search-av" style="width:24px;height:24px;flex-basis:24px;font-size:9.5px">${esc(ini)}</span>
         <span style="flex:1;min-width:0"><b>${esc(u.displayName)}</b> <span style="color:var(--accent)">@${esc(u.userId)}</span></span>
         <span style="font-size:9.5px;color:var(--green)">✓</span>
@@ -14683,6 +14807,61 @@ function pickSlotUid(idx, uid, displayName){
   if(drop) drop.classList.remove('open');
   if(stEl){ stEl.className = 'hb-uid-status ok'; stEl.innerHTML = `✓ Recognized: <b>${esc(displayName)}</b> (@${esc(uid)}) — Save to send verification`; }
 }
+
+function openTeamUidSuggest(keyId, rawVal){
+  const drop = document.getElementById('hbTeamUidDrop_' + keyId);
+  const stEl = document.getElementById('hbTeamUidStatus_' + keyId);
+  if(!drop) return;
+  const q = normalizeUserId(rawVal || '').toLowerCase();
+  const users = getAllDirectoryUsers();
+  const exact = q ? users.find(u => u.userId.toLowerCase() === q) : null;
+  if(stEl){
+    if(!q){ stEl.className = 'hb-uid-status'; stEl.innerHTML = ''; }
+    else if(exact){ stEl.className = 'hb-uid-status ok'; stEl.innerHTML = `✓ Recognized: <b>${esc(exact.displayName)}</b> (@${esc(exact.userId)})`; }
+    else { stEl.className = 'hb-uid-status warn'; stEl.innerHTML = `⚠️ No account matched "@${esc(q)}"`; }
+  }
+  const hits = users.filter(u => !q || u.userId.toLowerCase().includes(q) || String(u.displayName||'').toLowerCase().includes(q)).slice(0, 6);
+  if(!hits.length){
+    drop.innerHTML = '<div class="muted" style="font-size:10.5px;padding:6px 8px">No registered @UserID accounts found.</div>';
+  } else {
+    drop.innerHTML = hits.map(u => {
+      const ini = String(u.displayName || u.userId).slice(0, 2).toUpperCase();
+      return `<button type="button" class="hb-uid-opt" onmousedown="pickTeamUid('${esc(keyId)}', '${esc(u.userId)}', ${escJsAttr(u.displayName)})">
+        <span class="hb-search-av" style="width:22px;height:22px;flex-basis:22px;font-size:9px">${esc(ini)}</span>
+        <span style="flex:1;min-width:0"><b>${esc(u.displayName)}</b> <span style="color:var(--accent)">@${esc(u.userId)}</span></span>
+        <span style="font-size:9.5px;color:var(--green)">✓</span>
+      </button>`;
+    }).join('');
+  }
+  drop.classList.add('open');
+}
+function pickTeamUid(keyId, uid, displayName){
+  const inp = document.querySelector(`input[data-team-player-uid="${keyId}"]`);
+  const drop = document.getElementById('hbTeamUidDrop_' + keyId);
+  const stEl = document.getElementById('hbTeamUidStatus_' + keyId);
+  if(inp) inp.value = uid;
+  if(drop) drop.classList.remove('open');
+  if(stEl){ stEl.className = 'hb-uid-status ok'; stEl.innerHTML = `✓ Recognized: <b>${esc(displayName)}</b> (@${esc(uid)}) — Save to send verification`; }
+}
+function getTeamRosterPlayerLinks(){
+  const box = document.getElementById('teamRosterEditor');
+  const map = {};
+  const allNames = [];
+  if(!box) return { map, allNames };
+  box.querySelectorAll('.team-roster-card .form-group').forEach(fg => {
+    const pIn = fg.querySelector('input[data-team-player]');
+    const uIn = fg.querySelector('input[data-team-player-uid]');
+    if(!pIn || !uIn) return;
+    const nm = String(pIn.value || '').trim();
+    const uid = normalizeUserId(uIn.value || '');
+    if(nm){
+      allNames.push(nm);
+      if(uid) map[nm] = uid;
+    }
+  });
+  return { map, allNames };
+}
+
 document.addEventListener('click', function(e){
   if(!e.target.closest('.hb-uid-wrap')){
     document.querySelectorAll('.hb-uid-dropdown.open').forEach(d => d.classList.remove('open'));
@@ -14849,13 +15028,16 @@ function updateActiveTournamentDetails(){
   }
 
   const applyName=name=>Object.prototype.hasOwnProperty.call(renameMap,name)?renameMap[name]:name;
-  const newPlayerLinks = getSlotPlayerLinks();
+  const isTeamT = (typeof isTeamTournament === 'function' && isTeamTournament(t));
+  const teamLinkData = isTeamT ? getTeamRosterPlayerLinks() : { map:{}, allNames:[] };
+  const newPlayerLinks = isTeamT ? teamLinkData.map : getSlotPlayerLinks();
+  const linkTargets = isTeamT ? teamLinkData.allNames : newPlayers;
   const curOrgAcc = (typeof hsGetSession === 'function') ? hsGetSession() : null;
   const myOwnUidKey = canonicalUserIdKey(curOrgAcc?.userId);
   t.playerLinks = t.playerLinks || {};
   t.pendingLinkInvites = t.pendingLinkInvites || {};
   let sentVerifyCount = 0;
-  newPlayers.forEach(nm => {
+  linkTargets.forEach(nm => {
     const enteredUid = newPlayerLinks[nm] || '';
     if(!enteredUid){
       if(t.playerLinks[nm]) delete t.playerLinks[nm];
@@ -15027,16 +15209,29 @@ function renderTeamRosterEditor(){
   const prev={};
   box.querySelectorAll('[data-team-idx]').forEach(card=>{
     const ti=card.getAttribute('data-team-idx');
-    prev[ti]={ name: card.querySelector('[data-team-name]')?.value||'', players: [...card.querySelectorAll('[data-team-player]')].map(i=>i.value||'') };
+    prev[ti]={
+      name: card.querySelector('[data-team-name]')?.value||'',
+      players: [...card.querySelectorAll('[data-team-player]')].map(i=>i.value||''),
+      uids: [...card.querySelectorAll('[data-team-player-uid]')].map(i=>i.value||'')
+    };
   });
   let html='';
   for(let ti=0;ti<teamCount;ti++){
-    const pv=prev[String(ti)]||{name:'',players:[]};
+    const pv=prev[String(ti)]||{name:'',players:[],uids:[]};
     const tname=pv.name||('Team '+(ti+1));
     html+='<div class="team-roster-card" data-team-idx="'+ti+'"><h4>Team '+(ti+1)+'</h4>';
-    html+='<div class="form-group" style="margin-bottom:8px"><label>Team name</label><input data-team-name placeholder="e.g. Titans" value="'+esc(tname)+'"></div><div class="team-roster-grid">';
+    html+='<div class="form-group" style="margin-bottom:8px"><label>Team name</label><input data-team-name placeholder="e.g. Team A" value="'+esc(tname)+'"></div><div class="team-roster-grid">';
     for(let i=0;i<ppt;i++){
-      html+='<div class="form-group"><label>Player '+(i+1)+'</label><input data-team-player data-p-idx="'+i+'" placeholder="Player '+(i+1)+'" value="'+esc(pv.players[i]||'')+'"></div>';
+      const keyId = 't' + ti + '_p' + i;
+      html+=`<div class="form-group">
+        <label>Player ${i+1}</label>
+        <input data-team-player data-p-idx="${i}" placeholder="Player ${i+1}" value="${esc(pv.players[i]||'')}">
+        <div class="hb-uid-wrap" style="margin-top:4px">
+          <input data-team-player-uid="${keyId}" value="${esc(pv.uids[i]||'')}" maxlength="12" placeholder="Link @abcde66" autocomplete="off" onfocus="openTeamUidSuggest('${keyId}', this.value)" oninput="this.value=normalizeUserId(this.value);openTeamUidSuggest('${keyId}', this.value)" style="font-size:11px;padding:5px 7px">
+          <div class="hb-uid-dropdown" id="hbTeamUidDrop_${keyId}"></div>
+          <div class="hb-uid-status" id="hbTeamUidStatus_${keyId}"></div>
+        </div>
+      </div>`;
     }
     html+='</div></div>';
   }
@@ -15558,6 +15753,19 @@ function launchNewTournament(){
     players.forEach((name,i)=>flatPlayerRecords.push({id:'player_'+Date.now().toString(36)+'_'+i.toString(36),name}));
   }
   const _creatorAcc=(typeof hsGetSession==='function')?hsGetSession():null; db.tournaments[newId]={id:newId,name,tagline:(document.getElementById('cfgTagline')?.value||'').trim(),playEnvironment:document.getElementById('cfgPlayEnvironment')?.value||'mobile',ownerAccountId:_creatorAcc?_creatorAcc.id:null,organizerEmail:_creatorAcc?String(_creatorAcc.contact||'').trim().toLowerCase():null,coOwnerEmails:[],competitionType:competitionType==='team'?'team':'player',teamSettings:competitionType==='team'?teamSettings:null,teams:competitionType==='team'?JSON.parse(JSON.stringify(teams)):null,matchFormat,overs:isTest?90:(parseInt(document.getElementById('cfgOvers')?.value,10)||5),maxWickets:isTest?10:(parseInt(document.getElementById('cfgMaxWickets')?.value,10)||5),testDays:isTest?5:null,oversPerDay:isTest?90:null,format,playEachTwice,bannerUrl:(document.getElementById('cfgBannerUrl')?.value||'').trim(),playoffMethod,qualifyCount,qualifyPerGroup:qpg,groupCount:custom?groupCount:(isTwoGroupFormat(format)?2:null),groupDistribution:custom?(document.getElementById('cfgGroupDistribution')?.value||'balanced'):(isTwoGroupFormat(format)?'manual':null),winPts:resolvePtsConfig(document.getElementById('cfgWinPts')?.value,3),tiePts:resolvePtsConfig(document.getElementById('cfgTiePts')?.value,1),bonusEnabled:!!document.getElementById('cfgBonusEnabled')?.checked,bonusPts:document.getElementById('cfgBonusEnabled')?.checked?Math.max(0,resolvePtsConfig(document.getElementById('cfgBonusPts')?.value,0)):0,nrPts:resolvePtsConfig(document.getElementById('cfgNrPts')?.value,1),rewards:readRewardsConfig(),adminPins:[newPin],players:players.slice(),playerRecords:flatPlayerRecords,currentStage:1,groups:groups?JSON.parse(JSON.stringify(groups)):null,stages:[stage]};
+  try{
+    const _initLinks = competitionType==='team' ? getTeamRosterPlayerLinks().map : getSlotPlayerLinks();
+    const _myKey = canonicalUserIdKey(_creatorAcc?.userId);
+    const _pLinks = {};
+    const _pInvs = {};
+    Object.entries(_initLinks || {}).forEach(([nm, uid]) => {
+      if(!nm || !uid) return;
+      if(_myKey && canonicalUserIdKey(uid) === _myKey) _pLinks[nm] = uid;
+      else _pInvs[nm] = { slotName: nm, userId: uid, invitedBy: _creatorAcc?.name || 'Organiser', invitedAt: Date.now() };
+    });
+    if(Object.keys(_pLinks).length) db.tournaments[newId].playerLinks = _pLinks;
+    if(Object.keys(_pInvs).length) db.tournaments[newId].pendingLinkInvites = _pInvs;
+  }catch(_e){}
   db.activeId=newId;
   selectedTournamentId=newId;
   generateStageFixtures(db.tournaments[newId],1);
@@ -15619,6 +15827,10 @@ function saveBannerUrl(){
 }
 function renderLogoManager(){
   const el=document.getElementById('logoManagerList'); if(!el) return;
+  if(setupMode==='new'){
+    el.innerHTML='<div class="muted" style="font-size:11.5px">Custom logos can be added right after launching your new tournament (from Manage → Banner &amp; Logos).</div>';
+    return;
+  }
   const t=getActiveTournament(); if(!t) return;
   t.customLogos=t.customLogos||{};
   const names=[];
@@ -15887,24 +16099,42 @@ function hbDialogResolve(val){
   if(typeof fn === 'function') fn(val);
 }
 
-async function createCommunityHome(){
+function createCommunityHome(){
   const acc=hsGetSession();
   if(!acc){ showToast('Please Sign In first to create a community.','error'); openAuthPopup('login'); return; }
-  const raw = await hbThemedPrompt({
-    title: '🌐 Create Community',
-    subtitle: 'Enter a name for your admin-led community hub.',
-    placeholder: 'e.g. Narsapur Cricket Club',
-    confirmText: 'Create'
-  });
-  const name=(raw||'').trim();
-  if(!name) return;
+  const modal = document.getElementById('hbCreateCommunityModal');
+  if(!modal) return;
+  ['hbCommNameIn','hbCommDescIn','hbCommTagIn'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  const mEl = document.getElementById('hbCommModeIn'); if(mEl) mEl.value='both';
+  const jEl = document.getElementById('hbCommJoinIn'); if(jEl) jEl.value='approval';
+  modal.classList.add('show');
+  setTimeout(()=>document.getElementById('hbCommNameIn')?.focus(), 40);
+}
+function closeCreateCommunityModal(){
+  document.getElementById('hbCreateCommunityModal')?.classList.remove('show');
+}
+async function submitCreateCommunityModal(){
+  const acc=hsGetSession();
+  if(!acc){ closeCreateCommunityModal(); openAuthPopup('login'); return; }
+  const name = String(document.getElementById('hbCommNameIn')?.value || '').trim();
+  const description = String(document.getElementById('hbCommDescIn')?.value || '').trim();
+  const focusMode = String(document.getElementById('hbCommModeIn')?.value || 'both');
+  const joinPolicy = String(document.getElementById('hbCommJoinIn')?.value || 'approval');
+  const tagline = String(document.getElementById('hbCommTagIn')?.value || '').trim();
+  if(name.length < 2){ showToast('Enter a community name (at least 2 characters).', 'error'); return; }
   ensureRecoveryStores();
   db.communities = db.communities || {};
-  const id='com_'+Date.now().toString(36);
-  db.communities[id]={id, name, ownerId:acc.id, coOwnerIds:[], tournamentIds:[], createdAt:Date.now()};
-  try{ syncCommunityCloud(id); saveDB(); window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
-  showToast('🌐 Community "' + name + '" created!','success');
-  hsNav('community');
+  const id = 'com_' + Date.now().toString(36);
+  db.communities[id] = {
+    id, name, description, focusMode, joinPolicy, tagline,
+    ownerId: acc.id, ownerName: acc.name || 'Organiser',
+    coOwnerIds: [], members: [], joinRequests: [], tournamentIds: [],
+    createdAt: Date.now()
+  };
+  closeCreateCommunityModal();
+  try{ await syncCommunityCloud(id); saveDB(); window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
+  showToast('🌐 Community "' + name + '" created!', 'success');
+  openCommunityDetailPage(id);
 }
 async function addCoOwnerHome(comId){
   const acc=hsGetSession();
@@ -16034,6 +16264,7 @@ async function deleteCurrentTournament(){
 }
 
 function esc(s){ return String(s||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function escJsAttr(s){ return esc(JSON.stringify(String(s ?? ''))); }
 function showToast(msg, type='success'){
   let toast = document.getElementById('appToast');
   if(!toast){ toast = document.createElement('div'); toast.id = 'appToast'; toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;padding:12px 20px;border-radius:10px;font-weight:700;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,0.5);transition:all 0.3s;max-width:90%;text-align:center;pointer-events:none;'; document.body.appendChild(toast); }
@@ -16736,7 +16967,7 @@ function createTestTournamentFromDev() {
       if(rel === 'friend') actHtml = `<button type="button" class="btn btn-danger btn-sm" onclick="removeFriendByUserId('${esc(clean)}');closePublicPlayerModal()">Remove Friend</button>`;
       else if(rel === 'sent') actHtml = `<button type="button" class="btn btn-secondary btn-sm" onclick="cancelFriendRequest('${esc(clean)}');closePublicPlayerModal()">⏳ Cancel Request</button>`;
       else if(rel === 'incoming') actHtml = `<button type="button" class="btn btn-success btn-sm" onclick="acceptFriendRequest('${esc(clean)}');closePublicPlayerModal()">✅ Accept Request</button>`;
-      else actHtml = `<button type="button" class="btn btn-primary btn-sm" onclick="sendFriendRequestTo('${esc(clean)}', ${JSON.stringify(displayName)});closePublicPlayerModal()">＋ Send Friend Request</button>`;
+      else actHtml = `<button type="button" class="btn btn-primary btn-sm" onclick="sendFriendRequestTo('${esc(clean)}', ${escJsAttr(displayName)});closePublicPlayerModal()">＋ Send Friend Request</button>`;
     }
     const ini = String(displayName || 'P').slice(0,2).toUpperCase();
     body.innerHTML = `
@@ -16760,7 +16991,8 @@ function createTestTournamentFromDev() {
         <div class="stat"><span>Titles</span><b>${cr.titles}</b></div>
         <div class="stat"><span>MVP Pts</span><b>${cr.mvp}</b></div>
       </div>
-      ${cr.awardsWon.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center">${cr.awardsWon.map(a=>`<span class="hb-award-chip">${esc(a.badge)} · ${esc(a.tourney)}</span>`).join('')}</div>` : '<div class="muted" style="text-align:center;font-size:11px">Career stats update automatically from verified linked tournaments.</div>'}
+      ${cr.awardsWon.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:8px">${cr.awardsWon.map(a=>`<span class="hb-award-chip">${esc(a.badge)} · ${esc(a.tourney)}</span>`).join('')}</div>` : ''}
+      ${cr.history.length ? `<div style="border-top:1px solid var(--card-border);padding-top:8px;text-align:left"><div class="muted" style="font-size:10px;font-weight:800;text-transform:uppercase;margin-bottom:4px">Tournaments Played (${cr.history.length})</div>${cr.history.slice(0,4).map(h=>`<div style="font-size:11.5px;padding:3px 0;display:flex;justify-content:space-between;gap:8px"><span>🏆 ${esc(h.name)}</span><span class="muted">${h.wins}W-${h.losses}L · ${h.runs}R · ${h.wickets}W</span></div>`).join('')}</div>` : '<div class="muted" style="text-align:center;font-size:11px">No verified tournaments linked to @' + esc(fakeAcc.userId) + ' yet.</div>'}
     `;
     modal.classList.add('show');
   }
@@ -16840,11 +17072,11 @@ function createTestTournamentFromDev() {
         else if(rel === 'friend') actionBtn = '<span class="pill pill-done" style="font-size:10px">✓ Friends</span>';
         else if(rel === 'sent') actionBtn = `<button type="button" class="btn btn-secondary btn-sm" onclick="cancelFriendRequest('${esc(u.userId)}')">⏳ Requested</button>`;
         else if(rel === 'incoming') actionBtn = `<button type="button" class="btn btn-success btn-sm" onclick="acceptFriendRequest('${esc(u.userId)}')">✅ Accept</button>`;
-        else actionBtn = `<button type="button" class="btn btn-primary btn-sm" onclick="sendFriendRequestTo('${esc(u.userId)}', ${JSON.stringify(u.name)})">＋ Add Friend</button>`;
+        else actionBtn = `<button type="button" class="btn btn-primary btn-sm" onclick="sendFriendRequestTo('${esc(u.userId)}', ${escJsAttr(u.name)})">＋ Add Friend</button>`;
         const ini = String(u.name || u.userId).slice(0,2).toUpperCase();
         return `<div class="hb-search-user-row">
-          <div class="hb-search-av" style="cursor:pointer" onclick="openPublicPlayerProfile('${esc(u.userId)}', ${JSON.stringify(u.name)})">${esc(ini)}</div>
-          <div style="flex:1;min-width:0;cursor:pointer" onclick="openPublicPlayerProfile('${esc(u.userId)}', ${JSON.stringify(u.name)})">
+          <div class="hb-search-av" style="cursor:pointer" onclick="openPublicPlayerProfile('${esc(u.userId)}', ${escJsAttr(u.name)})">${esc(ini)}</div>
+          <div style="flex:1;min-width:0;cursor:pointer" onclick="openPublicPlayerProfile('${esc(u.userId)}', ${escJsAttr(u.name)})">
             <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.name)}</div>
             <div style="font-size:11px;color:var(--accent);font-weight:700">@${esc(u.userId)} <span class="muted">· Tap for profile</span></div>
           </div>
@@ -16960,12 +17192,18 @@ function createTestTournamentFromDev() {
     if(!acc) return '';
     return canonicalUserIdKey(acc.userId) || String(acc.id || '');
   }
+  function normalizeFriendsBucket(raw){
+    if(!raw) return [];
+    if(Array.isArray(raw)) return raw.filter(Boolean);
+    if(typeof raw === 'object') return Object.values(raw).filter(Boolean);
+    return [];
+  }
   function getMyFriends(acc){
     ensureRecoveryStores();
     if(!acc) return [];
     const k1 = mySocialKey(acc);
-    const byKey = Array.isArray(db.friends[k1]) ? db.friends[k1] : [];
-    const byId = (acc.id && acc.id !== k1 && Array.isArray(db.friends[acc.id])) ? db.friends[acc.id] : [];
+    const byKey = normalizeFriendsBucket(db.friends[k1]);
+    const byId = (acc.id && acc.id !== k1) ? normalizeFriendsBucket(db.friends[acc.id]) : [];
     const seen = new Set();
     return [...byKey, ...byId].filter(f => {
       const fk = canonicalUserIdKey(f?.userId);
@@ -16995,17 +17233,45 @@ function createTestTournamentFromDev() {
     if(getIncomingFriendRequests(acc).some(r => canonicalUserIdKey(r.fromUserId) === tk)) return 'incoming';
     return 'none';
   }
-  async function syncFriendDataCloud(){
+  async function fbSocialWrite(path, method, payload){
+    const opts = { method };
+    if(payload !== undefined){ opts.headers = {'Content-Type':'application/json'}; opts.body = JSON.stringify(payload); }
+    let res = await fetch(await getAuthedFirebaseUrl(path, false), opts);
+    if(res.status === 401) res = await fetch(await getAuthedFirebaseUrl(path, true), opts);
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    return res;
+  }
+  async function fetchFriendDataCloud(silent){
     try{
-      await fetch(await getAuthedFirebaseUrl('friendRequests'), { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(db.friendRequests || {}) });
-      await fetch(await getAuthedFirebaseUrl('friends'), { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(db.friends || {}) });
+      ensureRecoveryStores();
+      const ts = '_ts=' + Date.now();
+      const u1 = await getAuthedFirebaseUrl('friendRequests');
+      const u2 = await getAuthedFirebaseUrl('friends');
+      const [r1, r2] = await Promise.all([
+        fetch(u1 + (u1.includes('?') ? '&' : '?') + ts, { cache:'no-store' }),
+        fetch(u2 + (u2.includes('?') ? '&' : '?') + ts, { cache:'no-store' })
+      ]);
+      if(r1.ok){
+        const d1 = await r1.json();
+        db.friendRequests = (d1 && typeof d1 === 'object') ? d1 : {};
+      }
+      if(r2.ok){
+        const d2 = await r2.json();
+        db.friends = (d2 && typeof d2 === 'object') ? d2 : {};
+      }
+      try{ window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(_){}
+      refreshHbNotifBadge();
+      if(!silent && document.body.classList.contains('home-hub')){
+        if(window.__hsPanel === 'myspace') renderHomeHub();
+        else if(window.__hsSearchQuery) renderHomeSearchResults();
+      }
     }catch(e){}
   }
   async function syncCommunityCloud(comId){
     const c = db.communities && db.communities[comId];
     if(!c) return;
     try{
-      await fetch(await getAuthedFirebaseUrl('communities/' + encodeURIComponent(comId)), { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(c) });
+      await fbSocialWrite('communities/' + encodeURIComponent(comId), 'PUT', c);
     }catch(e){}
   }
   async function sendFriendRequestTo(rawUid, knownName){
@@ -17016,6 +17282,7 @@ function createTestTournamentFromDev() {
     const tk = clean.toLowerCase();
     if(clean.length < 3){ showToast('Enter a valid @UserID (3–12 characters).', 'error'); return; }
     if(tk === canonicalUserIdKey(acc.userId)){ showToast('That is your own @UserID.', 'info'); return; }
+    await fetchFriendDataCloud(true);
     const rel = getFriendRelation(acc, clean);
     if(rel === 'friend'){ showToast('@' + clean + ' is already your friend.', 'info'); return; }
     if(rel === 'sent'){ showToast('Friend request already sent to @' + clean + '.', 'info'); return; }
@@ -17028,7 +17295,7 @@ function createTestTournamentFromDev() {
     }
     ensureRecoveryStores();
     const reqId = canonicalUserIdKey(acc.userId) + '__' + tk;
-    db.friendRequests[reqId] = {
+    const reqObj = {
       id: reqId,
       fromUserId: acc.userId,
       fromName: acc.name || acc.userId,
@@ -17038,8 +17305,14 @@ function createTestTournamentFromDev() {
       status: 'pending',
       sentAt: Date.now()
     };
+    db.friendRequests[reqId] = reqObj;
     try{ window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
-    await syncFriendDataCloud();
+    try{
+      await fbSocialWrite('friendRequests/' + encodeURIComponent(reqId), 'PUT', reqObj);
+    }catch(e){
+      showToast('⚠️ Could not sync friend request to cloud (' + (e.message||'offline') + '). Check sign-in.', 'error');
+      return;
+    }
     showToast('📩 Friend request sent to @' + (hit.userId || clean) + '!', 'success');
     if(window.__hsSearchQuery) renderHomeSearchResults();
     if(window.__hsPanel === 'myspace') renderHomeHub();
@@ -17056,23 +17329,40 @@ function createTestTournamentFromDev() {
   }
   async function acceptFriendRequest(fromUid){
     const acc = hsGetSession(); if(!acc) return;
+    await fetchFriendDataCloud(true);
     ensureRecoveryStores();
     const myKey = mySocialKey(acc);
     const fk = canonicalUserIdKey(fromUid);
-    const req = Object.values(db.friendRequests || {}).find(r => r && r.status === 'pending' && canonicalUserIdKey(r.toUserId) === myKey && canonicalUserIdKey(r.fromUserId) === fk);
-    if(!req) return;
+    const reqEntry = Object.entries(db.friendRequests || {}).find(([, r]) => r && r.status === 'pending' && canonicalUserIdKey(r.toUserId) === myKey && canonicalUserIdKey(r.fromUserId) === fk);
+    if(!reqEntry) return;
+    const [reqKey, req] = reqEntry;
     req.status = 'accepted';
     req.acceptedAt = Date.now();
-    db.friends[myKey] = Array.isArray(db.friends[myKey]) ? db.friends[myKey] : [];
-    db.friends[fk] = Array.isArray(db.friends[fk]) ? db.friends[fk] : [];
-    if(!db.friends[myKey].some(f => canonicalUserIdKey(f.userId) === fk)){
-      db.friends[myKey].push({ userId: req.fromUserId, name: req.fromName || req.fromUserId, addedAt: Date.now() });
+    const fObjForMe = { userId: req.fromUserId, name: req.fromName || req.fromUserId, addedAt: Date.now() };
+    const fObjForThem = { userId: acc.userId || myKey, name: acc.name || acc.userId, addedAt: Date.now() };
+    if(!db.friends[myKey] || Array.isArray(db.friends[myKey])){
+      const prev = normalizeFriendsBucket(db.friends[myKey]);
+      db.friends[myKey] = {};
+      prev.forEach(x => { const k = canonicalUserIdKey(x.userId); if(k) db.friends[myKey][k] = x; });
     }
-    if(!db.friends[fk].some(f => canonicalUserIdKey(f.userId) === myKey)){
-      db.friends[fk].push({ userId: acc.userId || myKey, name: acc.name || acc.userId, addedAt: Date.now() });
+    if(!db.friends[fk] || Array.isArray(db.friends[fk])){
+      const prev = normalizeFriendsBucket(db.friends[fk]);
+      db.friends[fk] = {};
+      prev.forEach(x => { const k = canonicalUserIdKey(x.userId); if(k) db.friends[fk][k] = x; });
     }
+    db.friends[myKey][fk] = fObjForMe;
+    db.friends[fk][myKey] = fObjForThem;
+    const revKey = myKey + '__' + fk;
+    if(db.friendRequests[revKey]) delete db.friendRequests[revKey];
     try{ window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
-    await syncFriendDataCloud();
+    try{
+      await Promise.all([
+        fbSocialWrite('friendRequests/' + encodeURIComponent(reqKey), 'PUT', req),
+        fbSocialWrite('friendRequests/' + encodeURIComponent(revKey), 'DELETE').catch(()=>{}),
+        fbSocialWrite('friends/' + encodeURIComponent(myKey) + '/' + encodeURIComponent(fk), 'PUT', fObjForMe),
+        fbSocialWrite('friends/' + encodeURIComponent(fk) + '/' + encodeURIComponent(myKey), 'PUT', fObjForThem)
+      ]);
+    }catch(e){}
     showToast('🤝 You and @' + req.fromUserId + ' are now friends!', 'success');
     refreshHbNotifBadge();
     if(document.body.classList.contains('home-hub')) renderHomeHub();
@@ -17082,12 +17372,13 @@ function createTestTournamentFromDev() {
     ensureRecoveryStores();
     const myKey = mySocialKey(acc);
     const fk = canonicalUserIdKey(fromUid);
+    const toDel = [];
     Object.keys(db.friendRequests || {}).forEach(k => {
       const r = db.friendRequests[k];
-      if(r && canonicalUserIdKey(r.toUserId) === myKey && canonicalUserIdKey(r.fromUserId) === fk) delete db.friendRequests[k];
+      if(r && canonicalUserIdKey(r.toUserId) === myKey && canonicalUserIdKey(r.fromUserId) === fk){ toDel.push(k); delete db.friendRequests[k]; }
     });
     try{ window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
-    await syncFriendDataCloud();
+    try{ await Promise.all(toDel.map(k => fbSocialWrite('friendRequests/' + encodeURIComponent(k), 'DELETE'))); }catch(e){}
     showToast('Friend request declined.', 'info');
     refreshHbNotifBadge();
     if(document.body.classList.contains('home-hub')) renderHomeHub();
@@ -17097,12 +17388,13 @@ function createTestTournamentFromDev() {
     ensureRecoveryStores();
     const myKey = mySocialKey(acc);
     const tk = canonicalUserIdKey(toUid);
+    const toDel = [];
     Object.keys(db.friendRequests || {}).forEach(k => {
       const r = db.friendRequests[k];
-      if(r && (canonicalUserIdKey(r.fromUserId) === myKey || r.fromAccountId === acc.id) && canonicalUserIdKey(r.toUserId) === tk) delete db.friendRequests[k];
+      if(r && (canonicalUserIdKey(r.fromUserId) === myKey || r.fromAccountId === acc.id) && canonicalUserIdKey(r.toUserId) === tk){ toDel.push(k); delete db.friendRequests[k]; }
     });
     try{ window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
-    await syncFriendDataCloud();
+    try{ await Promise.all(toDel.map(k => fbSocialWrite('friendRequests/' + encodeURIComponent(k), 'DELETE'))); }catch(e){}
     showToast('Cancelled request to @' + toUid, 'info');
     if(window.__hsSearchQuery) renderHomeSearchResults();
     if(window.__hsPanel === 'myspace') renderHomeHub();
@@ -17112,11 +17404,21 @@ function createTestTournamentFromDev() {
     ensureRecoveryStores();
     const myKey = mySocialKey(acc);
     const fk = canonicalUserIdKey(uid);
-    if(Array.isArray(db.friends[myKey])) db.friends[myKey] = db.friends[myKey].filter(f => canonicalUserIdKey(f.userId) !== fk);
-    if(Array.isArray(db.friends[acc.id])) db.friends[acc.id] = db.friends[acc.id].filter(f => canonicalUserIdKey(f.userId) !== fk);
-    if(Array.isArray(db.friends[fk])) db.friends[fk] = db.friends[fk].filter(f => canonicalUserIdKey(f.userId) !== myKey);
+    if(db.friends[myKey]){
+      if(Array.isArray(db.friends[myKey])) db.friends[myKey] = db.friends[myKey].filter(f => canonicalUserIdKey(f.userId) !== fk);
+      else delete db.friends[myKey][fk];
+    }
+    if(db.friends[fk]){
+      if(Array.isArray(db.friends[fk])) db.friends[fk] = db.friends[fk].filter(f => canonicalUserIdKey(f.userId) !== myKey);
+      else delete db.friends[fk][myKey];
+    }
     try{ window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
-    await syncFriendDataCloud();
+    try{
+      await Promise.all([
+        fbSocialWrite('friends/' + encodeURIComponent(myKey) + '/' + encodeURIComponent(fk), 'DELETE'),
+        fbSocialWrite('friends/' + encodeURIComponent(fk) + '/' + encodeURIComponent(myKey), 'DELETE')
+      ]);
+    }catch(e){}
     showToast('Removed @' + uid + ' from Friends', 'info');
     hsNav('myspace');
   }
@@ -17138,7 +17440,7 @@ function createTestTournamentFromDev() {
           if(!t || !t.pendingLinkInvites) return;
           Object.entries(t.pendingLinkInvites).forEach(([slot, inv])=>{
             if(inv && canonicalUserIdKey(inv.userId) === myUKey){
-              items.push({ id:'inv_'+t.id+'_'+slot, html:`<strong>✅ Verify Career Link:</strong> Organiser of <b>${esc(t.name)}</b> linked <b>${esc(slot)}</b> to your @${esc(acc.userId)}. <div style="display:flex;gap:6px;margin-top:5px"><button type="button" class="btn btn-success btn-sm" style="padding:2px 8px;font-size:10px" onclick="confirmStatLinkInvite('${esc(t.id)}', ${JSON.stringify(slot)})">Confirm</button><button type="button" class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:10px" onclick="rejectStatLinkInvite('${esc(t.id)}', ${JSON.stringify(slot)})">Decline</button></div>` });
+              items.push({ id:'inv_'+t.id+'_'+slot, html:`<strong>✅ Verify Career Link:</strong> Organiser of <b>${esc(t.name)}</b> linked <b>${esc(slot)}</b> to your @${esc(acc.userId)}. <div style="display:flex;gap:6px;margin-top:5px"><button type="button" class="btn btn-success btn-sm" style="padding:2px 8px;font-size:10px" onclick="confirmStatLinkInvite('${esc(t.id)}', ${escJsAttr(slot)})">Confirm</button><button type="button" class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:10px" onclick="rejectStatLinkInvite('${esc(t.id)}', ${escJsAttr(slot)})">Decline</button></div>` });
             }
           });
         });
@@ -17187,8 +17489,13 @@ function createTestTournamentFromDev() {
   }
   function toggleHbNotif(ev){
     if(ev) ev.stopPropagation();
+    const pop = document.getElementById('hbNotifPopover');
+    if(!pop) return;
     refreshHbNotifBadge();
-    document.getElementById('hbNotifPopover')?.classList.toggle('open');
+    const isOpen = pop.classList.toggle('open');
+    if(isOpen){
+      fetchFriendDataCloud(true).then(()=>{ if(pop.classList.contains('open')) refreshHbNotifBadge(); });
+    }
   }
   function markHbNotifsRead(){
     const sig = buildHbNotifications().map(i=>i.id).join('|');
@@ -17212,7 +17519,7 @@ function createTestTournamentFromDev() {
   async function createSquadGroupHome(){
     const acc = hsGetSession();
     if(!acc){ showToast('Please Sign In first to create a Group.', 'error'); openAuthPopup('login'); return; }
-    const rawG = await hbThemedPrompt({ title:'💬 Create Squad Group', subtitle:'Create a lightweight cross-device chat group for your squad or clan.', placeholder:'e.g. Hydra Clan, Sunday XI', confirmText:'Create Group' });
+    const rawG = await hbThemedPrompt({ title:'💬 Create Group', subtitle:'Create a player hub for tournament announcements & new cup registrations.', placeholder:'e.g. Abcd Group, Xyz XI', confirmText:'Create Group' });
     const name = (rawG || '').trim();
     if(!name) return;
     ensureRecoveryStores();
@@ -17347,6 +17654,14 @@ function createTestTournamentFromDev() {
     if(c.joinRequests.some(r=>r.accountId===acc.id)){
       showToast('Join request already sent to ' + c.name + '.', 'info'); return;
     }
+    if(c.joinPolicy === 'open'){
+      c.members.push({ accountId: acc.id, userId: acc.userId || '', name: acc.name || 'Player', joinedAt: Date.now() });
+      await syncCommunityCloud(comId);
+      try{ window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
+      showToast('🎉 You joined ' + c.name + '!', 'success');
+      renderHomeHub();
+      return;
+    }
     c.joinRequests.push({ accountId: acc.id, userId: acc.userId || '', name: acc.name || 'Player', requestedAt: Date.now() });
     await syncCommunityCloud(comId);
     try{ window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db)); }catch(e){}
@@ -17476,7 +17791,7 @@ function createTestTournamentFromDev() {
 
     let body = '';
 
-    /* -------- TAB 1: HOME (RESPONSIVE MOBILE + 2-COLUMN DESKTOP HUB • FLOATING SEARCH POPUP) -------- */
+    /* -------- TAB 1: HOME (CLEAN MOBILE STACK + BALANCED FULL-WIDTH DESKTOP BOARD) -------- */
     if (panel === 'menu') {
       const liveStripHtml = (() => {
         const liveRealLife = L.filter(([, tt]) => String(tt.playEnvironment || 'mobile') === 'real_life');
@@ -17497,59 +17812,63 @@ function createTestTournamentFromDev() {
       })();
 
       body += `
-        <div class="hb-desktop-2col">
-          <div>
-            <div class="hb-search-anchor">
-              <div class="hb-search-row">
-                <input type="search" placeholder="🔍 Search tournament, code, player or @UserID..." value="${esc(window.__hsSearchQuery||'')}" onfocus="if(this.value)renderHomeSearchResults()" oninput="onHomeSearchInput(this.value)">
-                ${acc
-                  ? `<button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;border-radius:12px" onclick="openCreateTournamentFromHome()">＋ New</button>`
-                  : `<button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;border-radius:12px" onclick="openAuthPopup('login')">Sign In</button>`}
-              </div>
-              <div id="hsSearchResults" class="hb-search-popup"></div>
+        <div class="hb-desktop-home-top">
+          <div class="hb-search-anchor">
+            <div class="hb-search-row">
+              <input type="search" placeholder="🔍 Search tournament, code, player or @UserID..." value="${esc(window.__hsSearchQuery||'')}" onfocus="if(this.value)renderHomeSearchResults()" oninput="onHomeSearchInput(this.value)">
+              ${acc
+                ? `<button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;border-radius:12px" onclick="openCreateTournamentFromHome()">＋ New Cup</button>`
+                : `<button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;border-radius:12px" onclick="openAuthPopup('login')">Sign In</button>`}
+              <button type="button" class="btn btn-secondary btn-sm hb-desktop-only-home" style="white-space:nowrap;border-radius:12px" onclick="openManageTournamentFromHome()">🔑 Unlock PIN</button>
             </div>
-            ${liveStripHtml}
-            <div class="hb-single-stack">
-              <button type="button" class="hb-compact-block" onclick="hsNav('live')">
-                <div class="hb-cb-ico live-ico">🔥</div>
-                <div class="hb-cb-body">
-                  <div class="hb-cb-title">Live Tournaments</div>
-                  <div class="hb-cb-sub">${L.length} active tournament${L.length===1?'':'s'} running now</div>
-                </div>
-                <span class="hb-cb-count">${L.length}</span>
-                <span class="hb-cb-chev">›</span>
-              </button>
-
-              <button type="button" class="hb-compact-block" onclick="hsNav('completed')">
-                <div class="hb-cb-ico done-ico">🏅</div>
-                <div class="hb-cb-body">
-                  <div class="hb-cb-title">Completed Tournaments</div>
-                  <div class="hb-cb-sub">${C.length} finished cup${C.length===1?'':'s'} &amp; champions</div>
-                </div>
-                <span class="hb-cb-count">${C.length}</span>
-                <span class="hb-cb-chev">›</span>
-              </button>
-            </div>
+            <div id="hsSearchResults" class="hb-search-popup"></div>
           </div>
+        </div>
 
-          <!-- Desktop-only right sidebar panel for clean widescreen feel -->
-          <div class="hb-desktop-only-side">
-            <div class="hs-card" style="margin-bottom:12px">
-              <div class="hs-card-title" style="margin-bottom:6px">⚡ Quick Actions</div>
-              <div class="muted" style="font-size:11.5px;margin-bottom:10px">Launch a tournament, unlock organiser mode with a PIN, or explore communities.</div>
-              <div style="display:flex;flex-direction:column;gap:8px">
-                <button type="button" class="btn btn-primary btn-sm" style="justify-content:center" onclick="openCreateTournamentFromHome()">＋ Host New Tournament</button>
-                <button type="button" class="btn btn-secondary btn-sm" style="justify-content:center" onclick="openManageTournamentFromHome()">🔑 Unlock Tournament by PIN</button>
-                <button type="button" class="btn btn-secondary btn-sm" style="justify-content:center" onclick="hsNav('community')">🌐 Browse Communities (${allComms.length})</button>
+        ${liveStripHtml}
+
+        <!-- Mobile compact 2-block navigation -->
+        <div class="hb-mobile-only-home">
+          <div class="hb-single-stack">
+            <button type="button" class="hb-compact-block" onclick="hsNav('live')">
+              <div class="hb-cb-ico live-ico">🔥</div>
+              <div class="hb-cb-body">
+                <div class="hb-cb-title">Live Tournaments</div>
+                <div class="hb-cb-sub">${L.length} active tournament${L.length===1?'':'s'} running now</div>
               </div>
+              <span class="hb-cb-count">${L.length}</span>
+              <span class="hb-cb-chev">›</span>
+            </button>
+
+            <button type="button" class="hb-compact-block" onclick="hsNav('completed')">
+              <div class="hb-cb-ico done-ico">🏅</div>
+              <div class="hb-cb-body">
+                <div class="hb-cb-title">Completed Tournaments</div>
+                <div class="hb-cb-sub">${C.length} finished cup${C.length===1?'':'s'} &amp; champions</div>
+              </div>
+              <span class="hb-cb-count">${C.length}</span>
+              <span class="hb-cb-chev">›</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Desktop full 2-column tournament dashboard (shows actual Live & Completed tournaments directly!) -->
+        <div class="hb-desktop-only-home">
+          <div class="hb-desktop-home-cols">
+            <div class="hb-desktop-col-box">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                <div><h3 style="margin:0;font-size:16px;font-weight:900">🔥 Live Tournaments</h3><div class="muted" style="font-size:11px">${L.length} active tournament(s)</div></div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="hsNav('live')">View All →</button>
+              </div>
+              ${listHtml(L, 'live')}
             </div>
-            <div class="hs-card">
-              <div class="hs-card-title" style="margin-bottom:6px">📊 Platform Overview</div>
-              <div class="statgrid" style="margin:0">
-                <div class="stat"><span>Live</span><b>${L.length}</b></div>
-                <div class="stat"><span>Finished</span><b>${C.length}</b></div>
-                <div class="stat"><span>Communities</span><b>${allComms.length}</b></div>
+
+            <div class="hb-desktop-col-box">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                <div><h3 style="margin:0;font-size:16px;font-weight:900">🏅 Completed Tournaments</h3><div class="muted" style="font-size:11px">${C.length} finished cup(s) &amp; champions</div></div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="hsNav('completed')">View All →</button>
               </div>
+              ${listHtml(C, 'completed')}
             </div>
           </div>
         </div>`;
@@ -17605,7 +17924,7 @@ function createTestTournamentFromDev() {
       }
     }
 
-    /* -------- DEDICATED COMMUNITY PAGE -------- */
+    /* -------- DEDICATED COMMUNITY PAGE (CLEAN MEMBER VIEW + SEPARATE OWNER CONTROLS TAB) -------- */
     else if (panel === 'community_detail') {
       const c = db.communities && db.communities[window.__hbActiveCommunityId];
       if(!c){ hsNav('community'); return; }
@@ -17614,37 +17933,43 @@ function createTestTournamentFromDev() {
       const allTourneys = Object.entries(db.tournaments || {}).filter(([, tt]) => developerMode || !isTestTournament(tt));
       const linked = (c.tournamentIds || []).map(id => [id, db.tournaments[id]]).filter(p => p[1]);
       const unlinkedOpts = allTourneys.filter(([tid]) => !(c.tournamentIds||[]).includes(tid)).map(([tid, tt]) => `<option value="${esc(tid)}">${esc(tt.name || tid)}</option>`).join('');
-      const cTab = window.__hbCommunityTab || 'tournaments';
+      let cTab = window.__hbCommunityTab || 'tournaments';
+      if(cTab === 'owner' && !isMgr) cTab = 'tournaments';
       const members = Array.isArray(c.members) ? c.members : [];
       const joinReqs = Array.isArray(c.joinRequests) ? c.joinRequests : [];
       const isMember = isMgr || (acc && members.some(m=>m.accountId===acc.id));
       const hasPendingReq = acc && joinReqs.some(r=>r.accountId===acc.id);
+      const focusLbl = c.focusMode==='mobile' ? '📱 Mobile Esports' : c.focusMode==='real_life' ? '🏏 Real-Life Cricket' : '🌐 Mobile & Real-Life';
+      const joinLbl = c.joinPolicy==='open' ? '🌐 Open Join' : '🔒 Approval Required';
 
       body += `
         <button type="button" class="hs-back" onclick="hsNav('community')">‹ Back to Communities</button>
         <div class="hb-detail-hero">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
-            <div>
-              <div style="font-size:20px;font-weight:900">🌐 ${esc(c.name)} ${isMgr?'<span class="hs-badge">ADMIN</span>':''}</div>
-              <div class="muted" style="font-size:11.5px;margin-top:3px">Owner: ${esc(owner?.name || 'Organiser')} · ${1 + (c.coOwnerIds||[]).length + members.length} member(s) · ${linked.length} tournament(s)</div>
+            <div style="min-width:0;flex:1">
+              <div style="font-size:20px;font-weight:900">🌐 ${esc(c.name)} ${isMgr?'<span class="hs-badge">OWNER / ADMIN</span>':''}</div>
+              ${c.tagline ? `<div style="font-size:11.5px;color:var(--accent);font-weight:700;margin-top:2px">${esc(c.tagline)}</div>` : ''}
+              <div class="muted" style="font-size:11.5px;margin-top:3px">Owner: ${esc(owner?.name || c.ownerName || 'Organiser')} · ${1 + (c.coOwnerIds||[]).length + members.length} member(s) · ${linked.length} tournament(s)</div>
+              ${c.description ? `<div class="hb-comm-desc">${esc(c.description)}</div>` : ''}
+              <div class="hb-comm-tags">
+                <span class="pill pill-pending" style="font-size:10px">${focusLbl}</span>
+                <span class="pill pill-done" style="font-size:10px">${joinLbl}</span>
+              </div>
             </div>
-            <div>
-              ${isMgr ? `<button type="button" class="btn btn-secondary btn-sm" onclick="addCoOwnerHome('${esc(c.id)}')">👤 +Co-Owner</button>`
+            <div style="flex-shrink:0">
+              ${isMgr ? ''
                 : (isMember ? '<span class="pill pill-done">✓ Member</span>'
                   : (hasPendingReq ? '<span class="pill pill-pending">⏳ Request Sent</span>'
-                    : `<button type="button" class="btn btn-primary btn-sm" onclick="requestJoinCommunityById('${esc(c.id)}')">＋ Request to Join</button>`))}
+                    : `<button type="button" class="btn btn-primary btn-sm" onclick="requestJoinCommunityById('${esc(c.id)}')">${c.joinPolicy==='open'?'＋ Join Community':'＋ Request to Join'}</button>`))}
             </div>
           </div>
-          ${isMgr ? `<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;align-items:center">
-            <select id="hsLinkTourSel_${esc(c.id)}" style="flex:1;min-width:160px;padding:6px 10px;font-size:12px"><option value="">Link tournament to this community…</option>${unlinkedOpts}</select>
-            <button type="button" class="btn btn-primary btn-sm" onclick="linkTournamentToCommunity('${esc(c.id)}')">🔗 Link</button>
-          </div>` : ''}
         </div>
 
         <div class="hb-subtabs">
           <button type="button" class="hb-subtab ${cTab==='tournaments'?'active':''}" onclick="window.__hbCommunityTab='tournaments';window.__hbCommunityFocusTid=null;renderHomeHub()">🏆 Tournaments (${linked.length})</button>
           <button type="button" class="hb-subtab ${cTab==='members'?'active':''}" onclick="window.__hbCommunityTab='members';renderHomeHub()">👥 Members (${1 + (c.coOwnerIds||[]).length + members.length})</button>
-          <button type="button" class="hb-subtab ${cTab==='details'?'active':''}" onclick="window.__hbCommunityTab='details';renderHomeHub()">📋 Details${isMgr && joinReqs.length ? ' ('+joinReqs.length+')' : ''}</button>
+          <button type="button" class="hb-subtab ${cTab==='details'?'active':''}" onclick="window.__hbCommunityTab='details';renderHomeHub()">📋 About</button>
+          ${isMgr ? `<button type="button" class="hb-subtab ${cTab==='owner'?'active':''}" onclick="window.__hbCommunityTab='owner';renderHomeHub()">⚙️ Owner Controls${joinReqs.length ? ' ('+joinReqs.length+')' : ''}</button>` : ''}
         </div>`;
 
       if(cTab === 'tournaments'){
@@ -17659,7 +17984,6 @@ function createTestTournamentFromDev() {
             <div class="hs-card-meta" style="margin-bottom:10px">${b==='completed'?'🏅 Completed':'🔥 Live'} · ${(focusedT.players||[]).length} participants · ${(focusedT.stages||[]).length} stage(s) · ${focusedT.overs||5} overs</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn btn-primary btn-sm" onclick="openTournamentFromHome('${esc(focusedT.id)}')">Open Full Tournament →</button>
-              ${isMgr ? `<button type="button" class="btn btn-danger btn-sm" onclick="unlinkTournamentFromCommunity('${esc(c.id)}','${esc(focusedT.id)}')">Unlink</button>` : ''}
             </div>
           </div>`;
         }
@@ -17669,21 +17993,20 @@ function createTestTournamentFromDev() {
             <div class="hb-comm-linked-name" onclick="window.__hbCommunityFocusTid='${esc(tid)}';renderHomeHub()">🏆 ${esc(tt.name||tid)} <span class="muted" style="font-size:10px;font-weight:700">· ${b==='completed'?'Completed':'Live'}</span></div>
             <div style="display:flex;gap:5px;flex-shrink:0">
               <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px;font-size:10.5px" onclick="openTournamentFromHome('${esc(tid)}')">Open →</button>
-              ${isMgr ? `<button type="button" class="btn btn-danger btn-sm" style="padding:3px 8px;font-size:10.5px" onclick="unlinkTournamentFromCommunity('${esc(c.id)}','${esc(tid)}')">Unlink</button>` : ''}
             </div>
           </div>`;
-        }).join('')}</div>` : '<div class="hs-empty">No tournaments linked to this community yet.</div>';
+        }).join('')}</div>` : '<div class="hs-empty">No tournaments in this community yet.</div>';
       }
       else if(cTab === 'members'){
         body += `<div class="hs-card">
-          <div style="padding:6px 0"><b>${esc(owner?.name || 'Organiser')}</b> <span class="hs-badge">OWNER</span></div>
+          <div style="padding:6px 0"><b>${esc(owner?.name || c.ownerName || 'Organiser')}</b> <span class="hs-badge">OWNER</span></div>
           ${(c.coOwnerIds||[]).map(cid=>{ const co = db.accounts && db.accounts[cid]; return `<div style="padding:6px 0;border-top:1px solid var(--card-border)"><b>${esc(co?.name || cid)}</b> <span class="hs-code-badge">CO-OWNER</span></div>`; }).join('')}
-          ${members.map(m=>`<div style="padding:6px 0;border-top:1px solid var(--card-border)"><b>${esc(m.name)}</b> ${m.userId?`<span style="font-size:11px;color:var(--accent)">@${esc(m.userId)}</span>`:''}</div>`).join('')}
+          ${members.map(m=>`<div style="padding:6px 0;border-top:1px solid var(--card-border);cursor:${m.userId?'pointer':'default'}" ${m.userId?`onclick="openPublicPlayerProfile('${esc(m.userId)}', ${escJsAttr(m.name)})"`:''}><b>${esc(m.name)}</b> ${m.userId?`<span style="font-size:11px;color:var(--accent)">@${esc(m.userId)}</span>`:''}</div>`).join('')}
         </div>`;
       }
-      else {
+      else if(cTab === 'owner' && isMgr){
         body += `
-          ${isMgr && joinReqs.length ? `<div class="hs-card" style="margin-bottom:10px;border-color:rgba(56,189,248,0.45)">
+          ${joinReqs.length ? `<div class="hs-card hb-owner-panel-card" style="margin-bottom:10px">
             <div class="hs-card-title" style="margin-bottom:8px">📩 Pending Join Requests (${joinReqs.length})</div>
             ${joinReqs.map((r, idx)=>`
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--card-border)">
@@ -17694,9 +18017,35 @@ function createTestTournamentFromDev() {
                 </div>
               </div>`).join('')}
           </div>` : ''}
+
+          <div class="hs-card hb-owner-panel-card" style="margin-bottom:10px">
+            <div class="hs-card-title" style="margin-bottom:4px">👤 Co-Owners &amp; Admin Team</div>
+            <div class="muted" style="font-size:11px;margin-bottom:10px">${(c.coOwnerIds||[]).length}/3 co-owners assigned. Visible only to Owner &amp; Co-Owners.</div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="addCoOwnerHome('${esc(c.id)}')">👤 Add Co-Owner</button>
+          </div>
+
+          <div class="hs-card hb-owner-panel-card" style="margin-bottom:10px">
+            <div class="hs-card-title" style="margin-bottom:4px">🔗 Link Existing / Old Tournaments (Optional)</div>
+            <div class="muted" style="font-size:11px;margin-bottom:10px">Optional side tool to attach past or standalone tournaments into this community.</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+              <select id="hsLinkTourSel_${esc(c.id)}" style="flex:1;min-width:160px;padding:6px 10px;font-size:12px"><option value="">Choose an existing tournament…</option>${unlinkedOpts}</select>
+              <button type="button" class="btn btn-primary btn-sm" onclick="linkTournamentToCommunity('${esc(c.id)}')">🔗 Link</button>
+            </div>
+            ${linked.length ? `<div style="border-top:1px solid var(--card-border);padding-top:8px">
+              <div class="muted" style="font-size:10px;font-weight:800;margin-bottom:6px;text-transform:uppercase">Linked Tournaments (${linked.length})</div>
+              ${linked.map(([tid, tt]) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0">
+                <span style="font-size:12px;font-weight:700">🏆 ${esc(tt.name||tid)}</span>
+                <button type="button" class="btn btn-danger btn-sm" style="padding:2px 8px;font-size:10px" onclick="unlinkTournamentFromCommunity('${esc(c.id)}','${esc(tid)}')">Unlink</button>
+              </div>`).join('')}
+            </div>` : ''}
+          </div>`;
+      }
+      else {
+        body += `
           <div class="hs-card">
             <div class="hs-card-title" style="margin-bottom:6px">📋 About ${esc(c.name)}</div>
-            <div class="muted" style="font-size:12px;line-height:1.5">Created ${new Date(c.createdAt||Date.now()).toLocaleDateString()} · Controlled by Owner &amp; Co-Owners. Additional community page tabs &amp; details can be expanded as planned.</div>
+            <div style="font-size:12.5px;line-height:1.5;margin-bottom:8px">${esc(c.description || 'Community hub for cricket tournaments, player rosters, and season history.')}</div>
+            <div class="muted" style="font-size:11.5px">Focus: ${focusLbl} · Join: ${joinLbl} · Created ${new Date(c.createdAt||Date.now()).toLocaleDateString()}</div>
           </div>`;
       }
     }
@@ -17722,53 +18071,60 @@ function createTestTournamentFromDev() {
         }).join('') + '</div>' : '<div class="hs-empty">No groups yet. Tap <b>＋ New Group</b> to gather players for tournament announcements &amp; registrations.</div>'}`;
     }
 
-    /* -------- DEDICATED GROUP PAGE (ANNOUNCEMENTS, TOURNAMENT REGISTRATION & MEMBERS) -------- */
+    /* -------- DEDICATED GROUP PAGE (CLEAN MEMBER VIEW + SEPARATE ORGANISER CONTROLS TAB) -------- */
     else if (panel === 'group_detail') {
       const g = db.groups && db.groups[window.__hbActiveGroupPageId];
       if(!g){ hsNav('groups'); return; }
       const isGrpOwner = acc && g.ownerId === acc.id;
       const members = Array.isArray(g.members) ? g.members : [];
       const msgs = Array.isArray(g.messages) ? g.messages.slice(-40) : [];
+      let gTab = window.__hbGroupTab || 'feed';
+      if(gTab === 'owner' && !isGrpOwner) gTab = 'feed';
       body += `
         <button type="button" class="hs-back" onclick="hsNav('groups')">‹ Back to Groups</button>
         <div class="hb-detail-hero">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-            <div>
-              <div style="font-size:19px;font-weight:900">💬 ${esc(g.name)}</div>
-              <div class="muted" style="font-size:11.5px;margin-top:2px">${members.length + 1} member(s) · Announcements &amp; Tournament Registration Hub</div>
-            </div>
-            ${isGrpOwner ? `<button type="button" class="btn btn-primary btn-sm" onclick="addMemberToGroupPage('${esc(g.id)}')">＋ Add Player (@UserID)</button>` : ''}
-          </div>
+          <div style="font-size:19px;font-weight:900">💬 ${esc(g.name)} ${isGrpOwner?'<span class="hs-badge">ORGANISER</span>':''}</div>
+          <div class="muted" style="font-size:11.5px;margin-top:3px">${members.length + 1} member(s) · Announcements &amp; New Tournament Registration Hub</div>
         </div>
 
-        <div class="hb-desktop-2col">
-          <div class="hs-card">
-            <div class="hs-card-title" style="margin-bottom:8px">📢 Announcements &amp; Updates</div>
-            <div style="max-height:360px;overflow-y:auto;margin-bottom:10px">
-              ${msgs.length ? msgs.map(m => {
-                const tStr = m.ts ? new Date(m.ts).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : '';
-                return `<div class="hb-announce-card">
-                  <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;color:var(--accent);margin-bottom:3px"><span>${esc(m.sender||'Member')} ${m.handle?esc(m.handle):''}</span><span class="muted">${esc(tStr)}</span></div>
-                  <div style="font-size:12.5px;line-height:1.45">${esc(m.text||'')}</div>
-                </div>`;
-              }).join('') : '<div class="hs-empty">No announcements yet. Post an update or registration call below.</div>'}
-            </div>
-            <div style="display:flex;gap:6px">
-              <input id="hbGroupPageMsgInput" placeholder="Post tournament announcement or update..." style="flex:1;padding:8px 11px;font-size:12.5px" onkeydown="if(event.key==='Enter')postGroupAnnouncement('${esc(g.id)}')">
-              <button type="button" class="btn btn-primary btn-sm" onclick="postGroupAnnouncement('${esc(g.id)}')">Send</button>
-            </div>
-          </div>
+        <div class="hb-subtabs">
+          <button type="button" class="hb-subtab ${gTab==='feed'?'active':''}" onclick="window.__hbGroupTab='feed';renderHomeHub()">📢 Announcements (${msgs.length})</button>
+          <button type="button" class="hb-subtab ${gTab==='members'?'active':''}" onclick="window.__hbGroupTab='members';renderHomeHub()">👥 Members (${members.length + 1})</button>
+          ${isGrpOwner ? `<button type="button" class="hb-subtab ${gTab==='owner'?'active':''}" onclick="window.__hbGroupTab='owner';renderHomeHub()">⚙️ Organiser Controls</button>` : ''}
+        </div>`;
 
-          <div class="hs-card">
-            <div class="hs-card-title" style="margin-bottom:8px">👥 Members (${members.length + 1})</div>
-            <div style="padding:6px 0;font-size:12.5px"><b>Group Organiser</b> <span class="hs-badge">ADMIN</span></div>
-            ${members.length ? members.map(m => `
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--card-border);cursor:pointer" onclick="openPublicPlayerProfile('${esc(m.userId)}', ${JSON.stringify(m.name)})">
-                <div><b style="font-size:12.5px">${esc(m.name)}</b> <span style="font-size:11px;color:var(--accent)">@${esc(m.userId)}</span></div>
-                <span class="muted" style="font-size:10.5px">Profile ›</span>
-              </div>`).join('') : '<div class="muted" style="font-size:11.5px;padding-top:6px">No extra players added yet. Organiser can add players by @UserID.</div>'}
+      if(gTab === 'feed'){
+        body += `<div class="hs-card">
+          <div style="max-height:380px;overflow-y:auto;margin-bottom:10px">
+            ${msgs.length ? msgs.map(m => {
+              const tStr = m.ts ? new Date(m.ts).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : '';
+              return `<div class="hb-announce-card">
+                <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;color:var(--accent);margin-bottom:3px"><span>${esc(m.sender||'Member')} ${m.handle?esc(m.handle):''}</span><span class="muted">${esc(tStr)}</span></div>
+                <div style="font-size:12.5px;line-height:1.45">${esc(m.text||'')}</div>
+              </div>`;
+            }).join('') : '<div class="hs-empty">No announcements yet. Organiser announcements &amp; tournament registration updates appear here.</div>'}
+          </div>
+          <div style="display:flex;gap:6px">
+            <input id="hbGroupPageMsgInput" placeholder="Post tournament announcement or update..." style="flex:1;padding:8px 11px;font-size:12.5px" onkeydown="if(event.key==='Enter')postGroupAnnouncement('${esc(g.id)}')">
+            <button type="button" class="btn btn-primary btn-sm" onclick="postGroupAnnouncement('${esc(g.id)}')">Send</button>
           </div>
         </div>`;
+      } else if(gTab === 'members'){
+        body += `<div class="hs-card">
+          <div style="padding:6px 0;font-size:12.5px"><b>Group Organiser</b> <span class="hs-badge">ADMIN</span></div>
+          ${members.length ? members.map(m => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--card-border);cursor:pointer" onclick="openPublicPlayerProfile('${esc(m.userId)}', ${escJsAttr(m.name)})">
+              <div><b style="font-size:12.5px">${esc(m.name)}</b> <span style="font-size:11px;color:var(--accent)">@${esc(m.userId)}</span></div>
+              <span class="muted" style="font-size:10.5px">Profile ›</span>
+            </div>`).join('') : '<div class="muted" style="font-size:11.5px;padding-top:6px">No extra players added yet.</div>'}
+        </div>`;
+      } else if(gTab === 'owner' && isGrpOwner){
+        body += `<div class="hs-card hb-owner-panel-card">
+          <div class="hs-card-title" style="margin-bottom:4px">⚙️ Group Organiser Controls</div>
+          <div class="muted" style="font-size:11px;margin-bottom:10px">Only visible to the Group Organiser. Add players to notify them about upcoming tournaments &amp; registrations.</div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addMemberToGroupPage('${esc(g.id)}')">＋ Add Player by @UserID</button>
+        </div>`;
+      }
     }
 
     /* -------- TAB 4: MY SPACE (BOTTOM DOCK — COMPLETE PLAYER DATA & CONTROLS) -------- */
@@ -17807,7 +18163,7 @@ function createTestTournamentFromDev() {
           <div class="hb-subtabs">
             <button type="button" class="hb-subtab ${msTab==='overview'?'active':''}" onclick="window.__hbMySpaceTab='overview';renderHomeHub()">📊 Stats &amp; Awards</button>
             <button type="button" class="hb-subtab ${msTab==='tournaments'?'active':''}" onclick="window.__hbMySpaceTab='tournaments';renderHomeHub()">🏆 Tournaments (${myOwned.length + cr.history.length})</button>
-            <button type="button" class="hb-subtab ${msTab==='social'?'active':''}" onclick="window.__hbMySpaceTab='social';renderHomeHub()">🤝 Friends &amp; Clubs</button>
+            <button type="button" class="hb-subtab ${msTab==='social'?'active':''}" onclick="window.__hbMySpaceTab='social';renderHomeHub();fetchFriendDataCloud(false)">🤝 Friends &amp; Clubs${incFriendReqs.length?' ('+incFriendReqs.length+')':''}</button>
             <button type="button" class="hb-subtab ${msTab==='settings'?'active':''}" onclick="window.__hbMySpaceTab='settings';renderHomeHub()">⚙️ Options</button>
           </div>`;
 
@@ -17829,8 +18185,8 @@ function createTestTournamentFromDev() {
                 ${myInvs.map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--card-border);font-size:12px">
                   <span><b>${esc(x.tname)}</b> linked slot <b>${esc(x.slot)}</b> to your @${esc(acc.userId)}</span>
                   <div style="display:flex;gap:5px">
-                    <button type="button" class="btn btn-success btn-sm" onclick="confirmStatLinkInvite('${esc(x.tid)}', ${JSON.stringify(x.slot)})">Confirm</button>
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="rejectStatLinkInvite('${esc(x.tid)}', ${JSON.stringify(x.slot)})">Decline</button>
+                    <button type="button" class="btn btn-success btn-sm" onclick="confirmStatLinkInvite('${esc(x.tid)}', ${escJsAttr(x.slot)})">Confirm</button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="rejectStatLinkInvite('${esc(x.tid)}', ${escJsAttr(x.slot)})">Decline</button>
                   </div>
                 </div>`).join('')}
               </div>`;
@@ -17899,11 +18255,14 @@ function createTestTournamentFromDev() {
             <div class="hs-card" style="margin-bottom:10px">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
                 <div class="hs-card-title">🤝 Friends (${myFriends.length})</div>
-                <button type="button" class="btn btn-primary btn-sm" onclick="addFriendByUserId()">＋ Send Request</button>
+                <div style="display:flex;gap:6px">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="fetchFriendDataCloud(false);showToast('🔄 Checked for new friend requests','info')">🔄</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="addFriendByUserId()">＋ Send Request</button>
+                </div>
               </div>
               ${myFriends.length ? myFriends.map(f=>`
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--card-border)">
-                  <div style="cursor:pointer" onclick="openPublicPlayerProfile('${esc(f.userId)}', ${JSON.stringify(f.name)})"><b style="font-size:13px">${esc(f.name)}</b> <span style="font-size:11px;color:var(--accent)">@${esc(f.userId)}</span> <span class="muted" style="font-size:10px">· Profile ›</span></div>
+                  <div style="cursor:pointer" onclick="openPublicPlayerProfile('${esc(f.userId)}', ${escJsAttr(f.name)})"><b style="font-size:13px">${esc(f.name)}</b> <span style="font-size:11px;color:var(--accent)">@${esc(f.userId)}</span> <span class="muted" style="font-size:10px">· Profile ›</span></div>
                   <button type="button" class="btn btn-danger btn-sm" style="padding:2px 8px;font-size:10px" onclick="removeFriendByUserId('${esc(f.userId)}')">Remove</button>
                 </div>`).join('') : '<div class="muted" style="font-size:11.5px">No friends yet. Send a friend request by @UserID — they appear here once accepted.</div>'}
               ${sentFriendReqs.length ? `<div style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--card-border)">
@@ -18117,6 +18476,48 @@ function createTestTournamentFromDev() {
     </div>
    </div>
   </div>
+
+  <!-- V23 Create Community Multi-Field Modal -->
+  <div id="hbCreateCommunityModal" class="admin-unlock-modal" onclick="if(event.target===this)closeCreateCommunityModal()">
+   <div class="admin-unlock-box hb-dialog-box" style="width:min(440px,100%)">
+    <div class="hb-dialog-title">🌐 Create Community</div>
+    <div class="hb-dialog-sub">Set up a dedicated hub for your players, tournaments, and community identity.</div>
+    <div class="form-group" style="margin-bottom:9px">
+     <label style="font-size:10.5px">Community Name *</label>
+     <input id="hbCommNameIn" placeholder="e.g. Abc Cricket Club" maxlength="48">
+    </div>
+    <div class="form-group" style="margin-bottom:9px">
+     <label style="font-size:10.5px">Description / Bio (Optional)</label>
+     <textarea id="hbCommDescIn" rows="2" placeholder="e.g. Weekly tournaments, rules &amp; community updates..." maxlength="220"></textarea>
+    </div>
+    <div class="grid-2" style="gap:8px;margin-bottom:9px">
+     <div class="form-group" style="margin:0">
+      <label style="font-size:10.5px">Focus / Mode</label>
+      <select id="hbCommModeIn">
+       <option value="both">🌐 Mobile &amp; Real-Life</option>
+       <option value="mobile">📱 Mobile Esports</option>
+       <option value="real_life">🏏 Real-Life Cricket</option>
+      </select>
+     </div>
+     <div class="form-group" style="margin:0">
+      <label style="font-size:10.5px">Join Policy</label>
+      <select id="hbCommJoinIn">
+       <option value="approval">🔒 Approval Required</option>
+       <option value="open">🌐 Open to Join</option>
+      </select>
+     </div>
+    </div>
+    <div class="form-group" style="margin-bottom:12px">
+     <label style="font-size:10.5px">Tagline / Region (Optional)</label>
+     <input id="hbCommTagIn" placeholder="e.g. Abcd League Hub" maxlength="40">
+    </div>
+    <div class="hb-dialog-actions">
+     <button type="button" class="btn btn-secondary btn-sm" onclick="closeCreateCommunityModal()">Cancel</button>
+     <button type="button" class="btn btn-primary btn-sm" onclick="submitCreateCommunityModal()">🌐 Create Community</button>
+    </div>
+   </div>
+  </div>
+
 
   <div id="hbGroupChatModal" class="admin-unlock-modal" onclick="if(event.target===this)closeHbGroupChat()">
     <div class="admin-unlock-box hb-chat-box">
