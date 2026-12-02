@@ -17233,11 +17233,40 @@ function createTestTournamentFromDev() {
     if(getIncomingFriendRequests(acc).some(r => canonicalUserIdKey(r.fromUserId) === tk)) return 'incoming';
     return 'none';
   }
+  async function ensureFirebaseUserForSocial(){
+    try{ if(!__fbReady && typeof initFirebaseAuth === 'function') initFirebaseAuth(); }catch(_){}
+    try{
+      if(__fbAuth){
+        if(__fbAuth.currentUser) return __fbAuth.currentUser;
+        if(typeof __fbAuth.authStateReady === 'function'){
+          await __fbAuth.authStateReady();
+          if(__fbAuth.currentUser) return __fbAuth.currentUser;
+        }
+        const acc = (typeof hsGetSession === 'function') ? hsGetSession() : null;
+        if(acc && acc.contact && acc.passHash){
+          try{
+            const cred = await __fbAuth.signInWithEmailAndPassword(String(acc.contact).trim(), String(acc.passHash));
+            if(cred && cred.user) return cred.user;
+          }catch(_e){}
+        }
+      }
+    }catch(_e){}
+    return __fbUser || (__fbAuth && __fbAuth.currentUser) || null;
+  }
   async function fbSocialWrite(path, method, payload){
     const opts = { method };
     if(payload !== undefined){ opts.headers = {'Content-Type':'application/json'}; opts.body = JSON.stringify(payload); }
+    await ensureFirebaseUserForSocial();
     let res = await fetch(await getAuthedFirebaseUrl(path, false), opts);
-    if(res.status === 401) res = await fetch(await getAuthedFirebaseUrl(path, true), opts);
+    if(res.status === 401){
+      await ensureFirebaseUserForSocial();
+      res = await fetch(await getAuthedFirebaseUrl(path, true), opts);
+    }
+    if(res.status === 401){
+      const err = new Error('Sign in with your account to send friend requests (401)');
+      err.status = 401;
+      throw err;
+    }
     if(!res.ok) throw new Error('HTTP ' + res.status);
     return res;
   }
@@ -17310,7 +17339,9 @@ function createTestTournamentFromDev() {
     try{
       await fbSocialWrite('friendRequests/' + encodeURIComponent(reqId), 'PUT', reqObj);
     }catch(e){
-      showToast('⚠️ Could not sync friend request to cloud (' + (e.message||'offline') + '). Check sign-in.', 'error');
+      const errTxt = (e && e.status === 401) ? 'Please Sign In with your account first to sync friend requests (401)' : ('Could not sync friend request (' + (e && e.message ? e.message : 'offline') + ')');
+      showToast('⚠️ ' + errTxt, 'error');
+      if(e && e.status === 401) openAuthPopup('login');
       return;
     }
     showToast('📩 Friend request sent to @' + (hit.userId || clean) + '!', 'success');
