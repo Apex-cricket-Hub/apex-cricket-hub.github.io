@@ -3,7 +3,7 @@
  <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
-<title>HuBix Play • V25</title>
+<title>HuBix Play • V26</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
 :root{
@@ -5247,6 +5247,603 @@ body.theme-light .hb-pcard-row {
 }
 </style>
 
+
+<style id="hubix-v26-upgrade">
+/* === 1. FIX SLIDING TAB BAR BORDER (ZERO BLUE OUTLINE IN LIGHT THEME) === */
+.hb-subtabs.hb-sliding-bar .hb-subtab,
+.hb-subtabs.hb-sliding-bar .hb-subtab.active,
+.hb-subtabs.hb-sliding-bar .hb-subtab.hovering,
+body.theme-light .hb-subtabs.hb-sliding-bar .hb-subtab,
+body.theme-light .hb-subtabs.hb-sliding-bar .hb-subtab.active,
+body.theme-light .hb-subtabs.hb-sliding-bar .hb-subtab.hovering {
+  background: transparent !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+body.theme-light .hb-subtabs.hb-sliding-bar .hb-subtab {
+  color: #1e3a8a !important;
+}
+body.theme-light .hb-subtabs.hb-sliding-bar .hb-subtab.active,
+body.theme-light .hb-subtabs.hb-sliding-bar .hb-subtab.hovering {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(15, 23, 42, 0.34);
+}
+.hb-subtabs.hb-sliding-bar .hb-tab-lens {
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: linear-gradient(135deg, #0ea5e9 0%, #7c3aed 56%, #f59e0b 100%) !important;
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.38), inset 0 1.5px 2px rgba(255, 255, 255, 0.62) !important;
+}
+
+/* === 2. FIX PLAYER LINKING DROPDOWN BLEED-THROUGH (100% SOLID OPAQUE) === */
+.player-slot-locked {
+  opacity: 1 !important;
+}
+.player-slot-locked .player-slot-status {
+  opacity: 0.78;
+}
+.hb-uid-dropdown {
+  z-index: 1200 !important;
+  background: #0b1428 !important;
+  opacity: 1 !important;
+}
+body.theme-light .hb-uid-dropdown {
+  background: #1b2847 !important;
+  border: 1.5px solid rgba(129, 140, 248, 0.62) !important;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.42) !important;
+  opacity: 1 !important;
+}
+
+/* === 3. COLLAPSIBLE TOP BANNER (ONLY IN MANAGE & MATCH ENTRY) === */
+#hbBannerToggleRow {
+  display: none;
+  justify-content: center;
+  margin-top: 4px;
+}
+body.in-app.hb-can-hide-banner #hbBannerToggleRow {
+  display: flex !important;
+}
+.hb-banner-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(15, 23, 42, 0.56);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s ease, color 0.15s ease;
+}
+body.theme-light .hb-banner-toggle-btn {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(79, 70, 229, 0.28);
+  color: #1e3a8a;
+}
+.hb-banner-toggle-btn:active { transform: scale(0.94); }
+body.in-app.hb-can-hide-banner.hb-banner-collapsed #activeTournamentHeader,
+body.in-app.hb-can-hide-banner.hb-banner-collapsed #activeTournamentTagline,
+body.in-app.hb-can-hide-banner.hb-banner-collapsed #tourneyBannerWrap {
+  display: none !important;
+}
+
+/* === 4. SLIMMER TOURNAMENT BOTTOM DOCK + TINY COLLAPSE ARROW (WHOLE TOURNAMENT) === */
+@media(max-width: 899px) {
+  #apexLiquidDockShell {
+    width: min(86vw, 372px) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+  .apex-glass-dock {
+    padding: 5px !important;
+    border-radius: 23px !important;
+  }
+  .apex-glass-lens {
+    top: 4px !important;
+    bottom: 4px !important;
+    left: 5px !important;
+    border-radius: 18px !important;
+  }
+  .apex-dock-btn {
+    padding: 5px 1px !important;
+    gap: 1px !important;
+  }
+  .apex-dock-btn .ico { font-size: 16.5px !important; }
+  .apex-dock-btn .lbl { font-size: 9px !important; }
+  #apexAdminCapsuleShell {
+    bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+  .apex-admin-capsule {
+    min-width: 214px !important;
+    padding: 4px !important;
+  }
+  .apex-admin-btn {
+    padding: 6px 11px !important;
+    font-size: 11px !important;
+  }
+  .hb-dock-hide-chip {
+    position: absolute;
+    top: -17px;
+    right: 14px;
+    height: 17px;
+    padding: 0 9px;
+    border-radius: 999px 999px 0 0;
+    border: 1px solid var(--lg-dock-border);
+    border-bottom: 0;
+    background: var(--lg-dock-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+  }
+  body.theme-light .hb-dock-hide-chip {
+    color: #1e3a8a;
+    border-color: rgba(79, 70, 229, 0.26);
+  }
+  body.in-app.hb-dock-collapsed #apexLiquidDockShell,
+  body.in-app.hb-dock-collapsed #apexAdminCapsuleShell {
+    transform: translate(-50%, 150px) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  body.in-app.hb-dock-collapsed {
+    padding-bottom: calc(52px + env(safe-area-inset-bottom)) !important;
+  }
+  #hbDockRestorePill {
+    display: none;
+    position: fixed;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 955;
+    padding: 5px 15px;
+    border-radius: 999px;
+    border: 1.5px solid var(--lg-dock-border);
+    outline: 1px solid var(--lg-dock-outer);
+    background: var(--lg-dock-bg);
+    backdrop-filter: blur(22px) saturate(190%);
+    -webkit-backdrop-filter: blur(22px) saturate(190%);
+    box-shadow: var(--lg-dock-shadow);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    align-items: center;
+    gap: 5px;
+  }
+  body.in-app.hb-dock-collapsed #hbDockRestorePill {
+    display: inline-flex !important;
+    animation: apexFastFadeUp 0.18s ease both;
+  }
+}
+@media(min-width: 900px) {
+  .hb-dock-hide-chip, #hbDockRestorePill { display: none !important; }
+}
+
+/* === 5. OPTION A — BENTO ACCORDION WITH PER-BLOCK SAVE (MANAGE & NEW TOURNEY SETUP) === */
+.hb-acc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hb-acc-card {
+  border-radius: 16px;
+  border: 1.5px solid var(--card-border);
+  background: rgba(15, 23, 42, 0.56);
+  overflow: visible;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+body.theme-light .hb-acc-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(224, 235, 255, 0.86));
+  border-color: rgba(59, 130, 246, 0.38);
+  box-shadow: 0 5px 16px rgba(37, 99, 235, 0.09);
+}
+.hb-acc-card.open {
+  border-color: rgba(56, 189, 248, 0.58);
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.34);
+}
+body.theme-light .hb-acc-card.open {
+  border-color: rgba(79, 70, 229, 0.52);
+  box-shadow: 0 10px 26px rgba(79, 70, 229, 0.14);
+}
+.hb-acc-head {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 12px 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  border-radius: 15px;
+}
+.hb-acc-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  flex: 0 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(124, 58, 237, 0.28));
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  color: var(--text);
+}
+.hb-acc-card.open .hb-acc-num {
+  background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+  color: #ffffff;
+  border-color: transparent;
+}
+.hb-acc-meta {
+  flex: 1;
+  min-width: 0;
+}
+.hb-acc-title {
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.hb-acc-summary {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hb-acc-saved-tag {
+  display: none;
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+body.theme-light .hb-acc-saved-tag { background: #dcfce7; color: #15803d; }
+.hb-acc-card.saved .hb-acc-saved-tag { display: inline-flex; }
+.hb-acc-chev {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.hb-acc-card.open .hb-acc-chev { transform: rotate(180deg); }
+.hb-acc-body {
+  display: none;
+  padding: 2px 13px 13px;
+  border-top: 1px solid var(--card-border);
+}
+.hb-acc-card.open .hb-acc-body {
+  display: block;
+  animation: apexFastFadeUp 0.16s ease both;
+}
+.hb-acc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--card-border);
+}
+/* Compact 2-column grids inside Manage / Setup so small inputs don't waste height */
+#view_setup .hb-compact-2 {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+}
+#view_setup .form-group { margin-bottom: 9px; }
+#view_setup input:not([type="checkbox"]):not([type="radio"]),
+#view_setup select { padding: 8px 9px !important; font-size: 13px !important; }
+#view_setup .config-edit-row {
+  margin-top: 3px !important;
+  justify-content: flex-end !important;
+}
+#view_setup .config-edit-btn {
+  min-height: 24px !important;
+  padding: 2px 8px !important;
+  font-size: 10px !important;
+}
+.hb-draft-banner {
+  display: none;
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.12);
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.hb-draft-banner.show { display: flex; }
+
+/* === 6. INSTAGRAM-INSPIRED MY SPACE PROFILE CARD + PROFILE PICTURES === */
+.hb-ig-profile-card {
+  border-radius: 20px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1.5px solid rgba(167, 139, 250, 0.36);
+  background: linear-gradient(145deg, rgba(19, 34, 66, 0.90), rgba(24, 18, 50, 0.92));
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+body.theme-light .hb-ig-profile-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(226, 232, 255, 0.90));
+  border-color: rgba(124, 58, 237, 0.30);
+  box-shadow: 0 8px 22px rgba(79, 70, 229, 0.12), inset 0 1.5px 1px #ffffff;
+}
+.hb-ig-top-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hb-av-ring {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  padding: 2.5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5e9 0%, #7c3aed 54%, #f59e0b 100%);
+  cursor: pointer;
+}
+.hb-av-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 900;
+  color: #ffffff;
+}
+.hb-av-ring-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hb-av-cam {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5e9, #7c3aed);
+  color: #ffffff;
+  border: 2px solid #0f172a;
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+body.theme-light .hb-av-cam { border-color: #ffffff; }
+.hb-ig-stats-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.hb-ig-stat-btn {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 4px 2px;
+  border-radius: 10px;
+}
+.hb-ig-stat-btn b { display: block; font-size: 17px; font-weight: 900; line-height: 1.1; }
+.hb-ig-stat-btn span { display: block; font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+.hb-ig-bio-block {
+  margin-top: 10px;
+}
+.hb-ig-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  margin-left: 5px;
+}
+body.theme-light .hb-ig-role-pill { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+.hb-ig-bio-txt {
+  font-size: 12px;
+  line-height: 1.42;
+  margin-top: 5px;
+  color: var(--text);
+  opacity: 0.90;
+}
+.hb-ig-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.hb-top-prof-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  display: block;
+}
+
+/* === 7. GROUPED TROPHY SHELF (ONE CARD PER TOURNAMENT) === */
+.hb-trophy-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hb-trophy-cup-card {
+  padding: 10px 11px;
+  border-radius: 13px;
+  border: 1px solid rgba(245, 158, 11, 0.34);
+  background: rgba(245, 158, 11, 0.06);
+}
+body.theme-light .hb-trophy-cup-card {
+  background: linear-gradient(145deg, rgba(255, 251, 235, 0.92), rgba(239, 246, 255, 0.90));
+  border-color: rgba(217, 119, 6, 0.35);
+}
+.hb-trophy-cup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+.hb-trophy-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* === 8. FULL-PAGE 1-ON-1 CHAT (PROPER LIGHT THEME & DARK THEME) === */
+body.hb-in-dm-chat #hubixHomeDockShell {
+  display: none !important;
+}
+body.hb-in-dm-chat {
+  padding-bottom: 14px !important;
+}
+.hb-dm-page {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 82px);
+  max-height: calc(100dvh - 82px);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--card-border);
+  background: linear-gradient(160deg, #0f172a 0%, #111b36 100%);
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.42);
+}
+body.theme-light .hb-dm-page {
+  background: linear-gradient(160deg, #eef5ff 0%, #f3eeff 56%, #fffbeb 100%);
+  border-color: rgba(124, 58, 237, 0.32);
+  box-shadow: 0 10px 28px rgba(79, 70, 229, 0.12);
+}
+.hb-dm-page-head {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--card-border);
+  background: rgba(15, 23, 42, 0.72);
+}
+body.theme-light .hb-dm-page-head {
+  background: rgba(255, 255, 255, 0.86);
+  color: #0f172a;
+}
+.hb-dm-page-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hb-dm-bubble {
+  padding: 9px 12px;
+  border-radius: 15px 15px 15px 4px;
+  max-width: 84%;
+  font-size: 13px;
+  line-height: 1.42;
+  background: rgba(30, 41, 59, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #f8fafc;
+  align-self: flex-start;
+  word-wrap: break-word;
+}
+.hb-dm-bubble.me {
+  align-self: flex-end;
+  border-radius: 15px 15px 4px 15px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(124, 58, 237, 0.34));
+  border-color: rgba(56, 189, 248, 0.50);
+  color: #ffffff;
+}
+body.theme-light .hb-dm-bubble {
+  background: #ffffff !important;
+  border: 1px solid rgba(59, 130, 246, 0.24) !important;
+  color: #0f172a !important;
+  box-shadow: 0 2px 8px rgba(30, 64, 175, 0.08);
+}
+body.theme-light .hb-dm-bubble.me {
+  background: linear-gradient(135deg, #c7e2ff 0%, #dcd3ff 100%) !important;
+  border-color: rgba(79, 70, 229, 0.36) !important;
+  color: #0f172a !important;
+}
+.hb-dm-bubble-meta {
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 3px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #38bdf8;
+}
+body.theme-light .hb-dm-bubble-meta { color: #1d4ed8; }
+body.theme-light .hb-dm-bubble-time { color: #475569 !important; }
+.hb-dm-page-foot {
+  padding: 9px 10px;
+  display: flex;
+  gap: 7px;
+  border-top: 1px solid var(--card-border);
+  background: rgba(15, 23, 42, 0.78);
+}
+body.theme-light .hb-dm-page-foot {
+  background: rgba(255, 255, 255, 0.90);
+}
+body.theme-light .hb-dm-page-foot input {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.42) !important;
+}
+/* Also ensure legacy chat modals stay readable in Light Theme */
+body.theme-light .hb-chat-msg {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(59, 130, 246, 0.32) !important;
+}
+body.theme-light .hb-chat-msg.me {
+  background: linear-gradient(135deg, #cfe5ff, #e0d7ff) !important;
+  color: #0f172a !important;
+}
+</style>
+
 </head>
  <body>
   <header id="hbMainHeader">
@@ -5321,6 +5918,9 @@ body.theme-light .hb-pcard-row {
     <div id="activeTournamentTagline" class="active-tournament-tagline"></div>
     <div id="tourneyBannerWrap" class="banner-container">
      <img id="tourneyBannerImg" src="" alt="Tournament Banner">
+    </div>
+    <div id="hbBannerToggleRow">
+     <button type="button" id="hbBannerToggleBtn" class="hb-banner-toggle-btn" onclick="toggleTopBannerCollapse()">▲ Hide Banner</button>
     </div>
    </div>
    <div id="pinBox" class="hidden"><input type="password" id="pinInput" placeholder="Admin PIN"><button onclick="loginAdmin()">Unlock</button></div>
@@ -5862,327 +6462,403 @@ Group B: Player C, Player D"></textarea></div>
    </div>
   </section>
   <section id="view_setup" class="view-panel hidden">
-   <div class="card">
-    <div class="card-header">
-     <div class="card-title">⚙️ Manage Tournament</div>
+   <div class="card" style="padding:14px">
+    <div class="card-header" style="margin-bottom:10px">
+     <div>
+      <div id="setupPanelTitle" class="card-title">⚙️ Manage Tournament</div>
+      <div id="setupPanelSub" class="muted" style="font-size:11.5px;margin-top:2px">Tap any block to edit and save section by section.</div>
+     </div>
     </div>
-    <div id="setupLockMsg" class="hidden" class="admin-lock-msg">
-     🔒 Tournament configuration is restricted to admins.
-     <br>
+    <div id="setupLockMsg" class="hidden admin-lock-msg">
+     🔒 Tournament configuration is restricted to admins.<br>
      Enter Admin PIN above to adjust overs, groups, playoffs, or launch new cups.
     </div>
     <div id="setupFormWrap" class="hidden">
-     <details id="newUserGuide" class="new-user-guide" open>
-      <summary>🆕 New organiser guide <span style="float:right;color:var(--muted);font-weight:700">Optional • tap to hide</span></summary>
+     <details id="newUserGuide" class="new-user-guide">
+      <summary>🆕 Quick Organiser Guide <span style="float:right;color:var(--muted);font-weight:700">Tap to open</span></summary>
       <div class="new-user-guide-body">
-       <div class="muted" style="font-size:11px;line-height:1.5">Follow these steps if this is your first tournament. Experienced organisers can collapse this guide.</div>
        <ol>
-        <li><b>Tournament identity:</b> add your tournament name, banner and team/player logos.</li>
-        <li><b>Participants:</b> enter the players or teams taking part.</li>
-        <li><b>Competition format:</b> choose your league/group structure, qualification and playoff method.</li>
-        <li><b>Scoring rules:</b> confirm overs, wickets and points used by your tournament.</li>
-        <li><b>Tournament access PIN 🔐:</b> create your own private PIN. <b>This is mandatory.</b> You will need it to manage this tournament later.</li>
-        <li><b>Review &amp; create:</b> check your settings, then launch the tournament.</li>
+        <li><b>Identity &amp; Rules:</b> tournament name, match format, overs &amp; wickets.</li>
+        <li><b>Structure &amp; Points:</b> league/groups, qualifiers, playoffs &amp; scoring.</li>
+        <li><b>Participants:</b> search &amp; add registered @UserIDs or manual names.</li>
+        <li><b>Access PIN 🔐:</b> set a numeric PIN (required) and tap Launch.</li>
        </ol>
-       <div class="guide-note"><b>How to manage it later:</b> triple-tap or long-press the <b>HuBix Play</b> logo to open Organiser Access, select your tournament and enter its PIN. Keep your PIN private and safe.</div>
+       <div class="guide-note">Each block has its own <b>Save</b> button so you never lose progress while moving between blocks.</div>
       </div>
      </details>
-     <div id="setupCreateBanner" class="setup-create-banner">🆕 <b>New Tournament Mode</b><br><span style="color:var(--muted)">Clean setup mode. No previous tournament player names, fixtures or settings are being edited.</span></div>
-     <div class="card" style="background:rgba(255,255,255,0.02)">
-      <div id="setupPanelTitle" class="card-title" style="font-size:15px;margin-bottom:8px">⚙️ Manage Tournament</div>
-      <div id="setupPanelSub" class="muted" style="margin-bottom:12px">
-       Edit the selected tournament settings below.
-      </div>
-      <div class="setup-subsection"><b>1. 🏏 Tournament Identity & Match Rules</b><span>Name the tournament and define the basic match format.</span></div>
-      <div class="form-group">
-        <label>Competition type</label>
-        <div class="comp-type-row">
-          <div class="comp-type-chip active" id="compTypePlayerChip" onclick="setCompetitionTypeUI('player')">
-            <b>👤 Player league</b>
-            <span>Current style — each person is a row on the table. QI on players.</span>
-          </div>
-          <div class="comp-type-chip" id="compTypeTeamChip" onclick="setCompetitionTypeUI('team')">
-            <b>👥 Team competition</b>
-            <span>N vs N teams — table &amp; QI on teams; MVP from player scorecards.</span>
-          </div>
+     <div id="setupCreateBanner" class="setup-create-banner">🆕 <b>New Tournament Setup</b> · Complete blocks 1 → 7 below. Each block auto-saves your draft so going back won't erase inputs.</div>
+     <div id="hbSetupDraftBanner" class="hb-draft-banner">
+      <span>♻️ Saved draft loaded — pick up where you left off.</span>
+      <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 9px;font-size:10.5px" onclick="discardNewTourneyDraft()">🧹 Start Fresh</button>
+     </div>
+     <div id="configSafetyPanel" class="config-lock-note" style="display:none;margin-bottom:10px">🔒 <b>Protected settings:</b> Tap <b>Edit</b> beside any locked setting to change it. <button type="button" id="undoConfigBtn" class="btn btn-secondary config-edit-btn" onclick="undoLastConfigChange()" style="float:right">↩ Undo</button><div style="clear:both"></div></div>
+
+     <div class="hb-acc-stack" id="hbSetupAccordion">
+      <!-- BLOCK 1: IDENTITY & MATCH RULES -->
+      <div class="hb-acc-card open" data-acc="1">
+       <button type="button" class="hb-acc-head" onclick="toggleSetupAccordion(1)">
+        <span class="hb-acc-num">1</span>
+        <div class="hb-acc-meta">
+         <div class="hb-acc-title">🏏 Identity &amp; Match Rules <span class="hb-acc-saved-tag">✓ Saved</span></div>
+         <div class="hb-acc-summary" id="hbAccSum_1">Limited Overs · 5 Ov · 5 Wkts</div>
         </div>
-        <input type="hidden" id="cfgCompetitionType" value="player">
-      </div>
-      <div id="teamCompetitionSettings" class="team-mode-only" style="margin-bottom:14px">
-        <div class="setup-subsection"><b>Team competition format</b><span>Pick how team matches work. Table &amp; QI always use <b>teams</b>; MVP uses <b>players</b>.</span></div>
-        <input type="hidden" id="cfgTeamFormat" value="legs">
-        <div class="comp-type-row" style="margin-bottom:12px">
+        <span class="hb-acc-chev">▾</span>
+       </button>
+       <div class="hb-acc-body">
+        <div class="form-group">
+         <label>Competition Type</label>
+         <div class="comp-type-row" style="margin-bottom:4px">
+          <div class="comp-type-chip active" id="compTypePlayerChip" onclick="setCompetitionTypeUI('player');refreshSetupAccordionSummaries()">
+           <b>👤 Player League</b>
+           <span>Each person is a row on the table.</span>
+          </div>
+          <div class="comp-type-chip" id="compTypeTeamChip" onclick="setCompetitionTypeUI('team');refreshSetupAccordionSummaries()">
+           <b>👥 Team Competition</b>
+           <span>N vs N teams · MVP from player cards.</span>
+          </div>
+         </div>
+         <input type="hidden" id="cfgCompetitionType" value="player">
+        </div>
+        <div id="teamCompetitionSettings" class="team-mode-only" style="margin-bottom:12px">
+         <div class="setup-subsection" style="margin-top:6px"><b>Team Competition Format</b><span>Table &amp; QI use teams; MVP uses players.</span></div>
+         <input type="hidden" id="cfgTeamFormat" value="legs">
+         <div class="comp-type-row" style="margin-bottom:10px">
           <div class="comp-type-chip active" id="teamFmtLegsChip" onclick="setTeamFormatUI('legs')">
-            <b>1 · Team legs (N vs N)</b>
-            <span>Each team fixture = N player matches (e.g. 3v3). Team wins by more match wins (2–1). Captain sets pairings.</span>
+           <b>1 · Team Legs (N vs N)</b>
+           <span>N 1v1 player matches per fixture (e.g. 3v3).</span>
           </div>
           <div class="comp-type-chip" id="teamFmtSharedChip" onclick="setTeamFormatUI('shared')">
-            <b>2 · Shared innings</b>
-            <span>One team match (10–50 ov). Players share team wickets (e.g. 5 players / 10 wkts). Enter each player’s runs &amp; bowling.</span>
+           <b>2 · Shared Innings</b>
+           <span>One team match (10–50 ov), shared wickets.</span>
           </div>
           <div class="comp-type-chip" id="teamFmtFullChip" onclick="setTeamFormatUI('full')">
-            <b>3 · Full scorecard</b>
-            <span>International-style 10/11-a-side. Full batting &amp; bowling card. Team totals for result &amp; NRR.</span>
+           <b>3 · Full Scorecard</b>
+           <span>11v11 / full batting &amp; bowling card.</span>
           </div>
+         </div>
+         <div class="hb-compact-2">
+          <div class="form-group"><label>Players / Team (N)</label><input type="number" id="cfgPlayersPerTeam" value="3" min="2" max="15" onchange="renderTeamRosterEditor();syncTeamFormatHints();refreshSetupAccordionSummaries()"></div>
+          <div class="form-group"><label>Number of Teams</label><input type="number" id="cfgTeamCount" value="4" min="2" max="24" onchange="renderTeamRosterEditor();refreshSetupAccordionSummaries()"></div>
+          <div class="form-group"><label>Meetings</label><select id="cfgTeamMeetings"><option value="1">Once</option><option value="2">Twice</option></select></div>
+          <div class="form-group" id="teamFieldLegWickets"><label>Leg Wickets</label><select id="cfgLegMatchWickets" onchange="syncTeamFormatHints()"><option value="5" selected>5 wkts</option><option value="10">10 wkts</option></select></div>
+          <div class="form-group" id="teamFieldLegOvers"><label>Leg Overs</label><input type="number" id="cfgLegMatchOvers" value="5" min="1" max="50" onchange="syncTeamFormatHints()"></div>
+          <div class="form-group" id="teamFieldTeamWickets"><label>Team Max Wkts</label><select id="cfgTeamMaxWickets" onchange="syncTeamFormatHints()"><option value="5">5 wkts</option><option value="10" selected>10 wkts</option></select><div id="teamWicketsHint" class="muted" style="font-size:10px;margin-top:2px"></div></div>
+         </div>
+         <div class="muted" id="teamFormatExplain" style="font-size:11px;line-height:1.45;margin:6px 0 8px;padding:8px;border-radius:10px;border:1px solid var(--card-border);background:rgba(56,189,248,.06)"></div>
+         <div id="teamRosterEditor"></div>
+         <button type="button" class="btn btn-secondary btn-sm" style="margin-top:6px" onclick="renderTeamRosterEditor()">🔄 Refresh Roster Fields</button>
         </div>
-        <div class="grid-3">
-          <div class="form-group">
-            <label>Players per team (N)</label>
-            <input type="number" id="cfgPlayersPerTeam" value="3" min="2" max="15" onchange="renderTeamRosterEditor(); syncTeamFormatHints();">
-          </div>
-          <div class="form-group">
-            <label>Number of teams</label>
-            <input type="number" id="cfgTeamCount" value="4" min="2" max="24" onchange="renderTeamRosterEditor()">
-          </div>
-          <div class="form-group">
-            <label>Teams play each other</label>
-            <select id="cfgTeamMeetings">
-              <option value="1">Once</option>
-              <option value="2">Twice</option>
-            </select>
-          </div>
-          <div class="form-group" id="teamFieldLegWickets">
-            <label>Wickets per player-match (legs)</label>
-            <select id="cfgLegMatchWickets" onchange="syncTeamFormatHints()">
-              <option value="5" selected>5 wickets</option>
-              <option value="10">10 wickets</option>
-            </select>
-            <div class="muted" style="font-size:10px;margin-top:4px">Each 1v1 leg uses this many wickets (5-over multiplayer style).</div>
-          </div>
-          <div class="form-group" id="teamFieldLegOvers">
-            <label>Overs per player-match (legs)</label>
-            <input type="number" id="cfgLegMatchOvers" value="5" min="1" max="50" onchange="syncTeamFormatHints()">
-            <div class="muted" style="font-size:10px;margin-top:4px">Usually 5. Match-overs field above can match this for legs mode.</div>
-          </div>
-          <div class="form-group" id="teamFieldTeamWickets">
-            <label>Team max wickets (all out)</label>
-            <select id="cfgTeamMaxWickets" onchange="syncTeamFormatHints()">
-              <option value="5">5 wickets</option>
-              <option value="10" selected>10 wickets</option>
-            </select>
-            <div id="teamWicketsHint" class="muted" style="font-size:10px;margin-top:4px">Shared pool for the team innings (not per player extra).</div>
-          </div>
+        <div class="form-group"><label>Tournament Name *</label><input id="cfgName" placeholder="e.g. Champions Premier League 2026" oninput="refreshSetupAccordionSummaries()"></div>
+        <div class="form-group"><label>Tagline (Optional)</label><input id="cfgTagline" placeholder="e.g. Official Season 68 • Real Cricket"></div>
+        <div class="hb-compact-2">
+         <div class="form-group">
+          <label>Play Mode</label>
+          <select id="cfgPlayEnvironment" onchange="refreshSetupAccordionSummaries()">
+           <option value="mobile" selected>📱 Mobile Game</option>
+           <option value="real_life">🏏 Real-Life</option>
+          </select>
+         </div>
+         <div class="form-group">
+          <label>Match Format</label>
+          <select id="cfgMatchFormat" onchange="onMatchFormatChange();refreshSetupAccordionSummaries()">
+           <option value="limited_overs">Limited Overs</option>
+           <option value="test_cricket">Test • 5 Days</option>
+          </select>
+         </div>
         </div>
-        <div class="muted" id="teamFormatExplain" style="font-size:12px;line-height:1.55;margin:10px 0;padding:10px;border-radius:10px;border:1px solid var(--card-border);background:rgba(56,189,248,.06)"></div>
-        <div class="muted" style="font-size:11px;margin:8px 0">Name each team and its N players. You can set logos later on team/player cards.</div>
-        <div id="teamRosterEditor"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="renderTeamRosterEditor()">🔄 Refresh roster fields</button>
+        <div id="testMatchRuleHint" class="muted" style="font-size:10px;margin:-4px 0 8px;display:none">5 days • 90 overs/day • 4 innings total • max 10 wkts/innings.</div>
+        <div class="hb-compact-2">
+         <div class="form-group">
+          <label id="cfgOversLabel">Overs / Innings</label>
+          <input type="number" id="cfgOvers" value="5" min="1" max="90" oninput="syncOversPresetChips();refreshSetupAccordionSummaries()">
+         </div>
+         <div class="form-group">
+          <label>Wickets (All Out)</label>
+          <select id="cfgMaxWickets" onchange="refreshSetupAccordionSummaries()">
+           <option value="5" selected>5 Wickets</option>
+           <option value="10">10 Wickets</option>
+           <option value="3">3 Wickets</option>
+           <option value="4">4 Wickets</option>
+           <option value="6">6 Wickets</option>
+           <option value="8">8 Wickets</option>
+          </select>
+         </div>
         </div>
-      </div>
-      <div class="grid-3">
-       <div class="form-group">
-        <label>Tournament Name</label><input id="cfgName" placeholder="e.g. Champions Premier League 2026">
-       </div>
-       <div class="form-group">
-        <label>Tournament Tagline (Optional)</label><input id="cfgTagline" placeholder="e.g. Official Season 67 • Real Cricket">
-       </div>
-       <div class="form-group">
-        <label>Play Mode</label>
-        <select id="cfgPlayEnvironment">
-         <option value="mobile" selected>📱 Mobile Game (Real Cricket)</option>
-         <option value="real_life">🏏 Real-Life Cricket</option>
-        </select>
-       </div>
-       <div class="form-group">
-        <label>Cricket Match Format</label>
-        <select id="cfgMatchFormat" onchange="onMatchFormatChange()">
-         <option value="limited_overs">Limited Overs</option>
-         <option value="test_cricket">Test Cricket • 5 Days</option>
-        </select>
-        <div id="testMatchRuleHint" class="muted" style="font-size:10px;margin-top:5px;display:none">5 days • 90 overs/day • 4 innings total • 2 innings per team • max 10 wickets per innings.</div>
-       </div>
-       <div class="form-group">
-        <label id="cfgOversLabel">Overs Per Innings</label>
-        <input type="number" id="cfgOvers" value="5" min="1" max="90" oninput="syncOversPresetChips()">
-        <div class="hb-overs-presets" id="cfgOversPresets">
-         <button type="button" class="hb-ov-chip" data-ov="2" onclick="pickOversPreset(2)">2</button>
-         <button type="button" class="hb-ov-chip active" data-ov="5" onclick="pickOversPreset(5)">5</button>
-         <button type="button" class="hb-ov-chip" data-ov="10" onclick="pickOversPreset(10)">10</button>
-         <button type="button" class="hb-ov-chip" data-ov="20" onclick="pickOversPreset(20)">20</button>
-         <button type="button" class="hb-ov-chip" data-ov="50" onclick="pickOversPreset(50)">50</button>
+        <div class="hb-overs-presets" id="cfgOversPresets" style="margin-top:-4px;margin-bottom:4px">
+         <button type="button" class="hb-ov-chip" data-ov="2" onclick="pickOversPreset(2);refreshSetupAccordionSummaries()">2 Ov</button>
+         <button type="button" class="hb-ov-chip active" data-ov="5" onclick="pickOversPreset(5);refreshSetupAccordionSummaries()">5 Ov</button>
+         <button type="button" class="hb-ov-chip" data-ov="10" onclick="pickOversPreset(10);refreshSetupAccordionSummaries()">10 Ov</button>
+         <button type="button" class="hb-ov-chip" data-ov="20" onclick="pickOversPreset(20);refreshSetupAccordionSummaries()">20 Ov</button>
+         <button type="button" class="hb-ov-chip" data-ov="50" onclick="pickOversPreset(50);refreshSetupAccordionSummaries()">50 Ov</button>
          <button type="button" class="hb-ov-chip" data-ov="custom" onclick="pickOversPreset('custom')">Custom</button>
         </div>
-       </div>
-       <div class="form-group">
-        <label>Wickets Per Innings (All Out)</label> <select id="cfgMaxWickets"> <option value="5" selected>5 Wickets (Short format / Box cricket)</option> <option value="10">10 Wickets (Full standard cricket)</option> <option value="3">3 Wickets</option> <option value="4">4 Wickets</option> <option value="6">6 Wickets</option> <option value="8">8 Wickets</option> </select>
-       </div>
-      </div>
-      <div class="setup-subsection"><b>2. 🏆 Competition Structure</b><span>Choose the league format, qualification slots and playoff pathway.</span></div>
-      <div id="playTwiceBox" style="margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.08)">
-        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin:0;font-weight:700">
-          <input type="checkbox" id="cfgPlayEachTwice" style="width:18px;height:18px;margin-top:2px;flex-shrink:0">
-          <span>
-            <span style="display:block;font-size:14px">Play each other twice (double round-robin)</span>
-            <span class="muted" style="display:block;font-size:11px;font-weight:500;margin-top:4px">Every pair plays two matches (return fixtures). Works for single league and group leagues. Turn on before launching the tournament.</span>
-          </span>
-        </label>
-      </div>
-      <div class="grid-3">
-       <div class="form-group">
-        <label>Format</label> <select id="cfgFormat" onchange="onConfigFormatChange()"> <option value="single_league">Single Round-Robin (All Play All)</option> <option value="custom_group_league">Custom Groups (Organiser controlled)</option> <option value="two_groups_intra">2 Groups (Group A &amp; Group B - Play inside group)</option> <option value="two_groups_cross">2 Groups (Cross-Group: Group A vs Group B)</option> <option value="two_groups_hybrid">2 Groups (Hybrid: Play inside group + Cross group)</option> </select>
-       </div>
-       <div class="form-group">
-        <label>Qualifiers to Next Stage</label><input type="number" id="cfgQualify" value="4" min="1" max="64"><div id="customQualifyWrap" style="display:none;margin-top:7px"><label>Qualifiers Per Group</label><input type="number" id="cfgQualifyPerGroup" value="2" min="1" max="32" onchange="updateCustomGroupSummary()"></div>
-       </div>
-       <div class="form-group">
-        <label>Playoff Method</label> <select id="cfgPlayoffMethod"> <option value="ipl">🏏 IPL Playoffs (Qualifier 1, Eliminator, Qualifier 2, Final)</option> <option value="knockout">⚔️ Standard Knockout (Semi-Finals &amp; Final — Top 4)</option> <option value="qf_knockout">🔥 Quarter-Finals → Semi-Finals → Final (Top 8)</option> <option value="three_team_final">🥇 Top 3 Stepladder (1st → Final, 2nd vs 3rd)</option> <option value="super_league">📊 Super League Table (Top 4 / Top 6 Round Robin)</option> </select>
-       </div>
-      </div>
-      <div class="setup-subsection"><b>3. 📊 Points & Standings Rules</b><span>These values control how standings and qualification calculations are produced.</span></div>
-      <div class="grid-4">
-       <div class="form-group">
-        <label>Points Per Win</label><input type="number" id="cfgWinPts" value="3" min="1">
-       </div>
-       <div class="form-group">
-        <label>Points Per Tie</label><input type="number" id="cfgTiePts" value="1" min="0">
-       </div>
-       <div class="form-group">
-        <label>Bonus Points</label><input type="number" id="cfgBonusPts" value="0" min="0">
-        <label class="bonus-rule-toggle"><input type="checkbox" id="cfgBonusEnabled" onchange="updateBonusConfigUI()"><span>Enable Bonus Points<small>Only enabled tournaments can award or calculate bonus points.</small></span></label>
-       </div>
-       <div class="form-group">
-        <label>No Result Points</label><input type="number" id="cfgNrPts" value="1" min="0">
-       </div>
-      </div>
-      <div class="setup-subsection player-mode-only"><b>4. 👥 Participants</b><span>Add registered players via @UserID search or add manual names below.</span></div>
-      <div class="player-mode-only">
-       <div class="form-group" style="margin-bottom:10px">
-        <label>🔍 Add Registered Player by @UserID or Name</label>
-        <div class="hb-uid-wrap">
-         <div style="display:flex;gap:6px">
-          <input id="hbAddPlayerSearchIn" placeholder="Type @UserID or player name to search &amp; add..." autocomplete="off" oninput="openAddPlayerSearchDrop(this.value)" style="flex:1;font-size:12.5px;padding:8px 10px">
-          <button class="btn btn-secondary btn-sm" type="button" onclick="addManualPlayerSlotQuick()">＋ Manual</button>
-         </div>
-         <div class="hb-uid-dropdown" id="hbAddPlayerSearchDrop"></div>
+        <div class="hb-acc-foot">
+         <button type="button" class="btn btn-primary btn-sm" onclick="saveSetupBlock(1, false)">💾 Save Block</button>
+         <button type="button" class="btn btn-secondary btn-sm" onclick="saveSetupBlock(1, true)">Save &amp; Next →</button>
         </div>
        </div>
-       <div class="grid-2">
-        <div class="form-group">
-         <label>Quick Slot Generator (Manual Names)</label>
-         <div style="display:flex;gap:6px">
-          <select id="cfgPlayerCount" onchange="generateSamplePlayerSlots(this.value)" style="flex:1"> <option value="custom">Custom List</option> <option value="4">4</option> <option value="6">6</option> <option value="8">8</option> <option value="10">10</option> <option value="12">12</option> <option value="16">16</option> </select>
-          <input id="cfgPlayerCountManual" type="number" min="2" max="64" placeholder="Manual" style="width:90px" title="Type any number of participants">
-         </div>
+      </div>
+
+      <!-- BLOCK 2: COMPETITION STRUCTURE -->
+      <div class="hb-acc-card" data-acc="2">
+       <button type="button" class="hb-acc-head" onclick="toggleSetupAccordion(2)">
+        <span class="hb-acc-num">2</span>
+        <div class="hb-acc-meta">
+         <div class="hb-acc-title">🏆 Competition Structure <span class="hb-acc-saved-tag">✓ Saved</span></div>
+         <div class="hb-acc-summary" id="hbAccSum_2">Single Round-Robin · Top 4 · IPL</div>
+        </div>
+        <span class="hb-acc-chev">▾</span>
+       </button>
+       <div class="hb-acc-body">
+        <div id="playTwiceBox" style="margin:8px 0 10px;padding:9px 11px;border-radius:11px;border:1px solid rgba(56,189,248,.42);background:rgba(56,189,248,.08)">
+         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;font-weight:800;text-transform:none;font-size:12.5px">
+          <input type="checkbox" id="cfgPlayEachTwice" style="width:16px;height:16px;margin:0;flex-shrink:0" onchange="refreshSetupAccordionSummaries()">
+          <span>Play each other twice (Double Round-Robin)</span>
+         </label>
         </div>
         <div class="form-group">
-         <label>Quick Actions</label>
-         <div style="display:flex;gap:6px;margin-top:2px">
-          <button class="btn btn-secondary btn-sm" type="button" onclick="renderPlayerSlots([]);">🧹 Clear</button>
-          <button class="btn btn-secondary btn-sm" type="button" onclick="generateSamplePlayerSlots(document.getElementById('cfgPlayerCountManual').value || document.getElementById('cfgPlayerCount').value)">⚡ Generate Slots</button>
+         <label>League Format</label>
+         <select id="cfgFormat" onchange="onConfigFormatChange();refreshSetupAccordionSummaries()">
+          <option value="single_league">Single Round-Robin (All Play All)</option>
+          <option value="custom_group_league">Custom Groups (Organiser controlled)</option>
+          <option value="two_groups_intra">2 Groups (Inside group)</option>
+          <option value="two_groups_cross">2 Groups (Cross-Group: A vs B)</option>
+          <option value="two_groups_hybrid">2 Groups (Hybrid: Intra + Cross)</option>
+         </select>
+        </div>
+        <div class="hb-compact-2">
+         <div class="form-group">
+          <label>Qualifiers</label>
+          <input type="number" id="cfgQualify" value="4" min="1" max="64" oninput="refreshSetupAccordionSummaries()">
+          <div id="customQualifyWrap" style="display:none;margin-top:6px"><label>Qualifiers / Group</label><input type="number" id="cfgQualifyPerGroup" value="2" min="1" max="32" onchange="updateCustomGroupSummary();refreshSetupAccordionSummaries()"></div>
          </div>
+         <div class="form-group">
+          <label>Playoff Method</label>
+          <select id="cfgPlayoffMethod" onchange="refreshSetupAccordionSummaries()">
+           <option value="ipl">🏏 IPL Playoffs (Top 4)</option>
+           <option value="knockout">⚔️ Standard Knockout (Top 4)</option>
+           <option value="qf_knockout">🔥 QF → SF → Final (Top 8)</option>
+           <option value="three_team_final">🥇 Top 3 Stepladder</option>
+           <option value="super_league">📊 Super League Table</option>
+          </select>
+         </div>
+        </div>
+        <div class="hb-acc-foot">
+         <button type="button" class="btn btn-primary btn-sm" onclick="saveSetupBlock(2, false)">💾 Save Block</button>
+         <button type="button" class="btn btn-secondary btn-sm" onclick="saveSetupBlock(2, true)">Save &amp; Next →</button>
         </div>
        </div>
       </div>
-      <div class="form-group">
-       <label class="player-mode-only">Players / Participants</label>
-       <div id="playerSlotEditor" class="player-slot-editor player-mode-only"></div>
-       <textarea id="cfgPlayers" rows="4" placeholder="Enter Team 1, Team 2, Team 3..." oninput="renderGroupAssignment()" style="display:none"></textarea>
-       <div class="muted player-mode-only" style="font-size:11px;margin-top:7px">Each @UserID can only be linked to one player per tournament. Manual players can be linked anytime later.</div>
-       <div id="groupAssignmentBox" class="hidden" style="margin-top:12px;background:rgba(56,189,248,0.04);border:1px solid rgba(56,189,248,0.18);border-radius:12px;padding:12px">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-         <div><div style="font-weight:800;font-size:14px">👥 Group Assignment <span class="pill pill-pending" style="font-size:9px">ADMIN</span></div><div id="groupAssignmentHelp" class="muted" style="font-size:11px;margin-top:3px">Choose how players are divided into groups.</div></div>
+
+      <!-- BLOCK 3: POINTS & STANDINGS RULES -->
+      <div class="hb-acc-card" data-acc="3">
+       <button type="button" class="hb-acc-head" onclick="toggleSetupAccordion(3)">
+        <span class="hb-acc-num">3</span>
+        <div class="hb-acc-meta">
+         <div class="hb-acc-title">📊 Points &amp; Standings Rules <span class="hb-acc-saved-tag">✓ Saved</span></div>
+         <div class="hb-acc-summary" id="hbAccSum_3">Win 3 · Tie 1 · NR 1 · Bonus Off</div>
+        </div>
+        <span class="hb-acc-chev">▾</span>
+       </button>
+       <div class="hb-acc-body">
+        <div class="hb-compact-2" style="margin-top:8px">
+         <div class="form-group"><label>Win Pts</label><input type="number" id="cfgWinPts" value="3" min="1" oninput="refreshSetupAccordionSummaries()"></div>
+         <div class="form-group"><label>Tie Pts</label><input type="number" id="cfgTiePts" value="1" min="0" oninput="refreshSetupAccordionSummaries()"></div>
+         <div class="form-group"><label>No Result Pts</label><input type="number" id="cfgNrPts" value="1" min="0" oninput="refreshSetupAccordionSummaries()"></div>
+         <div class="form-group"><label>Bonus Pts</label><input type="number" id="cfgBonusPts" value="0" min="0" oninput="refreshSetupAccordionSummaries()"></div>
+        </div>
+        <label class="bonus-rule-toggle" style="margin-top:2px"><input type="checkbox" id="cfgBonusEnabled" onchange="updateBonusConfigUI();refreshSetupAccordionSummaries()"><span>Enable Bonus Points<small>Show bonus column and allow +bonus point awards.</small></span></label>
+        <div class="hb-acc-foot">
+         <button type="button" class="btn btn-primary btn-sm" onclick="saveSetupBlock(3, false)">💾 Save Block</button>
+         <button type="button" class="btn btn-secondary btn-sm" onclick="saveSetupBlock(3, true)">Save &amp; Next →</button>
+        </div>
+       </div>
+      </div>
+
+      <!-- BLOCK 4: PARTICIPANTS & GROUPS -->
+      <div class="hb-acc-card" data-acc="4">
+       <button type="button" class="hb-acc-head" onclick="toggleSetupAccordion(4)">
+        <span class="hb-acc-num">4</span>
+        <div class="hb-acc-meta">
+         <div class="hb-acc-title">👥 Participants &amp; Groups <span class="hb-acc-saved-tag">✓ Saved</span></div>
+         <div class="hb-acc-summary" id="hbAccSum_4">Add players &amp; link @UserIDs</div>
+        </div>
+        <span class="hb-acc-chev">▾</span>
+       </button>
+       <div class="hb-acc-body">
+        <div class="team-mode-only muted" style="font-size:11.5px;padding:8px 0">👥 Team rosters are configured inside <b>Block 1 (Identity &amp; Team Competition)</b>. Group assignments appear below when using Group format.</div>
+        <div class="player-mode-only" style="margin-top:8px">
+         <div class="form-group">
+          <label>🔍 Add Registered Player by @UserID or Name</label>
+          <div class="hb-uid-wrap">
+           <div style="display:flex;gap:6px">
+            <input id="hbAddPlayerSearchIn" placeholder="Type @UserID or player name..." autocomplete="off" oninput="openAddPlayerSearchDrop(this.value)" style="flex:1;font-size:12.5px">
+            <button class="btn btn-secondary btn-sm" type="button" onclick="addManualPlayerSlotQuick()">＋ Manual</button>
+           </div>
+           <div class="hb-uid-dropdown" id="hbAddPlayerSearchDrop"></div>
+          </div>
+         </div>
+         <div class="hb-compact-2">
+          <div class="form-group">
+           <label>Quick Slot Count</label>
+           <div style="display:flex;gap:4px">
+            <select id="cfgPlayerCount" onchange="generateSamplePlayerSlots(this.value);refreshSetupAccordionSummaries()" style="flex:1"><option value="custom">Custom</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="10">10</option><option value="12">12</option><option value="16">16</option></select>
+            <input id="cfgPlayerCountManual" type="number" min="2" max="64" placeholder="#" style="width:62px">
+           </div>
+          </div>
+          <div class="form-group">
+           <label>Quick Actions</label>
+           <div style="display:flex;gap:5px">
+            <button class="btn btn-secondary btn-sm" type="button" style="flex:1;justify-content:center" onclick="renderPlayerSlots([]);refreshSetupAccordionSummaries()">🧹 Clear</button>
+            <button class="btn btn-secondary btn-sm" type="button" style="flex:1;justify-content:center" onclick="generateSamplePlayerSlots(document.getElementById('cfgPlayerCountManual').value || document.getElementById('cfgPlayerCount').value);refreshSetupAccordionSummaries()">⚡ Fill</button>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="form-group" style="margin-bottom:4px">
+         <div id="playerSlotEditor" class="player-slot-editor player-mode-only"></div>
+         <textarea id="cfgPlayers" rows="3" oninput="renderGroupAssignment()" style="display:none"></textarea>
+         <div class="muted player-mode-only" style="font-size:10.5px;margin-top:6px">1 @UserID = max 1 player per tournament.</div>
+         <div id="groupAssignmentBox" class="hidden" style="margin-top:10px;background:rgba(56,189,248,0.04);border:1px solid rgba(56,189,248,0.18);border-radius:12px;padding:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+           <div><div style="font-weight:800;font-size:13px">👥 Group Assignment</div><div id="groupAssignmentHelp" class="muted" style="font-size:10.5px;margin-top:2px">Divide participants into groups.</div></div>
+           <div style="display:flex;gap:5px">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="autoSplitGroups()">⚡ Balanced</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="randomSplitGroups()">🎲 Random</button>
+           </div>
+          </div>
+          <div id="customGroupControls" style="display:none;margin-bottom:8px">
+           <div class="hb-compact-2">
+            <div class="form-group" style="margin:0"><label>Groups</label><input id="cfgGroupCount" type="number" min="2" max="32" value="2" onchange="renderGroupAssignment()"></div>
+            <div class="form-group" style="margin:0"><label>Split Mode</label><select id="cfgGroupDistribution" onchange="renderGroupAssignment()"><option value="balanced">Balanced</option><option value="random">Random</option><option value="manual">Manual</option></select></div>
+           </div>
+          </div>
+          <div id="groupAssignmentList"></div>
+         </div>
+        </div>
+        <div class="hb-acc-foot">
+         <button type="button" class="btn btn-primary btn-sm" onclick="saveSetupBlock(4, false)">💾 Save Block</button>
+         <button type="button" class="btn btn-secondary btn-sm" onclick="saveSetupBlock(4, true)">Save &amp; Next →</button>
+        </div>
+       </div>
+      </div>
+
+      <!-- BLOCK 5: REWARDS & PRIZES -->
+      <div class="hb-acc-card" data-acc="5">
+       <button type="button" class="hb-acc-head" onclick="toggleSetupAccordion(5)">
+        <span class="hb-acc-num">5</span>
+        <div class="hb-acc-meta">
+         <div class="hb-acc-title">🎁 Rewards &amp; Prizes <span class="hb-acc-saved-tag">✓ Saved</span></div>
+         <div class="hb-acc-summary" id="hbAccSum_5">Optional · Disabled</div>
+        </div>
+        <span class="hb-acc-chev">▾</span>
+       </button>
+       <div class="hb-acc-body">
+        <label class="bonus-rule-toggle" style="margin-top:8px"><input type="checkbox" id="cfgRewardsEnabled" onchange="updateRewardsConfigUI();refreshSetupAccordionSummaries()"><span>Enable Rewards &amp; Prizes<small>Shown on the Champion celebration screen.</small></span></label>
+        <div id="rewardsConfigWrap" style="margin-top:10px;display:none">
+         <div class="hb-compact-2">
+          <div class="form-group"><label>🏆 Champion</label><input id="cfgRewardChampion" placeholder="e.g. ₹5,000"></div>
+          <div class="form-group"><label>🥈 Runner-up</label><input id="cfgRewardRunnerUp" placeholder="e.g. ₹2,500"></div>
+          <div class="form-group"><label>🌟 MVP</label><input id="cfgRewardMVP" placeholder="e.g. ₹1,000"></div>
+          <div class="form-group"><label>🏏 Most Runs</label><input id="cfgRewardRuns" placeholder="e.g. Orange Cap"></div>
+          <div class="form-group"><label>🎯 Most Wickets</label><input id="cfgRewardWickets" placeholder="e.g. Purple Cap"></div>
+          <div class="form-group"><label>⚡ Best SR</label><input id="cfgRewardSR" placeholder="Optional"></div>
+          <div class="form-group"><label>🎳 Best Econ</label><input id="cfgRewardEcon" placeholder="Optional"></div>
+          <div class="form-group"><label>6️⃣ Max Sixes</label><input id="cfgRewardSixes" placeholder="Optional"></div>
+         </div>
+        </div>
+        <div class="hb-acc-foot">
+         <button type="button" class="btn btn-primary btn-sm" onclick="saveSetupBlock(5, false)">💾 Save Block</button>
+         <button type="button" class="btn btn-secondary btn-sm" onclick="saveSetupBlock(5, true)">Save &amp; Next →</button>
+        </div>
+       </div>
+      </div>
+
+      <!-- BLOCK 6: BANNER & TEAM LOGOS -->
+      <div class="hb-acc-card" data-acc="6" id="bannerLogoAdminOnly">
+       <button type="button" class="hb-acc-head" onclick="toggleSetupAccordion(6)">
+        <span class="hb-acc-num">6</span>
+        <div class="hb-acc-meta">
+         <div class="hb-acc-title">🎨 Banner &amp; Team Logos <span class="hb-acc-saved-tag">✓ Saved</span></div>
+         <div class="hb-acc-summary" id="hbAccSum_6">Optional tournament banner &amp; avatars</div>
+        </div>
+        <span class="hb-acc-chev">▾</span>
+       </button>
+       <div class="hb-acc-body" id="logoSectionBody">
+        <div class="form-group" style="margin-top:8px">
+         <label>Tournament Banner Image URL or Upload</label>
          <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="autoSplitGroups()">⚡ Balanced Split</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="randomSplitGroups()">🎲 Random Split</button>
+          <input id="cfgBannerUrl" placeholder="https://example.com/banner.jpg" oninput="previewBanner(this.value);refreshSetupAccordionSummaries()" style="flex:1;min-width:150px">
+          <input type="file" id="cfgBannerFile" accept="image/*" style="display:none" onchange="handleBannerFileUpload(event)">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('cfgBannerFile').click()">📤 Upload</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveBannerUrl();markSetupBlockSaved(6)">💾 Banner</button>
+         </div>
+         <div id="bannerPreviewBox" style="display:none;margin-top:8px;border:1px solid var(--card-border);border-radius:10px;overflow:hidden;background:#090d16;padding:5px">
+          <img id="bannerPreviewImg" src="" alt="Banner preview" style="display:block;width:100%;height:96px;object-fit:cover;border-radius:7px">
+          <div id="bannerPreviewStatus" class="muted" style="font-size:10px;padding:4px 2px 0">Preview</div>
          </div>
         </div>
-        <div id="customGroupControls" style="display:none;margin-bottom:10px">
-         <div class="grid-2">
-          <div class="form-group" style="margin:0"><label>Number of Groups</label><input id="cfgGroupCount" type="number" min="2" max="32" value="2" onchange="renderGroupAssignment()"></div>
-          <div class="form-group" style="margin:0"><label>Distribution Mode</label><select id="cfgGroupDistribution" onchange="renderGroupAssignment()"><option value="balanced">Balanced automatically</option><option value="random">Randomly</option><option value="manual">Manual assignment</option></select></div>
-         </div>
-         <div class="muted" style="font-size:11px;margin-top:7px">Any number of groups is supported. Example: 12 players → 3 groups → 4/4/4. If a later stage has 9 players and 2 groups, use 4/5 or manual assignment.</div>
+        <div style="margin-top:10px">
+         <label style="margin-bottom:6px">Custom Team / Player Logos</label>
+         <div id="logoManagerList"></div>
         </div>
-        <div id="groupAssignmentList"></div>
-       </div></div>
-      </div>
-      <div class="setup-subsection"><b>5. 🎁 Tournament Rewards &amp; Prizes (Optional)</b><span>Rewards are completely optional. Leave this disabled for tournaments with no prizes.</span></div>
-      <div class="card" style="background:rgba(255,255,255,.018);border:1px solid var(--card-border);padding:12px">
-       <label class="bonus-rule-toggle"><input type="checkbox" id="cfgRewardsEnabled" onchange="updateRewardsConfigUI()"><span>Enable Rewards &amp; Prizes<small>Only enabled reward fields are shown on the final congratulations screen.</small></span></label>
-       <div id="rewardsConfigWrap" style="margin-top:12px;display:none">
-        <div class="grid-2">
-         <div class="form-group"><label>🏆 Champion Reward</label><input id="cfgRewardChampion" placeholder="e.g. ₹5,000"></div>
-         <div class="form-group"><label>🥈 Runner-up Reward</label><input id="cfgRewardRunnerUp" placeholder="e.g. ₹2,500"></div>
-         <div class="form-group"><label>🌟 MVP Reward</label><input id="cfgRewardMVP" placeholder="e.g. ₹1,000"></div>
-         <div class="form-group"><label>🏏 Most Runs Reward</label><input id="cfgRewardRuns" placeholder="e.g. Orange Cap + ₹500"></div>
-         <div class="form-group"><label>🎯 Most Wickets Reward</label><input id="cfgRewardWickets" placeholder="e.g. Purple Cap + ₹500"></div>
-         <div class="form-group"><label>⚡ Best Strike Rate Reward</label><input id="cfgRewardSR" placeholder="e.g. Trophy"></div>
-         <div class="form-group"><label>🎳 Best Economy Reward</label><input id="cfgRewardEcon" placeholder="e.g. Medal"></div>
-         <div class="form-group"><label>6️⃣ Maximum Sixes Reward</label><input id="cfgRewardSixes" placeholder="Optional reward"></div>
+        <div class="hb-acc-foot">
+         <button type="button" class="btn btn-primary btn-sm" onclick="if(setupMode==='new'){saveNewTourneyDraft(true);markSetupBlockSaved(6);}else{saveBannerUrl();saveCustomLogos();markSetupBlockSaved(6);}">💾 Save Block</button>
+         <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSetupAccordion(7)">Next: PIN &amp; Finish →</button>
         </div>
-        <div class="muted" style="font-size:10px;margin-top:5px">A blank reward field means that award is not offered. If a configured award has no eligible winner yet, the final screen will show <b>Winner: Pending</b>.</div>
        </div>
       </div>
-      <div id="finishSetupSection" class="setup-subsection"><b>6. 💾 Finish Setup</b><span>Review the configuration above before applying it to the selected tournament or launching a new one.</span></div>
-      <div id="configSafetyPanel" class="config-lock-note" style="display:none">🔒 <b>Tournament configuration is protected.</b> Saved values are loaded from this tournament. Use the <b>Edit</b> control beside a setting when you intentionally want to change it. Existing results and fixtures are protected. <button type="button" id="undoConfigBtn" class="btn btn-secondary config-edit-btn" onclick="undoLastConfigChange()" style="float:right">↩ Undo Last Change</button><div style="clear:both"></div></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-       <button id="saveExistingTournamentBtn" class="btn btn-primary" onclick="updateActiveTournamentDetails()">💾 Save &amp; Apply Changes</button>
-       <button id="launchNewTournamentBtn" class="btn btn-primary hidden" onclick="launchNewTournament()">🚀 Launch New Tournament</button>
+
+      <!-- BLOCK 7: ACCESS PIN, BACKUP & FINISH -->
+      <div class="hb-acc-card" data-acc="7" id="tournamentPinCard">
+       <button type="button" class="hb-acc-head" onclick="toggleSetupAccordion(7)">
+        <span class="hb-acc-num">7</span>
+        <div class="hb-acc-meta">
+         <div class="hb-acc-title">🔐 Access PIN &amp; Actions <span class="hb-acc-saved-tag">✓ Saved</span></div>
+         <div class="hb-acc-summary" id="hbAccSum_7">Required numeric PIN · Backup &amp; Archive</div>
+        </div>
+        <span class="hb-acc-chev">▾</span>
+       </button>
+       <div class="hb-acc-body">
+        <div class="form-group" style="margin-top:8px">
+         <label>🔐 Tournament Access PIN <span class="required-badge">REQUIRED</span></label>
+         <div style="display:flex;gap:6px;align-items:center">
+          <input type="password" id="cfgPins" placeholder="Numeric PIN (e.g. 8492)" inputmode="numeric" pattern="[0-9]*" autocomplete="off" style="flex:1" oninput="refreshSetupAccordionSummaries()">
+          <button class="btn btn-secondary btn-sm" type="button" onclick="togglePinVisibility()">👁️</button>
+          <button class="btn btn-primary btn-sm" type="button" onclick="if(setupMode==='new'){saveNewTourneyDraft(true);markSetupBlockSaved(7);}else{saveAdminPins();markSetupBlockSaved(7);}">💾 Save PIN</button>
+         </div>
+        </div>
+        <div id="pinSystemDataActions" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--card-border)">
+         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportDataBackup()">💾 Export JSON</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('importFile').click()">📥 Import JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importDataBackup(event)">
+         </div>
+         <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="archiveTournamentFromSetup()">📦 Archive (PIN)</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteCurrentTournament()">🗑️ Delete (PIN)</button>
+         </div>
+        </div>
+       </div>
       </div>
      </div>
+
+     <!-- FINAL ACTION BAR (ALWAYS CLEANLY VISIBLE BELOW ACCORDION) -->
+     <div id="finishSetupSection" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button id="saveExistingTournamentBtn" class="btn btn-primary" style="flex:1;justify-content:center" onclick="updateActiveTournamentDetails()">💾 Save &amp; Apply All Changes</button>
+      <button id="launchNewTournamentBtn" class="btn btn-primary hidden" style="flex:1;justify-content:center" onclick="launchNewTournament()">🚀 Launch New Tournament</button>
+     </div>
+
      <div id="stageDiagnosticAdminOnly" class="setup-section admin-only-setup is-locked" style="margin-top:12px">
       <div class="setup-section-title">🧪 Stage Data Diagnostic (Developer Only)</div>
-      <div class="setup-section-sub">Developer tool to inspect stage records and repair missing or duplicate fixtures if needed.</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-       <button type="button" class="btn btn-secondary btn-sm" onclick="runStageDataDiagnostic()">🔄 Refresh Diagnostic</button>
-       <button class="btn btn-secondary btn-sm" onclick="repairMissingFixturesCurrentStage()">🔧 Restore Missing Fixtures</button>
-       <button class="btn btn-secondary btn-sm" onclick="removeDuplicateFixturesCurrentStage()">🧹 Remove Duplicate Fixtures</button>
-       <button class="btn btn-primary btn-sm" onclick="cleanStrayLeagueFixturesFromKnockouts()">🛠️ Clean Stray League Matches from Knockouts</button>
+      <div class="setup-section-sub">Inspect stage records and repair missing or duplicate fixtures if needed.</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+       <button type="button" class="btn btn-secondary btn-sm" onclick="runStageDataDiagnostic()">🔄 Refresh</button>
+       <button class="btn btn-secondary btn-sm" onclick="repairMissingFixturesCurrentStage()">🔧 Restore Missing</button>
+       <button class="btn btn-secondary btn-sm" onclick="removeDuplicateFixturesCurrentStage()">🧹 Dedupe</button>
+       <button class="btn btn-primary btn-sm" onclick="cleanStrayLeagueFixturesFromKnockouts()">🛠️ Clean KO Stray</button>
       </div>
       <div id="stageDiagnosticResult" class="test-format-result" style="margin-top:10px">Developer Mode required.</div>
-     </div>
-     <div id="bannerLogoAdminOnly" class="card admin-only-setup is-locked" style="background:rgba(255,255,255,0.02);margin-top:14px;border:1px solid rgba(56,189,248,0.2)">
-      <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="toggleLogoSection()">
-       <div class="card-title" style="font-size:15px;margin:0">🎨 Custom Tournament Banner &amp; Team Logos (Optional)</div>
-       <button class="btn btn-secondary btn-sm" id="btnToggleLogos" type="button">▼ Expand</button>
-      </div>
-      <div id="logoSectionBody" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--card-border)">
-       <div class="form-group">
-        <label>Tournament Banner Image URL</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-         <input id="cfgBannerUrl" placeholder="https://example.com/banner.jpg or upload below" oninput="previewBanner(this.value)" style="flex:1;min-width:180px">
-         <input type="file" id="cfgBannerFile" accept="image/*" style="display:none" onchange="handleBannerFileUpload(event)">
-         <button type="button" class="btn btn-secondary" onclick="document.getElementById('cfgBannerFile').click()">📤 Upload</button>
-         <button class="btn btn-primary" onclick="saveBannerUrl()">Save Banner</button>
-        </div>
-        <span class="muted" style="font-size:11px;margin-top:4px;display:block">Paste a direct image link or upload from your gallery (auto-compressed). Preview appears below.</span>
-         <div id="bannerPreviewBox" style="display:none;margin-top:10px;border:1px solid var(--card-border);border-radius:12px;overflow:hidden;background:#090d16;padding:6px">
-          <img id="bannerPreviewImg" src="" alt="Banner preview" style="display:block;width:100%;height:110px;object-fit:cover;border-radius:8px">
-          <div id="bannerPreviewStatus" class="muted" style="font-size:10px;padding:5px 2px 1px">Preview</div>
-         </div>
-       </div>
-       <div style="margin-top:14px">
-        <label style="margin-bottom:8px">Custom Team Logos (Paste Image Links)</label>
-        <div id="logoManagerList"></div>
-        <button class="btn btn-secondary btn-sm" style="margin-top:6px" onclick="saveCustomLogos()">💾 Save Team Logos</button>
-       </div>
-      </div>
-     </div>
-     <div id="tournamentPinCard" class="card admin-only-setup is-locked" style="background:rgba(255,255,255,0.02);margin-top:14px">
-      <div class="card-title" style="font-size:15px;margin-bottom:8px">🔐 Tournament Access PIN</div>
-      <div class="form-group">
-       <label>🔐 Tournament Access PIN <span class="required-badge">REQUIRED</span></label>
-       <div style="display:flex;gap:8px;align-items:center">
-        <input type="password" id="cfgPins" placeholder="Enter numeric tournament PIN" inputmode="numeric" pattern="[0-9]*" autocomplete="off" style="flex:1">
-        <button class="btn btn-secondary" type="button" onclick="togglePinVisibility()" style="padding:8px 12px">👁️ Show/Hide</button>
-        <button class="btn btn-primary" onclick="saveAdminPins()">💾 Save PIN</button>
-       </div>
-       <span class="muted" style="font-size:11px;margin-top:4px;display:block">Enter a numeric PIN of your choice (for example 8492). This PIN is required to manage this tournament later.</span>
-      </div>
-      <div id="pinSystemDataActions" style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-       <button class="btn btn-secondary" onclick="exportDataBackup()">💾 Export JSON Backup</button>
-       <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📥 Import JSON Backup</button>
-       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importDataBackup(event)">
-       <div class="card" style="margin-top:14px;padding:12px">
-        <div class="card-title" style="font-size:14px;margin-bottom:8px">Archive &amp; Delete</div>
-        <div class="muted" style="font-size:11px;margin-bottom:10px">Requires this tournament&apos;s admin PIN. Not available on the public Home lists.</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <button type="button" class="btn btn-secondary" onclick="archiveTournamentFromSetup()">📦 Archive (PIN)</button>
-          <button type="button" class="btn btn-danger" onclick="deleteCurrentTournament()">🗑️ Delete (PIN)</button>
-        </div>
-      </div>
-      </div>
      </div>
     </div>
    </div>
@@ -6981,6 +7657,10 @@ async function syncUserDirectoryEntry(acc){
     userId: clean,
     displayName: acc.name || clean,
     accountId: acc.id,
+    avatarUrl: acc.avatarUrl || '',
+    bio: acc.bio || '',
+    playingRole: acc.playingRole || '',
+    location: acc.location || '',
     privacy: resolveUserPrivacy(acc.privacy),
     updatedAt: Date.now()
   };
@@ -7215,21 +7895,20 @@ async function openFriendDmChat(friendUid, friendName){
   const cleanF = normalizeUserId(friendUid || '');
   if(!cleanF) return;
   const dmId = getDmThreadId(acc.userId, cleanF);
+  if(window.__hsPanel && window.__hsPanel !== 'dm_chat') window.__hbDmReturnPanel = window.__hsPanel;
   window.__hbActiveDm = { dmId, friendUid: cleanF, friendName: friendName || cleanF };
-  const tEl = document.getElementById('hbDmTitle');
-  const sEl = document.getElementById('hbDmSub');
-  if(tEl) tEl.textContent = '💬 ' + (friendName || cleanF);
-  if(sEl) sEl.textContent = '@' + cleanF;
-  document.getElementById('hbFriendDmModal')?.classList.add('show');
-  renderActiveFriendDmMessages();
+  document.body.classList.add('hb-in-dm-chat');
+  hsNav('dm_chat');
   await refreshActiveFriendDm(false);
   clearInterval(window.__hbDmPollTimer);
-  window.__hbDmPollTimer = setInterval(()=>{ if(window.__hbActiveDm) refreshActiveFriendDm(false); }, 6500);
+  window.__hbDmPollTimer = setInterval(()=>{ if(window.__hbActiveDm && window.__hsPanel === 'dm_chat') refreshActiveFriendDm(false); }, 6500);
 }
 function closeFriendDmChat(){
   window.__hbActiveDm = null;
   clearInterval(window.__hbDmPollTimer);
+  document.body.classList.remove('hb-in-dm-chat');
   document.getElementById('hbFriendDmModal')?.classList.remove('show');
+  hsNav(window.__hbDmReturnPanel || 'friends_page');
 }
 async function refreshActiveFriendDm(manual){
   const ctx = window.__hbActiveDm; if(!ctx) return;
@@ -7250,20 +7929,20 @@ async function refreshActiveFriendDm(manual){
 }
 function renderActiveFriendDmMessages(){
   const ctx = window.__hbActiveDm;
-  const box = document.getElementById('hbDmMessages');
+  const box = document.getElementById('hbDmPageMessages') || document.getElementById('hbDmMessages');
   if(!ctx || !box) return;
   const acc = hsGetSession();
   const myKey = canonicalUserIdKey(acc?.userId);
   const msgs = Array.isArray(db.dmChats?.[ctx.dmId]) ? db.dmChats[ctx.dmId] : [];
   if(!msgs.length){
-    box.innerHTML = '<div class="hs-empty">No messages yet. Say hello to ' + esc(ctx.friendName) + '!</div>';
+    box.innerHTML = '<div class="hs-empty" style="margin:auto">No messages yet. Say hello to <b>' + esc(ctx.friendName) + '</b>!</div>';
     return;
   }
   box.innerHTML = msgs.map(m => {
     const isMe = myKey && canonicalUserIdKey(m.fromUserId) === myKey;
     const tStr = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : '';
-    return `<div class="hb-chat-msg ${isMe?'me':''}">
-      <div class="hb-chat-sender"><span>${esc(m.fromName||m.fromUserId)}</span><span class="muted">${esc(tStr)}</span></div>
+    return `<div class="hb-dm-bubble ${isMe?'me':''}">
+      <div class="hb-dm-bubble-meta"><span>${esc(m.fromName||m.fromUserId)}</span><span class="hb-dm-bubble-time" style="opacity:.75">${esc(tStr)}</span></div>
       <div>${esc(m.text||'')}</div>
     </div>`;
   }).join('');
@@ -7271,7 +7950,7 @@ function renderActiveFriendDmMessages(){
 }
 async function sendFriendDmMsg(){
   const ctx = window.__hbActiveDm;
-  const inp = document.getElementById('hbDmInput');
+  const inp = document.getElementById('hbDmPageInput') || document.getElementById('hbDmInput');
   const txt = String(inp?.value || '').trim();
   if(!ctx || !txt) return;
   const acc = hsGetSession();
@@ -7314,8 +7993,9 @@ function hbShowGlobalScrubPill(label, anchorRect){
 function hbHideGlobalScrubPill(){
   document.getElementById('hbGlobalScrubPill')?.classList.remove('show');
 }
+window.__hbTabLensCache = window.__hbTabLensCache || {};
 function initAllSlidingSubtabBars(){
-  document.querySelectorAll('.hb-subtabs').forEach(bar => {
+  document.querySelectorAll('.hb-subtabs').forEach((bar, bIdx) => {
     const btns = Array.from(bar.querySelectorAll('.hb-subtab'));
     if(btns.length < 2) return;
     bar.classList.add('hb-sliding-bar');
@@ -7325,15 +8005,39 @@ function initAllSlidingSubtabBars(){
       lens.className = 'hb-tab-lens';
       bar.insertBefore(lens, bar.firstChild);
     }
-    const syncLensToBtn = (btn) => {
+    const barKey = bar.getAttribute('data-slide-key') || ((window.__hsPanel || 'p') + '_' + bIdx + '_' + btns.length);
+    const activeIdx = Math.max(0, btns.findIndex(b => b.classList.contains('active')));
+    const activeBtn = btns[activeIdx] || btns[0];
+    const syncLensToBtn = (btn, instant) => {
       if(!btn || !btn.offsetWidth) return;
-      lens.style.opacity = '1';
-      lens.style.width = btn.offsetWidth + 'px';
-      lens.style.transform = `translateX(${btn.offsetLeft}px)`;
+      if(instant){
+        lens.style.transition = 'none';
+        lens.style.opacity = '1';
+        lens.style.width = btn.offsetWidth + 'px';
+        lens.style.transform = `translateX(${btn.offsetLeft}px)`;
+        void lens.offsetWidth;
+        lens.style.transition = '';
+      } else {
+        lens.style.opacity = '1';
+        lens.style.width = btn.offsetWidth + 'px';
+        lens.style.transform = `translateX(${btn.offsetLeft}px)`;
+      }
     };
-    const activeBtn = btns.find(b => b.classList.contains('active')) || btns[0];
-    requestAnimationFrame(()=>syncLensToBtn(activeBtn));
-    setTimeout(()=>syncLensToBtn(activeBtn), 50);
+    const prev = window.__hbTabLensCache[barKey];
+    if(prev && prev.activeIdx === activeIdx){
+      // Same tab re-rendered (e.g. background cloud refresh) -> snap instantly, ZERO extra glide!
+      syncLensToBtn(activeBtn, true);
+    } else if(prev && prev.activeIdx !== activeIdx && btns[prev.activeIdx]){
+      // Switched tabs -> start cleanly at previous tab and glide ONCE to active tab!
+      syncLensToBtn(btns[prev.activeIdx], true);
+      requestAnimationFrame(() => syncLensToBtn(activeBtn, false));
+    } else {
+      // First paint -> snap cleanly into place with zero fly-in from 0px!
+      syncLensToBtn(activeBtn, true);
+    }
+    if(activeBtn && activeBtn.offsetWidth){
+      window.__hbTabLensCache[barKey] = { activeIdx, left: activeBtn.offsetLeft, width: activeBtn.offsetWidth };
+    }
     if(bar.__hbSlideBound) return;
     bar.__hbSlideBound = true;
     let scrubbing = false, moved = false, startX = 0, curIdx = -1;
@@ -7453,6 +8157,309 @@ function initAllSlidingSubtabBars(){
   });
 }
 
+
+/* === V26 BENTO ACCORDION, DRAFT SAVE, COLLAPSIBLE BANNER/DOCK, PROFILE AVATAR, TROPHY SHELF & PLAYER CUP BREAKDOWN === */
+const NEW_TOURNEY_DRAFT_KEY = 'hubix_new_tourney_draft_v1';
+function toggleTopBannerCollapse(){
+  const collapsed = document.body.classList.toggle('hb-banner-collapsed');
+  const btn = document.getElementById('hbBannerToggleBtn');
+  if(btn) btn.textContent = collapsed ? '▼ Show Banner' : '▲ Hide Banner';
+}
+function toggleTournamentDockCollapse(forceHide){
+  const hide = (typeof forceHide === 'boolean') ? forceHide : !document.body.classList.contains('hb-dock-collapsed');
+  document.body.classList.toggle('hb-dock-collapsed', hide);
+}
+function toggleSetupAccordion(num, forceOpen){
+  const cards = document.querySelectorAll('#hbSetupAccordion .hb-acc-card');
+  cards.forEach(card => {
+    const n = Number(card.getAttribute('data-acc'));
+    if(n === Number(num)){
+      const willOpen = (typeof forceOpen === 'boolean') ? forceOpen : !card.classList.contains('open');
+      card.classList.toggle('open', willOpen);
+      if(willOpen){
+        setTimeout(() => { try{ card.scrollIntoView({ behavior:'smooth', block:'nearest' }); }catch(_){} }, 50);
+      }
+    } else {
+      card.classList.remove('open');
+    }
+  });
+  refreshSetupAccordionSummaries();
+}
+function markSetupBlockSaved(num){
+  const card = document.querySelector(`#hbSetupAccordion .hb-acc-card[data-acc="${num}"]`);
+  if(card) card.classList.add('saved');
+  refreshSetupAccordionSummaries();
+}
+function refreshSetupAccordionSummaries(){
+  try{
+    const setTxt = (id, txt) => { const el = document.getElementById(id); if(el) el.textContent = txt; };
+    const compType = document.getElementById('cfgCompetitionType')?.value || 'player';
+    const name = (document.getElementById('cfgName')?.value || '').trim();
+    const mf = document.getElementById('cfgMatchFormat')?.value === 'test_cricket' ? 'Test 5-Day' : 'Limited Overs';
+    const ov = document.getElementById('cfgOvers')?.value || '5';
+    const wkt = document.getElementById('cfgMaxWickets')?.value || '5';
+    const env = document.getElementById('cfgPlayEnvironment')?.value === 'real_life' ? 'Real-Life' : 'Mobile';
+    setTxt('hbAccSum_1', `${name ? name + ' · ' : ''}${compType==='team'?'Team':'Solo'} · ${env} · ${mf==='Test 5-Day'?mf:(ov+' Ov · '+wkt+' Wkts')}`);
+
+    const fmtSel = document.getElementById('cfgFormat');
+    const fmtLabel = fmtSel?.options?.[fmtSel.selectedIndex]?.textContent?.split('(')[0]?.trim() || 'Single League';
+    const qual = document.getElementById('cfgQualify')?.value || '4';
+    const twice = document.getElementById('cfgPlayEachTwice')?.checked ? ' · 2x' : '';
+    setTxt('hbAccSum_2', `${fmtLabel}${twice} · Top ${qual}`);
+
+    const wp = document.getElementById('cfgWinPts')?.value || '3';
+    const tp = document.getElementById('cfgTiePts')?.value || '1';
+    const nr = document.getElementById('cfgNrPts')?.value || '1';
+    const bOn = document.getElementById('cfgBonusEnabled')?.checked;
+    const bp = document.getElementById('cfgBonusPts')?.value || '0';
+    setTxt('hbAccSum_3', `Win ${wp} · Tie ${tp} · NR ${nr} · ${bOn ? ('Bonus +' + bp) : 'Bonus Off'}`);
+
+    const t = setupMode === 'new' ? null : getActiveTournament();
+    const pendC = (t && Array.isArray(t.pendingClaims)) ? t.pendingClaims.length : 0;
+    if(compType === 'team'){
+      const tc = document.getElementById('cfgTeamCount')?.value || '4';
+      const ppt = document.getElementById('cfgPlayersPerTeam')?.value || '3';
+      setTxt('hbAccSum_4', `${tc} Teams × ${ppt} Players${pendC ? ' · 🙋 '+pendC+' Claim(s)' : ''}`);
+    } else {
+      const slots = document.querySelectorAll('#playerSlotEditor input[data-player-slot]').length;
+      setTxt('hbAccSum_4', `${slots} Participant(s)${pendC ? ' · 🙋 '+pendC+' Claim(s)' : ''}`);
+    }
+
+    const rwOn = document.getElementById('cfgRewardsEnabled')?.checked;
+    setTxt('hbAccSum_5', rwOn ? 'Enabled · Custom prizes active' : 'Optional · Disabled');
+
+    const bUrl = (document.getElementById('cfgBannerUrl')?.value || '').trim();
+    setTxt('hbAccSum_6', bUrl ? 'Banner attached · Team logos ready' : 'Optional banner & team avatars');
+
+    const pinVal = (document.getElementById('cfgPins')?.value || '').trim();
+    setTxt('hbAccSum_7', pinVal ? 'PIN entered · Ready' : (setupMode==='new' ? '⚠️ Numeric PIN required to launch' : 'PIN protected · Backup & Archive'));
+  }catch(_){}
+}
+function saveNewTourneyDraft(silent){
+  if(setupMode !== 'new') return;
+  try{
+    const ids = ['cfgCompetitionType','cfgTeamFormat','cfgPlayersPerTeam','cfgTeamCount','cfgTeamMeetings','cfgLegMatchWickets','cfgLegMatchOvers','cfgTeamMaxWickets','cfgName','cfgTagline','cfgPlayEnvironment','cfgMatchFormat','cfgOvers','cfgMaxWickets','cfgFormat','cfgQualify','cfgQualifyPerGroup','cfgPlayoffMethod','cfgWinPts','cfgTiePts','cfgBonusPts','cfgNrPts','cfgGroupCount','cfgGroupDistribution','cfgBannerUrl','cfgPins','cfgRewardChampion','cfgRewardRunnerUp','cfgRewardMVP','cfgRewardRuns','cfgRewardWickets','cfgRewardSR','cfgRewardEcon','cfgRewardSixes'];
+    const fields = {};
+    ids.forEach(id => { const el = document.getElementById(id); if(el) fields[id] = el.value; });
+    const checks = {
+      cfgPlayEachTwice: !!document.getElementById('cfgPlayEachTwice')?.checked,
+      cfgBonusEnabled: !!document.getElementById('cfgBonusEnabled')?.checked,
+      cfgRewardsEnabled: !!document.getElementById('cfgRewardsEnabled')?.checked
+    };
+    const players = getSlotPlayers();
+    const draft = { fields, checks, players, savedAt: Date.now() };
+    window.__safeStorage.setItem(NEW_TOURNEY_DRAFT_KEY, JSON.stringify(draft));
+    document.getElementById('hbSetupDraftBanner')?.classList.add('show');
+    if(!silent) showToast('💾 Draft saved!', 'success');
+  }catch(_){}
+}
+function restoreNewTourneyDraftIfAny(){
+  try{
+    const raw = window.__safeStorage.getItem(NEW_TOURNEY_DRAFT_KEY);
+    if(!raw) return false;
+    const d = JSON.parse(raw);
+    if(!d || !d.fields) return false;
+    const hasAny = (d.fields.cfgName || '').trim() || (Array.isArray(d.players) && d.players.length);
+    if(!hasAny) return false;
+    Object.entries(d.fields).forEach(([id, v]) => { const el = document.getElementById(id); if(el && v != null) el.value = v; });
+    if(d.checks){
+      Object.entries(d.checks).forEach(([id, v]) => { const el = document.getElementById(id); if(el) el.checked = !!v; });
+    }
+    if(d.fields.cfgCompetitionType) setCompetitionTypeUI(d.fields.cfgCompetitionType);
+    if(d.fields.cfgTeamFormat) setTeamFormatUI(d.fields.cfgTeamFormat);
+    if(Array.isArray(d.players) && d.players.length) renderPlayerSlots(d.players);
+    updateBonusConfigUI();
+    updateRewardsConfigUI();
+    onMatchFormatChange();
+    onConfigFormatChange();
+    syncOversPresetChips();
+    if(d.fields.cfgBannerUrl) previewBanner(d.fields.cfgBannerUrl);
+    document.getElementById('hbSetupDraftBanner')?.classList.add('show');
+    refreshSetupAccordionSummaries();
+    return true;
+  }catch(_){ return false; }
+}
+function discardNewTourneyDraft(){
+  try{ window.__safeStorage.removeItem(NEW_TOURNEY_DRAFT_KEY); }catch(_){}
+  document.getElementById('hbSetupDraftBanner')?.classList.remove('show');
+  clearNewTournamentSetup();
+  document.querySelectorAll('#hbSetupAccordion .hb-acc-card').forEach(c => c.classList.remove('saved'));
+  toggleSetupAccordion(1, true);
+  showToast('🧹 Started fresh new tournament setup.', 'info');
+}
+function saveSetupBlock(blockNum, goNext){
+  if(setupMode === 'new'){
+    saveNewTourneyDraft(false);
+    markSetupBlockSaved(blockNum);
+    if(goNext && blockNum < 7) toggleSetupAccordion(blockNum + 1, true);
+  } else {
+    updateActiveTournamentDetails();
+    markSetupBlockSaved(blockNum);
+    if(goNext && blockNum < 7) toggleSetupAccordion(blockNum + 1, true);
+  }
+}
+
+/* === PROFILE PICTURE HELPER & CANVAS COMPRESSOR === */
+function renderUserAvatarTiny(avatarUrl, name, sizePx, extraStyle){
+  const sz = Number(sizePx) || 32;
+  const ini = String(name || 'P').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase() || 'P';
+  if(avatarUrl && /^(https?:\/\/|data:image\/)/i.test(String(avatarUrl))){
+    return `<img src="${esc(avatarUrl)}" alt="" style="width:${sz}px;height:${sz}px;flex:0 0 ${sz}px;border-radius:50%;object-fit:cover;display:inline-block;${extraStyle||''}">`;
+  }
+  return `<span class="hb-search-av" style="width:${sz}px;height:${sz}px;flex:0 0 ${sz}px;font-size:${Math.max(9, Math.round(sz*0.37))}px;${extraStyle||''}">${esc(ini)}</span>`;
+}
+function handleProfilePhotoUpload(ev){
+  const file = ev?.target?.files?.[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const img = new Image();
+    img.onload = function(){
+      const size = 160;
+      const canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+      window.__pendingProfAvatarUrl = dataUrl;
+      const prev = document.getElementById('profAvatarPreview');
+      if(prev) prev.innerHTML = `<img src="${dataUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+      showToast('📷 Photo ready — tap Save to apply!', 'info');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function clearPendingProfilePhoto(){
+  window.__pendingProfAvatarUrl = '__REMOVE__';
+  const acc = hsGetSession();
+  const ini = String(acc?.name || 'U').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  const prev = document.getElementById('profAvatarPreview');
+  if(prev) prev.textContent = ini;
+  showToast('Photo cleared — tap Save to confirm.', 'info');
+}
+
+/* === ORGANIZED GROUPED TROPHY SHELF (ONE CARD PER TOURNAMENT) === */
+function renderGroupedAwardsHtml(awardsWon, viewerUid, viewerName){
+  if(!Array.isArray(awardsWon) || !awardsWon.length){
+    return '<div class="muted" style="font-size:11.5px">No completed tournament awards yet. Link your @UserID in tournaments to track Championships, MVP, Orange &amp; Purple Caps automatically.</div>';
+  }
+  const byCup = new Map();
+  awardsWon.forEach(a => {
+    const key = String(a.tourneyId || a.tourney || 'cup');
+    if(!byCup.has(key)) byCup.set(key, { tourney: a.tourney || 'Tournament', tourneyId: a.tourneyId || '', badges: [] });
+    const entry = byCup.get(key);
+    if(!entry.badges.includes(a.badge)) entry.badges.push(a.badge);
+  });
+  return '<div class="hb-trophy-group-list">' + [...byCup.values()].map(g => `
+    <div class="hb-trophy-cup-card" ${g.tourneyId ? `style="cursor:pointer" onclick="openPlayerTourneyStatsPage('${esc(g.tourneyId)}', '${esc(viewerUid||'')}', ${escJsAttr(viewerName||'')})"` : ''}>
+      <div class="hb-trophy-cup-head">
+        <span>🏆 ${esc(g.tourney)}</span>
+        ${g.tourneyId ? '<span class="muted" style="font-size:10px;font-weight:800">Stats ›</span>' : ''}
+      </div>
+      <div class="hb-trophy-badges-row">
+        ${g.badges.map(b => `<span class="hb-award-chip">${esc(b)}</span>`).join('')}
+      </div>
+    </div>`).join('') + '</div>';
+}
+
+/* === PLAYER TOURNAMENT BREAKDOWN ENGINE (MY SPACE & PROFILE -> CLICK CUP -> PLAYER STATS) === */
+function openPlayerTourneyStatsPage(tournamentId, userId, displayName){
+  if(!tournamentId || !db?.tournaments?.[tournamentId]){ openTournamentFromHome(tournamentId); return; }
+  const ret = (window.__hsPanel && window.__hsPanel !== 'player_tourney_stats') ? window.__hsPanel : 'myspace';
+  window.__hbPtsCtx = { tid: tournamentId, uid: normalizeUserId(userId || ''), name: displayName || '', returnPanel: ret };
+  hsNav('player_tourney_stats');
+}
+function computePlayerTournamentBreakdown(tid, rawUid, fallbackName){
+  const t = db?.tournaments?.[tid];
+  if(!t) return null;
+  const uidKey = canonicalUserIdKey(rawUid);
+  const links = t.playerLinks || {};
+  const isTeamT = (typeof isTeamTournament === 'function' && isTeamTournament(t));
+  const pTeamMap = {};
+  if(Array.isArray(t.teams)) t.teams.forEach(tm => (tm.players||[]).forEach(p => { pTeamMap[String(p).trim().toLowerCase()] = tm.name; }));
+  let slotName = '';
+  if(uidKey){
+    const match = Object.entries(links).find(([, u]) => canonicalUserIdKey(u) === uidKey);
+    if(match) slotName = match[0];
+  }
+  if(!slotName && fallbackName) slotName = fallbackName;
+  const slotKey = String(slotName || '').trim().toLowerCase();
+  const isLive = getTournamentHomeBucket(t) !== 'completed' && !(typeof getTournamentCompletion === 'function' && getTournamentCompletion(t).complete);
+  const s = {
+    tid, tourneyName: t.name || tid, slotName, isLive,
+    matches:0, wins:0, losses:0, ties:0, nr:0,
+    runs:0, balls:0, fours:0, sixes:0, wickets:0, runsConceded:0, ballsBowled:0, mvp:0,
+    champion:false, awards:[], matchLog:[]
+  };
+  (t.stages || []).forEach(st => {
+    const stName = st.name || ('Stage ' + st.stageNum);
+    (st.fixtures || []).forEach(f => {
+      if(!f) return;
+      const pushMatch = (opp, r, bb, wTaken, rConc, bBowl, s4, s6, outcome, resTxt) => {
+        const rr=Number(r)||0, bl=Number(bb)||0, wt=Number(wTaken)||0, rc=Number(rConc)||0, bbl=Number(bBowl)||0, f4=Number(s4)||0, sx=Number(s6)||0;
+        const mvpPts = outcome==='nr' ? 0 : computeTournamentMvpPoints(rr, wt, sx, outcome==='win');
+        if(outcome==='nr' && !hasRecordedCricketActivity(rr,bl,wt,rc,bbl,f4,sx)){ s.nr++; }
+        else {
+          s.matches++; s.runs+=rr; s.balls+=bl; s.fours+=f4; s.sixes+=sx; s.wickets+=wt; s.runsConceded+=rc; s.ballsBowled+=bbl; s.mvp+=mvpPts;
+          if(outcome==='win') s.wins++; else if(outcome==='loss') s.losses++; else if(outcome==='tie') s.ties++; else s.nr++;
+        }
+        s.matchLog.push({
+          stageName: stName, opp: opp || 'Opponent',
+          bat: `${rr} (${bl}b)`, bowl: `${wt}/${rc} (${ballsToOv(bbl)} ov)`,
+          fours: f4, sixes: sx, outcome, mvpPts, resTxt: resTxt || ''
+        });
+      };
+      const getOut = (sideName, winner, isNR, isTie) => isNR ? 'nr' : (isTie || !winner ? 'tie' : (String(winner)===String(sideName) ? 'win' : 'loss'));
+      if(Array.isArray(f.legs) && f.legs.length){
+        f.legs.filter(l => l && l.completed && !l.isForfeit).forEach(l => {
+          const isTie = !l.isNR && !l.winner;
+          if(String(l.p1||'').trim().toLowerCase() === slotKey){
+            pushMatch(l.p2, l.r1, l.o1, l.w2, l.r2, l.o2, l.s4_1, l.s6_1, getOut(l.p1, l.winner, !!l.isNR, isTie), l.result||'');
+          } else if(String(l.p2||'').trim().toLowerCase() === slotKey){
+            pushMatch(l.p1, l.r2, l.o2, l.w1, l.r1, l.o1, l.s4_2, l.s6_2, getOut(l.p2, l.winner, !!l.isNR, isTie), l.result||'');
+          }
+        });
+      } else if(f.completed && !f.isForfeit && Array.isArray(f.playerCard) && f.playerCard.length){
+        f.playerCard.forEach(pc => {
+          const nm = pc.name || pc.playerName;
+          if(String(nm||'').trim().toLowerCase() !== slotKey) return;
+          const pTeam = pc.teamName || pTeamMap[slotKey] || '';
+          const oppTeam = String(pTeam) === String(f.p1) ? f.p2 : f.p1;
+          pushMatch(oppTeam, pc.runs, pc.balls||pc.ballsFaced, pc.wickets, pc.runsConceded, pc.ballsBowled, pc.fours||pc.s4, pc.sixes||pc.s6, getOut(pTeam, f.winner, !!f.isNR, !!f.teamResultTie), f.result||'');
+        });
+      } else if(f.completed && !f.isForfeit){
+        const isTie = !f.isNR && !f.winner && Number(f.r1)===Number(f.r2);
+        if(String(f.p1||'').trim().toLowerCase() === slotKey){
+          pushMatch(f.p2, f.r1, f.o1, f.w2, f.r2, f.o2, f.s4_1, f.s6_1, getOut(f.p1, f.winner, !!f.isNR, isTie), f.result||'');
+        } else if(String(f.p2||'').trim().toLowerCase() === slotKey){
+          pushMatch(f.p1, f.r2, f.o2, f.w1, f.r1, f.o1, f.s4_2, f.s6_2, getOut(f.p2, f.winner, !!f.isNR, isTie), f.result||'');
+        }
+      }
+    });
+  });
+  const comp = typeof getTournamentCompletion === 'function' ? getTournamentCompletion(t) : { complete:false };
+  if(comp.complete && comp.champion){
+    const ck = String(comp.champion).toLowerCase();
+    if(ck === slotKey || ck === String(pTeamMap[slotKey]||'').toLowerCase()){ s.champion = true; s.awards.push('🏆 Champion'); }
+  }
+  try{
+    if(comp.complete && typeof getTournamentAwardResults === 'function'){
+      const aw = getTournamentAwardResults(t);
+      if(aw){
+        if(aw.mvp?.name && String(aw.mvp.name).trim().toLowerCase()===slotKey) s.awards.push('⭐ Tournament MVP');
+        if(aw.orangeCap?.name && String(aw.orangeCap.name).trim().toLowerCase()===slotKey) s.awards.push('🧢 Orange Cap');
+        if(aw.purpleCap?.name && String(aw.purpleCap.name).trim().toLowerCase()===slotKey) s.awards.push('🧢 Purple Cap');
+        if(aw.sixes?.name && String(aw.sixes.name).trim().toLowerCase()===slotKey) s.awards.push('6️⃣ Max Sixes');
+      }
+    }
+  }catch(_){}
+  return s;
+}
+
 function propagateDisplayNameToLinkedTournaments(userId, newDisplayName){
   const key = canonicalUserIdKey(userId);
   if(!key || !newDisplayName) return;
@@ -7560,16 +8567,16 @@ function computeUserCareerRecord(acc, envFilter){
     if(isChamp){
       res.titles++;
       bucket.titles++;
-      res.awardsWon.push({ badge:'🏆 Champion', tourney:t.name });
+      res.awardsWon.push({ badge:'🏆 Champion', tourney:t.name, tourneyId:t.id });
     }
     try{
       if(comp.complete && typeof getTournamentAwardResults === 'function'){
         const aw = getTournamentAwardResults(t);
         if(aw){
-          if(aw.mvp?.name && String(aw.mvp.name).trim().toLowerCase() === slotKey) res.awardsWon.push({ badge:'⭐ Tournament MVP', tourney:t.name });
-          if(aw.orangeCap?.name && String(aw.orangeCap.name).trim().toLowerCase() === slotKey) res.awardsWon.push({ badge:'🧢 Orange Cap', tourney:t.name });
-          if(aw.purpleCap?.name && String(aw.purpleCap.name).trim().toLowerCase() === slotKey) res.awardsWon.push({ badge:'🧢 Purple Cap', tourney:t.name });
-          if(aw.sixes?.name && String(aw.sixes.name).trim().toLowerCase() === slotKey) res.awardsWon.push({ badge:'6️⃣ Max Sixes', tourney:t.name });
+          if(aw.mvp?.name && String(aw.mvp.name).trim().toLowerCase() === slotKey) res.awardsWon.push({ badge:'⭐ Tournament MVP', tourney:t.name, tourneyId:t.id });
+          if(aw.orangeCap?.name && String(aw.orangeCap.name).trim().toLowerCase() === slotKey) res.awardsWon.push({ badge:'🧢 Orange Cap', tourney:t.name, tourneyId:t.id });
+          if(aw.purpleCap?.name && String(aw.purpleCap.name).trim().toLowerCase() === slotKey) res.awardsWon.push({ badge:'🧢 Purple Cap', tourney:t.name, tourneyId:t.id });
+          if(aw.sixes?.name && String(aw.sixes.name).trim().toLowerCase() === slotKey) res.awardsWon.push({ badge:'6️⃣ Max Sixes', tourney:t.name, tourneyId:t.id });
         }
       }
     }catch(_awErr){}
@@ -7589,15 +8596,29 @@ async function requestClaimTournamentSlot(tournamentId, playerSlotName){
   const t = db?.tournaments?.[tournamentId];
   if(!t) return;
   t.playerLinks = t.playerLinks || {};
+  const myKey = canonicalUserIdKey(acc.userId);
+  const existingMine = Object.entries(t.playerLinks).find(([, u]) => canonicalUserIdKey(u) === myKey);
+  if(existingMine){
+    showToast('🔒 Your @' + acc.userId + ' is already linked to "' + existingMine[0] + '" in this tournament (1 player per account).', 'error');
+    renderQualificationQuery();
+    return;
+  }
   if(t.playerLinks[playerSlotName]){
     showToast('This player slot is already linked to @' + t.playerLinks[playerSlotName], 'info');
     return;
   }
   t.pendingClaims = Array.isArray(t.pendingClaims) ? t.pendingClaims : [];
-  if(t.pendingClaims.some(c => c.slotName === playerSlotName && canonicalUserIdKey(c.userId) === canonicalUserIdKey(acc.userId))){
-    showToast('Claim already pending organiser approval.', 'info');
+  const existingPending = t.pendingClaims.find(c => canonicalUserIdKey(c.userId) === myKey);
+  if(existingPending){
+    showToast('⏳ You already have a pending claim for "' + existingPending.slotName + '" awaiting organiser approval.', 'info');
     return;
   }
+  const ok = await hbThemedConfirm({
+    title: '🙋 Claim Player Stats?',
+    message: `Request to link "${playerSlotName}" to your @${acc.userId} profile? The tournament organiser must review and approve before your stats are linked.`,
+    confirmText: 'Send Claim Request'
+  });
+  if(!ok) return;
   t.pendingClaims.push({ slotName: playerSlotName, userId: acc.userId, displayName: acc.name || acc.userId, accountId: acc.id, requestedAt: Date.now() });
   try{
     window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db));
@@ -7605,7 +8626,21 @@ async function requestClaimTournamentSlot(tournamentId, playerSlotName){
       method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(t.pendingClaims)
     });
   }catch(e){}
-  showToast('🙋 Claim sent to tournament organiser for @' + acc.userId + '!', 'success');
+  showToast('🙋 Claim sent to organiser! Stats will link after admin approval.', 'success');
+  renderQualificationQuery();
+}
+async function cancelMyTournamentClaim(tournamentId, playerSlotName){
+  const acc = hsGetSession(); if(!acc || !acc.userId) return;
+  const t = db?.tournaments?.[tournamentId]; if(!t || !Array.isArray(t.pendingClaims)) return;
+  const myKey = canonicalUserIdKey(acc.userId);
+  t.pendingClaims = t.pendingClaims.filter(c => !(c.slotName === playerSlotName && canonicalUserIdKey(c.userId) === myKey));
+  try{
+    window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db));
+    await fetch(await getAuthedFirebaseUrl('tournaments/' + encodeURIComponent(t.id) + '/pendingClaims'), {
+      method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(t.pendingClaims)
+    });
+  }catch(e){}
+  showToast('Cancelled pending claim request.', 'info');
   renderQualificationQuery();
 }
 function approvePlayerClaim(idx){
@@ -7613,10 +8648,16 @@ function approvePlayerClaim(idx){
   const t = getActiveTournament(); if(!t || !Array.isArray(t.pendingClaims)) return;
   const claim = t.pendingClaims[idx]; if(!claim) return;
   t.playerLinks = t.playerLinks || {};
+  const cKey = canonicalUserIdKey(claim.userId);
+  const dup = Object.entries(t.playerLinks).find(([slot, u]) => slot !== claim.slotName && canonicalUserIdKey(u) === cKey);
+  if(dup){
+    showToast('⚠️ Cannot approve: @' + claim.userId + ' is already linked to "' + dup[0] + '" in this tournament.', 'error');
+    return;
+  }
   t.playerLinks[claim.slotName] = normalizeUserId(claim.userId);
   t.pendingClaims.splice(idx, 1);
   saveDB(); renderAll();
-  showToast('✅ Linked ' + claim.slotName + ' to @' + claim.userId, 'success');
+  showToast('✅ Approved & linked ' + claim.slotName + ' to @' + claim.userId, 'success');
 }
 function rejectPlayerClaim(idx){
   if(!isAdmin && !developerMode) return;
@@ -7710,6 +8751,10 @@ function hsPromptTournamentPin(t, actionLabel){
 }
 function hsNav(panel){
   window.__hsPanel = panel || 'menu';
+  if(window.__hsPanel !== 'dm_chat'){
+    document.body.classList.remove('hb-in-dm-chat');
+    clearInterval(window.__hbDmPollTimer);
+  }
   renderHomeHub();
 }
 function markDeletedDirty(id,action='delete'){
@@ -8225,9 +9270,11 @@ function syncAdminModalState(){
   }
 }
 function placeTournamentPinBeforeFinish(){
-  const card=document.getElementById('tournamentPinCard');
-  const finish=document.getElementById('finishSetupSection');
-  if(card && finish && finish.parentElement) finish.parentElement.insertBefore(card,finish);
+  // V26: Block 7 (PIN & Actions) is already cleanly positioned inside the Bento Accordion!
+  const bCard = document.getElementById('bannerLogoAdminOnly');
+  if(bCard) bCard.classList.remove('is-locked');
+  const lBody = document.getElementById('logoSectionBody');
+  if(lBody) lBody.classList.remove('hidden');
 }
 function cancelCreateTournamentToHome(){
   try{
@@ -8265,6 +9312,7 @@ function beginNewTournamentCreation(){
   clearSetupConfigLocks();
   clearNewTournamentSetup();
   clearSetupConfigLocks();
+  try{ restoreNewTourneyDraftIfAny(); toggleSetupAccordion(1, true); refreshSetupAccordionSummaries(); }catch(_e){}
   if(typeof lockCompetitionTypeUI==='function'){ try{ lockCompetitionTypeUI(false); }catch(e){} }
   placeTournamentPinBeforeFinish();
   document.body.classList.add('setup-new-mode');
@@ -8581,10 +9629,22 @@ function renderQualificationQuery(){
   }
   // Optional 1-tap Player Claim button if logged in and slot not yet linked
   const curAcc = hsGetSession();
+  const myUidKey = canonicalUserIdKey(curAcc?.userId);
   const linkedUid = t.playerLinks && t.playerLinks[x.name];
-  const claimHtml = linkedUid
-    ? `<span class="pill pill-done" style="font-size:9.5px;margin-left:auto">@${esc(linkedUid)}</span>`
-    : (curAcc && curAcc.userId && curAcc.userIdLocked ? `<button type="button" class="btn btn-secondary btn-sm" style="margin-left:auto;font-size:9.5px;padding:3px 7px" onclick="requestClaimTournamentSlot('${esc(t.id)}', ${escJsAttr(x.name)})">🙋 Claim @${esc(curAcc.userId)}</button>` : '');
+  const myLinkedSlot = myUidKey ? Object.entries(t.playerLinks || {}).find(([, u]) => canonicalUserIdKey(u) === myUidKey)?.[0] : null;
+  const myPendClaim = myUidKey ? (t.pendingClaims || []).find(c => canonicalUserIdKey(c.userId) === myUidKey) : null;
+  let claimHtml = '';
+  if(linkedUid){
+    claimHtml = `<span class="pill pill-done" style="font-size:9.5px;margin-left:auto">@${esc(linkedUid)}</span>`;
+  } else if(myLinkedSlot){
+    claimHtml = ''; // Already linked to a player in this tournament (1 account = 1 player)
+  } else if(myPendClaim){
+    if(myPendClaim.slotName === x.name){
+      claimHtml = `<span style="margin-left:auto;display:inline-flex;align-items:center;gap:4px"><span class="pill pill-pending" style="font-size:9.5px">⏳ Claim Pending</span><button type="button" class="btn btn-secondary btn-sm" style="font-size:9.5px;padding:2px 6px" onclick="cancelMyTournamentClaim('${esc(t.id)}', ${escJsAttr(x.name)})">✕</button></span>`;
+    }
+  } else if(curAcc && curAcc.userId && curAcc.userIdLocked){
+    claimHtml = `<button type="button" class="btn btn-secondary btn-sm" style="margin-left:auto;font-size:9.5px;padding:3px 7px" onclick="requestClaimTournamentSlot('${esc(t.id)}', ${escJsAttr(x.name)})">🙋 Claim @${esc(curAcc.userId)}</button>`;
+  }
   qAnswer.innerHTML = `
     <div class="qi-pro-card qi-pro-compact">
       <div class="qi-pro-head" style="margin-bottom:8px">
@@ -9033,6 +10093,15 @@ function switchNav(viewId, btnId, options={}){
       mChamp.classList.toggle('active', isDone && viewId === 'view_champion');
     }
   }catch(_e){}
+  try{
+    const allowHideBanner = (viewId === 'view_setup' || viewId === 'view_score');
+    document.body.classList.toggle('hb-can-hide-banner', allowHideBanner);
+    if(!allowHideBanner){
+      document.body.classList.remove('hb-banner-collapsed');
+      const bBtn = document.getElementById('hbBannerToggleBtn');
+      if(bBtn) bBtn.textContent = '▲ Hide Banner';
+    }
+  }catch(_){}
   if(typeof window.syncLiquidGlassDock === 'function'){
     requestAnimationFrame(()=>window.syncLiquidGlassDock(viewId));
   }
@@ -15024,6 +16093,11 @@ function populateSetupForm(t){
   populateTeamSetupFromTournament(t);
   prepareSetupConfigLock();
   lockCompetitionTypeUI(true); // existing tournament: format locked until Edit
+  try{
+    const lBody = document.getElementById('logoSectionBody');
+    if(lBody) lBody.classList.remove('hidden');
+    refreshSetupAccordionSummaries();
+  }catch(_){}
 }
 function populateTeamSetupFromTournament(t){
   const isTeam=!!(t && (t.competitionType==='team' || t.teamSettings));
@@ -15582,12 +16656,34 @@ function getAllDirectoryUsers(){
   Object.values(db.userDirectory || {}).forEach(u => {
     if(!u || !u.userId) return;
     const k = canonicalUserIdKey(u.userId);
-    if(k) map.set(k, { userId: u.userId, displayName: u.displayName || u.userId, verified: true });
+    if(k) map.set(k, {
+      userId: u.userId,
+      displayName: u.displayName || u.userId,
+      avatarUrl: u.avatarUrl || '',
+      bio: u.bio || '',
+      playingRole: u.playingRole || '',
+      location: u.location || '',
+      verified: true
+    });
   });
   Object.values(db.accounts || {}).forEach(a => {
     if(!a || !a.userId) return;
     const k = canonicalUserIdKey(a.userId);
-    if(k && !map.has(k)) map.set(k, { userId: a.userId, displayName: a.name || a.userId, verified: !!a.emailVerified });
+    if(k){
+      const prev = map.get(k);
+      if(!prev){
+        map.set(k, {
+          userId: a.userId, displayName: a.name || a.userId,
+          avatarUrl: a.avatarUrl || '', bio: a.bio || '', playingRole: a.playingRole || '', location: a.location || '',
+          verified: !!a.emailVerified
+        });
+      } else {
+        if(!prev.avatarUrl && a.avatarUrl) prev.avatarUrl = a.avatarUrl;
+        if(!prev.bio && a.bio) prev.bio = a.bio;
+        if(!prev.playingRole && a.playingRole) prev.playingRole = a.playingRole;
+        if(!prev.location && a.location) prev.location = a.location;
+      }
+    }
   });
   return [...map.values()];
 }
@@ -15616,28 +16712,28 @@ function openSlotUidSuggest(idx, rawVal){
   const used = getUsedUidsInSetup('data-player-userid', idx);
   const users = getAllDirectoryUsers();
   const exact = q ? users.find(u => u.userId.toLowerCase() === q) : null;
+  const hits = q ? users.filter(u => !used.has(u.userId.toLowerCase()) && (u.userId.toLowerCase().includes(q) || String(u.displayName||'').toLowerCase().includes(q))).slice(0, 6) : [];
   if(stEl){
     if(!q){ stEl.className = 'hb-uid-status'; stEl.innerHTML = ''; }
     else if(used.has(q)){ stEl.className = 'hb-uid-status warn'; stEl.innerHTML = `⚠️ @${esc(q)} is already linked to another player in this tournament`; }
     else if(exact){ stEl.className = 'hb-uid-status ok'; stEl.innerHTML = `✓ Account recognized: <b>${esc(exact.displayName)}</b> (@${esc(exact.userId)})`; }
-    else { stEl.className = 'hb-uid-status warn'; stEl.innerHTML = `⚠️ No registered account matched "@${esc(q)}" yet`; }
+    else if(hits.length){ stEl.className = 'hb-uid-status pending'; stEl.innerHTML = `💡 Tap a matching account below`; }
+    else { stEl.className = 'hb-uid-status warn'; stEl.innerHTML = `⚠️ No registered account matched "@${esc(q)}"`; }
   }
   if(!q){
     drop.innerHTML = '';
     drop.classList.remove('open');
     return;
   }
-  const hits = users.filter(u => u.userId.toLowerCase().includes(q) || String(u.displayName||'').toLowerCase().includes(q)).slice(0, 6);
   if(!hits.length){
-    drop.innerHTML = '<div class="muted" style="font-size:10.5px;padding:6px 8px">No matching @UserID found.</div>';
+    drop.innerHTML = '<div class="muted" style="font-size:10.5px;padding:6px 8px">No available @UserID matched.</div>';
   } else {
     drop.innerHTML = hits.map(u => {
-      const isUsed = used.has(u.userId.toLowerCase());
-      const ini = String(u.displayName || u.userId).slice(0, 2).toUpperCase();
-      return `<button type="button" class="hb-uid-opt ${isUsed?'used':''}" ${isUsed?'disabled':`onmousedown="pickSlotUid(${idx}, '${esc(u.userId)}', ${escJsAttr(u.displayName)})"`}>
-        <span class="hb-search-av" style="width:24px;height:24px;flex-basis:24px;font-size:9.5px">${esc(ini)}</span>
+      const avHtml = renderUserAvatarTiny(u.avatarUrl, u.displayName || u.userId, 24);
+      return `<button type="button" class="hb-uid-opt" onmousedown="pickSlotUid(${idx}, '${esc(u.userId)}', ${escJsAttr(u.displayName)})">
+        ${avHtml}
         <span style="flex:1;min-width:0"><b>${highlightMatchText(u.displayName, q)}</b> <span style="color:var(--accent)">@${highlightMatchText(u.userId, q)}</span></span>
-        <span style="font-size:9.5px;color:${isUsed?'var(--muted)':'var(--green)'}">${isUsed?'Linked':'✓'}</span>
+        <span style="font-size:10px;color:var(--green);font-weight:900">✓</span>
       </button>`;
     }).join('');
   }
@@ -16762,6 +17858,7 @@ function launchNewTournament(){
     });
     st.fixtures=(st.fixtures||[]).concat(second);
   }
+  try{ window.__safeStorage.removeItem('hubix_new_tourney_draft_v1'); document.getElementById('hbSetupDraftBanner')?.classList.remove('show'); }catch(_){}
   saveDB();
   setupMode='existing';
   document.body.classList.remove('setup-new-mode');
@@ -17811,6 +18908,9 @@ function createTestTournamentFromDev() {
   async function saveProfileEdits(){
     const acc = hsGetSession(); if(!acc) return;
     const fn = (document.getElementById('profFullName')?.value || '').trim();
+    const bio = (document.getElementById('profBio')?.value || '').trim().slice(0, 160);
+    const role = (document.getElementById('profRole')?.value || '').trim();
+    const loc = (document.getElementById('profLocation')?.value || '').trim().slice(0, 36);
     if(!acc.userIdLocked){
       const uid = normalizeUserId(document.getElementById('profUserId')?.value || '');
       if(uid){
@@ -17824,11 +18924,18 @@ function createTestTournamentFromDev() {
       acc.name = fn;
       if(acc.userId) propagateDisplayNameToLinkedTournaments(acc.userId, fn);
     }
+    acc.bio = bio;
+    acc.playingRole = role;
+    acc.location = loc;
+    if(window.__pendingProfAvatarUrl === '__REMOVE__'){ acc.avatarUrl = ''; }
+    else if(window.__pendingProfAvatarUrl){ acc.avatarUrl = window.__pendingProfAvatarUrl; }
+    window.__pendingProfAvatarUrl = null;
     try{
       window.__safeStorage.setItem(APEX_AUTH_PROFILE_KEY, JSON.stringify(acc));
       window.__safeStorage.setItem(APP_STORAGE_KEY, JSON.stringify(db));
       if(acc.userId) await syncUserDirectoryEntry(acc);
     }catch(e){}
+    try{ refreshTopProfileButton(); }catch(_){}
     showToast('✅ Profile saved!', 'success');
     closeProfilePopup();
     if(document.body.classList.contains('home-hub')) renderHomeHub();
@@ -17838,36 +18945,60 @@ function createTestTournamentFromDev() {
     if(!acc) return;
     const box = document.getElementById('profilePopupBody');
     if(!box) return;
+    window.__pendingProfAvatarUrl = null;
     const initials = String(acc.name || 'U').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
     const curId = normalizeUserId(acc.userId || '');
-    const career = computeUserCareerRecord(acc);
     const idFieldHtml = acc.userIdLocked && curId
-      ? `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;border:1.5px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.08);margin-bottom:4px">
-           <span style="font-weight:900;font-size:14px;color:var(--accent)">@${esc(curId)}</span>
-           <span class="pill pill-done" style="font-size:9px">🔒 Permanent Unique ID</span>
+      ? `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;border:1.5px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.08);margin-bottom:6px">
+           <span style="font-weight:900;font-size:13.5px;color:var(--accent)">@${esc(curId)}</span>
+           <span class="pill pill-done" style="font-size:9px">🔒 Permanent ID</span>
          </div>`
-      : `<input id="profUserId" maxlength="12" value="${esc(curId)}" oninput="this.value=normalizeUserId(this.value)" placeholder="e.g. @abcde66 (3–12 chars)" style="padding:8px 10px;font-size:13px">
-         <div class="muted" style="font-size:10px;margin-top:3px">⚠️ Once saved, your unique @UserID is permanent so your career stats never disconnect.</div>`;
+      : `<input id="profUserId" maxlength="12" value="${esc(curId)}" oninput="this.value=normalizeUserId(this.value)" placeholder="e.g. abcde66 (3–12 chars)" style="padding:8px 10px;font-size:13px;margin-bottom:4px">
+         <div class="muted" style="font-size:10px;margin-bottom:6px">⚠️ Permanent once saved so your career stats never disconnect.</div>`;
+    const curRole = acc.playingRole || '';
+    const avInner = acc.avatarUrl ? `<img src="${esc(acc.avatarUrl)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">` : esc(initials);
     box.innerHTML = `
-      <div class="hs-profile-av" style="width:56px;height:56px;font-size:20px;margin:0 auto 8px">${esc(initials)}</div>
-      <div style="font-size:17px;font-weight:900">${esc(acc.name || 'Player')}</div>
-      <div class="muted" style="font-size:11.5px;margin:2px 0 6px">${esc(acc.contact || '')}</div>
+      <div class="hb-av-ring" style="margin:0 auto 8px" onclick="document.getElementById('profAvatarFileIn')?.click()">
+        <div class="hb-av-ring-inner" id="profAvatarPreview">${avInner}</div>
+        <span class="hb-av-cam">📷</span>
+      </div>
+      <input type="file" id="profAvatarFileIn" accept="image/*" style="display:none" onchange="handleProfilePhotoUpload(event)">
+      <div style="display:flex;justify-content:center;gap:6px;margin-bottom:8px">
+        <button type="button" class="btn btn-secondary btn-sm" style="font-size:10.5px;padding:3px 9px" onclick="document.getElementById('profAvatarFileIn')?.click()">📷 Change Photo</button>
+        ${acc.avatarUrl ? `<button type="button" class="btn btn-secondary btn-sm" style="font-size:10.5px;padding:3px 9px" onclick="clearPendingProfilePhoto()">✕ Remove</button>` : ''}
+      </div>
+      <div style="font-size:16px;font-weight:900">${esc(acc.name || 'Player')}</div>
+      <div class="muted" style="font-size:11px;margin:2px 0 6px">${esc(acc.contact || '')}</div>
       ${(__fbUser && __fbUser.emailVerified) || acc.emailVerified
-        ? '<div style="margin-bottom:10px"><span class="pill pill-done" style="font-size:10px">✅ Verified Email</span></div>'
-        : '<div style="margin-bottom:10px;display:flex;justify-content:center;gap:6px;align-items:center"><span class="pill pill-pending" style="font-size:10px">⚠️ Email Unverified</span><button type="button" class="btn btn-secondary btn-sm" style="font-size:10px;padding:2px 8px" onclick="resendEmailVerificationLink()">Verify / Check</button></div>'}
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;text-align:center">
-        <div style="padding:7px 4px;border-radius:10px;border:1px solid var(--card-border);background:rgba(56,189,248,0.06)"><div class="muted" style="font-size:9px;font-weight:800">MATCHES</div><b style="font-size:14px">${career.matches}</b></div>
-        <div style="padding:7px 4px;border-radius:10px;border:1px solid var(--card-border);background:rgba(56,189,248,0.06)"><div class="muted" style="font-size:9px;font-weight:800">RUNS</div><b style="font-size:14px">${career.runs}</b></div>
-        <div style="padding:7px 4px;border-radius:10px;border:1px solid var(--card-border);background:rgba(56,189,248,0.06)"><div class="muted" style="font-size:9px;font-weight:800">WKTS</div><b style="font-size:14px">${career.wickets}</b></div>
-      </div>
-      <div style="text-align:left;margin-bottom:10px">
-        <label style="font-size:10px;font-weight:800;margin-bottom:3px">Display Name (Changeable)</label>
-        <input id="profFullName" value="${esc(acc.name||'')}" placeholder="Your Display Name" style="margin-bottom:8px;padding:8px 10px;font-size:13px">
-        <label style="font-size:10px;font-weight:800;margin-bottom:3px">Unique User ID (Universal Key)</label>
+        ? '<div style="margin-bottom:8px"><span class="pill pill-done" style="font-size:10px">✅ Verified Email</span></div>'
+        : '<div style="margin-bottom:8px;display:flex;justify-content:center;gap:6px;align-items:center"><span class="pill pill-pending" style="font-size:10px">⚠️ Email Unverified</span><button type="button" class="btn btn-secondary btn-sm" style="font-size:10px;padding:2px 8px" onclick="resendEmailVerificationLink()">Verify</button></div>'}
+      <div style="text-align:left;margin-bottom:8px">
+        <label style="font-size:10px;font-weight:800;margin-bottom:3px">Display Name</label>
+        <input id="profFullName" value="${esc(acc.name||'')}" placeholder="Your Display Name" style="margin-bottom:8px;padding:7px 10px;font-size:13px">
+        <label style="font-size:10px;font-weight:800;margin-bottom:3px">Unique @UserID</label>
         ${idFieldHtml}
+        <div class="grid-2" style="gap:7px;margin-bottom:8px">
+          <div>
+            <label style="font-size:10px;font-weight:800;margin-bottom:3px">Playing Role</label>
+            <select id="profRole" style="padding:7px 8px;font-size:12px">
+              <option value="" ${!curRole?'selected':''}>Select role…</option>
+              <option value="All-Rounder" ${curRole==='All-Rounder'?'selected':''}>⚡ All-Rounder</option>
+              <option value="Batsman" ${curRole==='Batsman'?'selected':''}>🏏 Batsman</option>
+              <option value="Bowler" ${curRole==='Bowler'?'selected':''}>🎯 Bowler</option>
+              <option value="Wicket-Keeper" ${curRole==='Wicket-Keeper'?'selected':''}>🧤 Wicket-Keeper</option>
+              <option value="Captain / Organiser" ${curRole==='Captain / Organiser'?'selected':''}>👑 Captain / Organiser</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:10px;font-weight:800;margin-bottom:3px">City / Squad (Optional)</label>
+            <input id="profLocation" maxlength="36" value="${esc(acc.location||'')}" placeholder="e.g. Hyderabad" style="padding:7px 9px;font-size:12px">
+          </div>
+        </div>
+        <label style="font-size:10px;font-weight:800;margin-bottom:3px">Bio / Description (Optional)</label>
+        <textarea id="profBio" rows="2" maxlength="160" placeholder="Add your playing style, achievements or personal intro..." style="padding:7px 9px;font-size:12px">${esc(acc.bio||'')}</textarea>
       </div>
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <button type="button" class="btn btn-primary" style="flex:1;justify-content:center" onclick="saveProfileEdits()">💾 Save</button>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button type="button" class="btn btn-primary" style="flex:1;justify-content:center" onclick="saveProfileEdits()">💾 Save Profile</button>
         <button type="button" class="btn btn-danger" style="flex:1;justify-content:center" onclick="closeProfilePopup();logoutAccountHome()">Sign Out</button>
       </div>`;
     document.getElementById('profilePopupModal')?.classList.add('show');
@@ -18108,7 +19239,11 @@ function createTestTournamentFromDev() {
     const acc = hsGetSession();
     if(acc){
       const ini = String(acc.name || 'U').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-      badge.textContent = ini;
+      if(acc.avatarUrl && /^(https?:\/\/|data:image\/)/i.test(acc.avatarUrl)){
+        badge.innerHTML = `<img src="${esc(acc.avatarUrl)}" alt="">`;
+      } else {
+        badge.textContent = ini;
+      }
       btn.classList.add('logged-in');
       btn.title = `${acc.name || 'Profile'} (${acc.userId ? '@'+acc.userId : acc.contact || ''})`;
     } else {
@@ -18455,7 +19590,7 @@ function createTestTournamentFromDev() {
       // 3. Pending @UserID Stat Claims for Organizers
       Object.values(db.tournaments||{}).forEach(t=>{
         if(t && Array.isArray(t.pendingClaims) && t.pendingClaims.length && (developerMode || isUserTournamentOwnerOrCoOwner(t, acc))){
-          items.push({ id:'claim_'+t.id, html:`<strong>🙋 Player Claim:</strong> ${t.pendingClaims.length} pending @UserID claim(s) in <b>${esc(t.name)}</b>.` });
+          items.push({ id:'claim_'+t.id, html:`<strong>🙋 Player Claim:</strong> ${t.pendingClaims.length} pending @UserID claim(s) in <b>${esc(t.name)}</b>. <span style="color:var(--accent);cursor:pointer;font-weight:800" onclick="openTournamentFromHome('${esc(t.id)}');document.getElementById('hbNotifPopover')?.classList.remove('open')">Review →</span>` });
         }
       });
       // 4. Community Join Requests for Community Owners/Co-Owners
@@ -19055,7 +20190,7 @@ function createTestTournamentFromDev() {
             ? `<button type="button" class="btn btn-primary btn-sm" onclick="openCreateTeamModal()">＋ New Team</button>`
             : `<button type="button" class="btn btn-primary btn-sm" onclick="createSquadGroupHome()">＋ New Group</button>`}
         </div>
-        <div class="hb-subtabs" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <div class="hb-subtabs" data-slide-key="groups_teams" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
           <button type="button" class="hb-subtab ${gtTab==='groups'?'active':''}" onclick="window.__hbGroupsMainTab='groups';renderHomeHub()">📢 Groups (${userGroups.length})</button>
           <button type="button" class="hb-subtab ${gtTab==='teams'?'active':''}" onclick="window.__hbGroupsMainTab='teams';renderHomeHub();fetchTeamDirectoryCloud()">🛡️ Teams (${regTeams.length})</button>
         </div>`;
@@ -19241,12 +20376,36 @@ function createTestTournamentFromDev() {
         const incFriendReqs = getIncomingFriendRequests(acc);
         const sentFriendReqs = getSentFriendRequests(acc);
         window.__hbFoldState = window.__hbFoldState || {};
+        const myIni = String(acc.name || 'P').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+        const myAvHtml = acc.avatarUrl ? `<img src="${esc(acc.avatarUrl)}" alt="">` : esc(myIni);
         body += `
-          <div class="hb-page-head">
-            <div><h2>✨ My Space</h2><p>${esc(acc.name||'Player')} ${acc.userId ? '• @'+esc(acc.userId) : ''}</p></div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openCreateTournamentFromHome()">＋ Host Cup</button>
+          <div class="hb-ig-profile-card">
+            <div class="hb-ig-top-row">
+              <div class="hb-av-ring" onclick="openProfilePopup()" title="Tap to edit photo &amp; bio">
+                <div class="hb-av-ring-inner">${myAvHtml}</div>
+                <span class="hb-av-cam">📷</span>
+              </div>
+              <div class="hb-ig-stats-row">
+                <button type="button" class="hb-ig-stat-btn" onclick="window.__hbMySpaceTab='tournaments';renderHomeHub()"><b>${cr.tournamentsPlayed}</b><span>Cups</span></button>
+                <button type="button" class="hb-ig-stat-btn" onclick="window.__hbMySpaceTab='overview';renderHomeHub()"><b>${cr.matches}</b><span>Matches</span></button>
+                <button type="button" class="hb-ig-stat-btn" onclick="window.__hbFriendsTab='friends';hsNav('friends_page');fetchFriendDataCloud(false)"><b>${myFriends.length}</b><span>Friends</span></button>
+              </div>
+            </div>
+            <div class="hb-ig-bio-block">
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px">
+                <span style="font-size:15.5px;font-weight:900">${esc(acc.name||'Player')}</span>
+                ${acc.userId ? `<span style="font-size:12px;font-weight:800;color:var(--accent)">@${esc(acc.userId)}</span>` : ''}
+                ${acc.playingRole ? `<span class="hb-ig-role-pill">${esc(acc.playingRole)}</span>` : ''}
+              </div>
+              ${acc.bio ? `<div class="hb-ig-bio-txt">${esc(acc.bio)}</div>` : `<div class="muted" style="font-size:11px;margin-top:3px;cursor:pointer" onclick="openProfilePopup()">＋ Add a short bio, playing role &amp; profile photo</div>`}
+              ${acc.location ? `<div class="muted" style="font-size:11px;margin-top:3px">📍 ${esc(acc.location)}</div>` : ''}
+            </div>
+            <div class="hb-ig-actions">
+              <button type="button" class="btn btn-secondary btn-sm" style="justify-content:center" onclick="openProfilePopup()">✏️ Edit Profile</button>
+              <button type="button" class="btn btn-primary btn-sm" style="justify-content:center" onclick="openCreateTournamentFromHome()">＋ Host Cup</button>
+            </div>
           </div>
-          <div class="hb-subtabs hb-myspace-tabs">
+          <div class="hb-subtabs hb-myspace-tabs" data-slide-key="myspace_main">
             <button type="button" class="hb-subtab ${msTab==='overview'?'active':''}" onclick="window.__hbMySpaceTab='overview';renderHomeHub()">📊 Stats</button>
             <button type="button" class="hb-subtab ${msTab==='tournaments'?'active':''}" onclick="window.__hbMySpaceTab='tournaments';renderHomeHub()">🏆 Cups (${myOwned.length + cr.history.length})</button>
             <button type="button" class="hb-subtab ${msTab==='social'?'active':''}" onclick="window.__hbMySpaceTab='social';renderHomeHub();fetchFriendDataCloud(false)">🤝 Social${incFriendReqs.length?' ('+incFriendReqs.length+')':''}</button>
@@ -19276,10 +20435,10 @@ function createTestTournamentFromDev() {
                 </div>`).join('')}
               </div>`;
             })()}
-            <div style="display:flex;gap:6px;margin-bottom:10px">
-              <button type="button" class="hb-subtab ${cEnv==='all'?'active':''}" style="flex:1;text-align:center" onclick="window.__careerEnvFilter='all';renderHomeHub()">🌐 All</button>
-              <button type="button" class="hb-subtab ${cEnv==='mobile'?'active':''}" style="flex:1;text-align:center" onclick="window.__careerEnvFilter='mobile';renderHomeHub()">📱 Mobile</button>
-              <button type="button" class="hb-subtab ${cEnv==='real_life'?'active':''}" style="flex:1;text-align:center" onclick="window.__careerEnvFilter='real_life';renderHomeHub()">🏏 Real-Life</button>
+            <div class="hb-subtabs" data-slide-key="myspace_env" style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">
+              <button type="button" class="hb-subtab ${cEnv==='all'?'active':''}" style="text-align:center" onclick="window.__careerEnvFilter='all';renderHomeHub()">🌐 All</button>
+              <button type="button" class="hb-subtab ${cEnv==='mobile'?'active':''}" style="text-align:center" onclick="window.__careerEnvFilter='mobile';renderHomeHub()">📱 Mobile</button>
+              <button type="button" class="hb-subtab ${cEnv==='real_life'?'active':''}" style="text-align:center" onclick="window.__careerEnvFilter='real_life';renderHomeHub()">🏏 Real-Life</button>
             </div>
             <div class="hs-card" style="margin-bottom:10px">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
@@ -19307,9 +20466,7 @@ function createTestTournamentFromDev() {
             </div>
             <div class="hs-card">
               <div class="hs-card-title" style="margin-bottom:8px">🏅 Awards &amp; Titles Won (${cr.awardsWon.length})</div>
-              ${cr.awardsWon.length
-                ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${cr.awardsWon.map(a=>`<span class="hb-award-chip">${esc(a.badge)} · ${esc(a.tourney)}</span>`).join('')}</div>`
-                : '<div class="muted" style="font-size:11.5px">No awards recorded yet. Link your @UserID in tournaments to track Championships, MVP, Orange &amp; Purple Caps automatically.</div>'}
+              ${renderGroupedAwardsHtml(cr.awardsWon, acc.userId || '', acc.name || '')}
             </div>`;
         }
         else if(msTab === 'tournaments'){
@@ -19333,8 +20490,11 @@ function createTestTournamentFromDev() {
                 <span style="font-size:14px;font-weight:900;color:var(--accent)">${playedOpen?'▴':'▾'}</span>
               </button>
               ${playedOpen ? `<div class="hb-fold-body">${cr.history.length ? '<div class="hs-list">' + cr.history.map(h => `
-                <div class="hs-card" onclick="openTournamentFromHome('${esc(h.id)}')" style="cursor:pointer">
-                  <div class="hs-card-title">${esc(h.name)} ${h.champion ? '<span class="hs-badge">🏆 WON</span>' : ''} ${h.isLive ? '<span class="pill pill-pending" style="font-size:9.5px">Live*</span>' : ''}</div>
+                <div class="hs-card" onclick="openPlayerTourneyStatsPage('${esc(h.id)}', '${esc(acc.userId||'')}', ${escJsAttr(acc.name||'')})" style="cursor:pointer">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                    <div class="hs-card-title">${esc(h.name)} ${h.champion ? '<span class="hs-badge">🏆 WON</span>' : ''} ${h.isLive ? '<span class="pill pill-pending" style="font-size:9.5px">Live*</span>' : ''}</div>
+                    <span class="muted" style="font-size:11px;font-weight:800;white-space:nowrap">My Stats ›</span>
+                  </div>
                   <div class="hs-card-meta">${h.wins}W · ${h.losses}L · ${h.ties}T · ${h.runs} runs · ${h.wickets} wkts · ${h.mvp} MVP pts</div>
                 </div>`).join('') + '</div>' : '<div class="hs-empty">No linked tournament history yet.</div>'}</div>` : ''}
             </div>`;
@@ -19470,7 +20630,7 @@ function createTestTournamentFromDev() {
             <button type="button" class="btn btn-primary btn-sm" onclick="addFriendByUserId()">＋ Add</button>
           </div>
         </div>
-        <div class="hb-subtabs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+        <div class="hb-subtabs" data-slide-key="friends_tabs" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
           <button type="button" class="hb-subtab ${fTab==='friends'?'active':''}" style="text-align:center" onclick="window.__hbFriendsTab='friends';renderHomeHub()">🤝 Friends (${myFriends.length})</button>
           <button type="button" class="hb-subtab ${fTab==='received'?'active':''}" style="text-align:center" onclick="window.__hbFriendsTab='received';window.__hbEditFriendsMode=false;renderHomeHub()">📩 Received (${incReqs.length})</button>
           <button type="button" class="hb-subtab ${fTab==='sent'?'active':''}" style="text-align:center" onclick="window.__hbFriendsTab='sent';window.__hbEditFriendsMode=false;renderHomeHub()">⏳ Sent (${sentReqs.length})</button>
@@ -19545,9 +20705,13 @@ function createTestTournamentFromDev() {
       body += `
         <button type="button" class="hs-back" onclick="exitPublicPlayerProfilePage()">‹ Back</button>
         <div class="hb-detail-hero" style="text-align:center">
-          <div class="hb-search-av" style="width:62px;height:62px;font-size:21px;margin:0 auto 8px">${esc(ini)}</div>
+          <div class="hb-av-ring" style="margin:0 auto 8px;cursor:default">
+            <div class="hb-av-ring-inner">${hit?.avatarUrl ? `<img src="${esc(hit.avatarUrl)}" alt="">` : esc(ini)}</div>
+          </div>
           <div style="font-size:20px;font-weight:900">${esc(displayName)}</div>
-          <div style="font-size:12.5px;color:var(--accent);font-weight:800">@${esc(fakeAcc.userId)} ${hit?.verified ? '· ✅ Verified' : ''}</div>
+          <div style="font-size:12.5px;color:var(--accent);font-weight:800">@${esc(fakeAcc.userId)} ${hit?.verified ? '· ✅ Verified' : ''}${hit?.playingRole ? ` <span class="hb-ig-role-pill">${esc(hit.playingRole)}</span>` : ''}</div>
+          ${hit?.bio ? `<div class="hb-ig-bio-txt" style="max-width:340px;margin:6px auto 0">${esc(hit.bio)}</div>` : ''}
+          ${hit?.location ? `<div class="muted" style="font-size:11px;margin-top:3px">📍 ${esc(hit.location)}</div>` : ''}
           ${actHtml ? `<div style="margin-top:10px">${actHtml}</div>` : ''}
         </div>
         ${perm.record ? `<div class="hs-card" style="margin-bottom:10px">
@@ -19578,16 +20742,88 @@ function createTestTournamentFromDev() {
             <div class="stat"><span>Titles Won</span><b>${cr.titles}</b></div>
             <div class="stat"><span>MVP Pts</span><b>${fmtCompletedLiveCount(cr.completed.mvp, cr.live.mvp)}</b></div>
           </div>
-          ${cr.awardsWon.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${cr.awardsWon.map(a=>`<span class="hb-award-chip">${esc(a.badge)} · ${esc(a.tourney)}</span>`).join('')}</div>` : '<div class="muted" style="font-size:11.5px">No completed tournament awards yet.</div>'}
+          ${renderGroupedAwardsHtml(cr.awardsWon, fakeAcc.userId, displayName)}
         </div>` : `<div class="hb-locked-stat-card">🔒 Awards &amp; MVP points are restricted by ${esc(displayName)}'s privacy settings.</div>`}
         ${perm.history ? `<div class="hs-card">
           <div class="hs-card-title" style="margin-bottom:8px">🏆 Tournaments Played (${cr.history.length})</div>
           ${cr.history.length ? cr.history.map(h=>`
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--card-border);cursor:pointer" onclick="openTournamentFromHome('${esc(h.id)}')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--card-border);cursor:pointer" onclick="openPlayerTourneyStatsPage('${esc(h.id)}', '${esc(fakeAcc.userId)}', ${escJsAttr(displayName)})">
               <div style="font-size:12.5px;font-weight:800">🏆 ${esc(h.name)} ${h.isLive?'<span class="pill pill-pending" style="font-size:9px">Live*</span>':''}</div>
-              <div class="muted" style="font-size:11px;white-space:nowrap">${h.wins}W-${h.losses}L · ${h.runs}R · ${h.wickets}W</div>
+              <div class="muted" style="font-size:11px;white-space:nowrap">${h.wins}W-${h.losses}L · ${h.runs}R · ${h.wickets}W ›</div>
             </div>`).join('') : '<div class="muted" style="font-size:11.5px">No verified tournaments linked yet.</div>'}
         </div>` : `<div class="hb-locked-stat-card">🔒 Tournament history is restricted by ${esc(displayName)}'s privacy settings.</div>`}`;
+    }
+    /* -------- V26 DEDICATED PLAYER TOURNAMENT BREAKDOWN PAGE -------- */
+    else if (panel === 'player_tourney_stats') {
+      const ctx = window.__hbPtsCtx || {};
+      const st = computePlayerTournamentBreakdown(ctx.tid, ctx.uid, ctx.name);
+      if(!st){ hsNav(ctx.returnPanel || 'myspace'); return; }
+      const sr = st.balls ? ((st.runs / st.balls) * 100).toFixed(1) : '0.0';
+      const econ = st.ballsBowled ? ((st.runsConceded / st.ballsBowled) * 6).toFixed(2) : '0.00';
+      const winPct = st.matches ? Math.round((st.wins / st.matches) * 100) : 0;
+      body += `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+          <button type="button" class="hs-back" style="margin:0" onclick="hsNav('${esc(ctx.returnPanel||'myspace')}')">‹ Back</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openTournamentFromHome('${esc(st.tid)}')">🏆 Open Full Tournament →</button>
+        </div>
+        <div class="hb-detail-hero">
+          <div style="font-size:18px;font-weight:900">🏆 ${esc(st.tourneyName)} ${st.isLive?'<span class="pill pill-pending" style="font-size:9.5px">Live*</span>':''}</div>
+          <div style="font-size:12.5px;color:var(--accent);font-weight:800;margin-top:3px">${esc(ctx.name || st.slotName || 'Player')}${ctx.uid?' · @'+esc(ctx.uid):''} ${st.slotName && ctx.name && st.slotName.toLowerCase()!==ctx.name.toLowerCase() ? `(Slot: ${esc(st.slotName)})` : ''}</div>
+          ${st.awards.length ? `<div class="hb-trophy-badges-row" style="margin-top:8px">${st.awards.map(b=>`<span class="hb-award-chip">${esc(b)}</span>`).join('')}</div>` : ''}
+        </div>
+        <div class="hs-card" style="margin-bottom:10px">
+          <div class="hs-card-title" style="margin-bottom:8px">📊 Tournament Summary</div>
+          <div class="hb-record-strip">
+            <div class="hb-rec-pill"><span>Matches</span><b>${st.matches}</b></div>
+            <div class="hb-rec-pill"><span>Wins</span><b style="color:var(--green)">${st.wins}</b></div>
+            <div class="hb-rec-pill"><span>Losses</span><b style="color:var(--red)">${st.losses}</b></div>
+            <div class="hb-rec-pill"><span>Win %</span><b>${winPct}%</b></div>
+          </div>
+          <div class="statgrid" style="margin:0">
+            <div class="stat"><span>Runs</span><b>${st.runs}</b></div>
+            <div class="stat"><span>Wickets</span><b>${st.wickets}</b></div>
+            <div class="stat"><span>4s / 6s</span><b>${st.fours}/${st.sixes}</b></div>
+            <div class="stat"><span>Strike Rate</span><b>${sr}</b></div>
+            <div class="stat"><span>Economy</span><b>${econ}</b></div>
+            <div class="stat"><span>MVP Pts</span><b>${st.mvp}</b></div>
+          </div>
+        </div>
+        <div class="hs-card">
+          <div class="hs-card-title" style="margin-bottom:8px">🏏 Match-by-Match Log (${st.matchLog.length})</div>
+          ${st.matchLog.length ? st.matchLog.map((m, idx) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;${idx?'border-top:1px solid var(--card-border);':''}">
+              <div style="min-width:0">
+                <div style="font-size:12.5px;font-weight:800">vs ${esc(m.opp)} <span class="muted" style="font-size:10px;font-weight:700">· ${esc(m.stageName)}</span></div>
+                <div class="muted" style="font-size:11px;margin-top:2px">Bat: <b>${esc(m.bat)}</b> · Bowl: <b>${esc(m.bowl)}</b> · ${m.mvpPts} MVP</div>
+              </div>
+              <span class="pill ${m.outcome==='win'?'pill-done':m.outcome==='loss'?'':'pill-pending'}" style="${m.outcome==='loss'?'background:rgba(244,63,94,0.16);color:#f43f5e;border:1px solid rgba(244,63,94,0.35);':''}font-size:10px">${m.outcome==='win'?'WON':m.outcome==='loss'?'LOST':m.outcome==='tie'?'TIE':'NR'}</span>
+            </div>`).join('') : '<div class="hs-empty">No completed matches recorded for this player in this tournament yet.</div>'}
+        </div>`;
+    }
+    /* -------- V26 DEDICATED FULL-PAGE 1-ON-1 CHAT (LIGHT & DARK THEME MATCHED) -------- */
+    else if (panel === 'dm_chat') {
+      const ctx = window.__hbActiveDm;
+      if(!ctx){ hsNav('friends_page'); return; }
+      const uHit = getAllDirectoryUsers().find(u => canonicalUserIdKey(u.userId) === canonicalUserIdKey(ctx.friendUid));
+      const avHtml = renderUserAvatarTiny(uHit?.avatarUrl, ctx.friendName || ctx.friendUid, 36);
+      body += `
+        <div class="hb-dm-page">
+          <div class="hb-dm-page-head">
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:5px 9px" onclick="closeFriendDmChat()">‹ Back</button>
+            ${avHtml}
+            <div style="flex:1;min-width:0;cursor:pointer" onclick="openPublicPlayerProfile('${esc(ctx.friendUid)}', ${escJsAttr(ctx.friendName)})">
+              <div style="font-size:14.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(ctx.friendName)}</div>
+              <div style="font-size:11px;color:var(--accent);font-weight:800">@${esc(ctx.friendUid)} · Tap for profile</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" title="Refresh messages" onclick="refreshActiveFriendDm(true)">🔄</button>
+          </div>
+          <div class="hb-dm-cap-note">🔒 Private text chat · Keeps latest 60 messages</div>
+          <div id="hbDmPageMessages" class="hb-dm-page-body"></div>
+          <div class="hb-dm-page-foot">
+            <input id="hbDmPageInput" placeholder="Write a message..." maxlength="320" style="flex:1;padding:9px 12px;font-size:13px;border-radius:12px" onkeydown="if(event.key==='Enter')sendFriendDmMsg()">
+            <button type="button" class="btn btn-primary btn-sm" style="padding:8px 14px;border-radius:12px" onclick="sendFriendDmMsg()">Send</button>
+          </div>
+        </div>`;
     }
     else if (panel === 'vault') {
       body += `<button type="button" class="hs-back" onclick="hsNav('devtools')">‹ Back to Dev Tools</button>
@@ -19642,6 +20878,7 @@ function createTestTournamentFromDev() {
       root.innerHTML = '<div class="hb-home-shell">' + body + '</div>';
       root.style.display = 'block';
       if(window.__hsSearchQuery && panel === 'menu') renderHomeSearchResults();
+      if(panel === 'dm_chat') renderActiveFriendDmMessages();
       try{ initAllSlidingSubtabBars(); }catch(_){}
     }
   }
@@ -19853,7 +21090,9 @@ function createTestTournamentFromDev() {
     </nav>
   </div>
   <!-- V14/V21 Floating Liquid Glass Tournament Dock (Centered cleanly across bottom) -->
+  <button type="button" id="hbDockRestorePill" onclick="toggleTournamentDockCollapse(false)">▲ Show Nav</button>
   <div id="apexLiquidDockShell">
+    <button type="button" class="hb-dock-hide-chip" title="Hide Navigation Dock" onclick="toggleTournamentDockCollapse(true)">▾</button>
     <div class="apex-scrub-toast" id="apexDockScrubToast">Table</div>
     <div class="apex-glass-dock" id="apexGlassDock">
       <div class="apex-glass-lens" id="apexGlassLens"></div>
